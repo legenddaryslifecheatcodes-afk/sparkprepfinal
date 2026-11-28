@@ -42,8 +42,8 @@ PAGES = [
 },
 {
  "slug": "book-formatting",
- "title": "Book Formatting for KDP & IngramSpark | " + BRAND,
- "desc": "What book formatting covers inside and on the cover, what a formatter costs, and how to check your formatting against KDP and IngramSpark rules for free.",
+ "title": "Book Formatting: What It Is and Costs | Legenddary SparkPrep",
+ "desc": "Book formatting sets up your pages and cover so a printer accepts them: trim size, margins, fonts, pictures, spine and bleed. What it costs and a free check.",
  "eyebrow": "Book formatting · Updated November 15, 2026",
  "h1": "Book formatting for KDP and IngramSpark, in plain English",
  "lead": "Formatting is what turns your manuscript into a file a printer will accept. Here is what it covers, what it costs, and how to know if yours is right.",
@@ -61,7 +61,9 @@ PAGES = [
  "faq": [
   ("How much does book formatting cost?", "Reedsy reports an average of about $800 for professional interior formatting. Doing it yourself is free. Legenddary's SparkPrep's audit is free through December 31, 2026, and full checks and fixes cost $74.99 per book, or $49.99 per book with the $9.99/month membership."),
   ("Can I format my book for free?", "Yes, with Word, Google Docs, Amazon's free Kindle Create or SparkPrep's free Interior Studio. The hard part is knowing if it will pass the printer's checks, which is what a free audit tells you."),
-  ("Do I need a book formatter?", "Not always. A mostly-text book can often be formatted yourself and then checked. If you want it handled for you, a formatter or SparkPrep's fix service can do it."),
+  ("Do I need a book formatter?", "Not always. A mostly-text book can often be formatted yourself and then checked. If you want it handled for you, hire a formatter, or let Legenddary SparkPrep format, check and fix your files in minutes."),
+  ("What is the difference between book formatting and typesetting?", "Typesetting is the look of your pages: fonts, spacing and line breaks. Book formatting is the whole setup a printer needs, which includes typesetting plus trim size, margins, embedded fonts, picture resolution, and a cover with the right spine and bleed."),
+  ("How long does book formatting take?", "With a freelancer it often takes a few weeks, from booking to back-and-forth changes. Doing it yourself takes as long as it takes to learn the printer's rules. Legenddary SparkPrep checks and fixes your files in minutes."),
   ("Does book formatting work the same for KDP and IngramSpark?", "Mostly, but not exactly. IngramSpark asks for a 0.5 inch safety margin, a 240% ink limit and PDF/X-1a files, and its spine width differs from KDP's. Check each file against each printer's own rules."),
  ],
  "cta": ("See if your formatting will pass", "Upload your pages or cover and SparkPrep checks them against KDP and IngramSpark rules, then shows you exactly what to fix. Free through December 31, 2026. No sign-up.", "/audit", "Check my formatting for free"),

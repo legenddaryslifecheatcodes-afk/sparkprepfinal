@@ -2,9 +2,9 @@
   "slug": "rgb-vs-cmyk-book-cover",
   "category": "color",
   "date": "2026-10-30",
-  "title": "RGB vs CMYK for Book Covers: Which Do KDP and IngramSpark Want? | Legenddary's SparkPrep",
-  "h1": "RGB vs CMYK for book covers: what printers want and how to convert",
-  "description": "Should your book cover be RGB or CMYK? Learn the difference, why colors shift in print, and how to convert your cover to CMYK in Canva, Photoshop or Acrobat before you upload.",
+  "title": "RGB vs CMYK for Print, Explained | Legenddary SparkPrep",
+  "h1": "RGB vs CMYK for print: what your book cover needs",
+  "description": "RGB vs CMYK for print, in plain English: printers use CMYK ink, screens use RGB light. What KDP and IngramSpark want, and how to convert your cover.",
   "platforms": "Amazon KDP · IngramSpark · Barnes & Noble Press · Lulu",
   "lead": "Bright colors that pop on your screen can print dull or muddy. RGB vs CMYK is why.",
   "error": "Cover contains RGB color / colors may shift when printed",
@@ -47,11 +47,19 @@
     {
       "q": "Why does my cover look duller in CMYK?",
       "a": "Ink can't reproduce some bright screen colors. CMYK shows you the real printed color, so you can adjust it before printing."
+    },
+    {
+      "q": "What is the difference between RGB and CMYK?",
+      "a": "RGB (red, green, blue) mixes light and is made for screens. CMYK (cyan, magenta, yellow, black) mixes ink and is made for paper. Ink can't match some bright screen colors, like neon green or electric blue."
+    },
+    {
+      "q": "Should I design my book cover in RGB or CMYK?",
+      "a": "Design in either, but check it in CMYK before you upload. That way you see the real printed colors and can fix anything that dulls before you pay for a proof."
     }
   ],
   "answer": {
-    "q": "Should a book cover be RGB or CMYK?",
-    "a": "Printers print in CMYK (cyan, magenta, yellow, black ink). Screens show RGB (light). If you upload RGB, the printer converts it and bright colors can come out duller or darker. Converting your cover to CMYK yourself lets you see the real printed colors and fix them before you order a proof."
+    "q": "RGB or CMYK for print?",
+    "a": "For print, use CMYK. RGB is how screens make color with light, and CMYK is how printers make color with cyan, magenta, yellow and black ink. If you upload RGB, the printer converts it for you and bright colors can come out duller or darker. IngramSpark asks for CMYK, and KDP converts RGB itself."
   },
-  "updated": "2026-11-15"
+  "updated": "2026-11-28"
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import Nav from "@/components/Nav";
-import { RefreshCw, AlertTriangle, TrendingUp, LogOut, Footprints } from "lucide-react";
+import { RefreshCw, AlertTriangle, TrendingUp, LogOut, Footprints, UserPlus } from "lucide-react";
 
 // The owner's Insights page (2026-11-27, Trey: "I need that to be on the site itself ... if something's broken we
 // can fix it, if something is working we want to know that too"). How far visitors get, where they stop, the
@@ -151,6 +151,7 @@ export default function AdminInsights() {
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
   const [live, setLive] = useState(true);
+  const [signups, setSignups] = useState(null);
   const timer = useRef(null);
 
   // The owner's own phone/laptop shouldn't count as a visitor: opening this page turns counting off here.
@@ -164,6 +165,10 @@ export default function AdminInsights() {
       .then(({ data }) => { setData(data); setErr(""); })
       .catch((e) => setErr(fmtErr(e.response?.data?.detail)))
       .finally(() => setLoading(false));
+    // New sign-ups (owner's ask 2026-11-30: a personal welcome note to each new author). At least the last 7 days.
+    api.get(`/admin/signups?days=${Math.max(d, 7)}`)
+      .then(({ data }) => setSignups(data))
+      .catch(() => setSignups(null));
   };
   useEffect(() => { load(days); }, [days]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -228,6 +233,29 @@ export default function AdminInsights() {
 
             <Section icon={Footprints} title="Step by step: how far people get" hint="Each person counted once a day for every step they really did. Some skip the free check and sign up straight away.">
               <Funnel rows={data.funnel} biggest={data.biggest_drop} />
+            </Section>
+
+            <Section icon={UserPlus} title="New sign-ups" tone="good"
+              hint={`Real accounts made in the last ${signups ? signups.days : Math.max(days, 7)} days (your own account and guests left out). Only you can see this.`}>
+              {!signups ? (
+                <p className="text-sm text-neutral-500 mt-3">Loading…</p>
+              ) : signups.signups.length === 0 ? (
+                <p className="text-sm text-neutral-500 mt-3">No new sign-ups in this range.</p>
+              ) : (
+                <ul className="mt-3 divide-y divide-neutral-800" data-testid="signups-list">
+                  {signups.signups.map((u) => (
+                    <li key={u.email} className="py-3 text-sm">
+                      <div className="flex justify-between gap-3">
+                        <span className="font-semibold break-all">{u.name ? `${u.name} · ` : ""}{u.email}</span>
+                        <span className="text-xs text-neutral-500 shrink-0">{new Date(u.signed_up_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                      </div>
+                      <div className="text-xs text-neutral-400 mt-1">
+                        Free check: {u.free_check ? "yes" : "no"} · Books started: {u.books} · Paid: {u.paid ? "yes" : "no"}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Section>
 
             <Section icon={AlertTriangle} title="Trouble people hit" tone="bad"

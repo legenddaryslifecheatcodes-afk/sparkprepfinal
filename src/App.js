@@ -25,6 +25,7 @@ import BetaFeedback from "@/pages/BetaFeedback";
 import AdminBeta from "@/pages/AdminBeta";
 import AdminTraffic from "@/pages/AdminTraffic";
 import AdminInsights from "@/pages/AdminInsights";
+import OwnerReset from "@/pages/OwnerReset";
 
 // The Cover Studio carries its own drawing engine, so it loads only when someone opens it.
 const CoverStudio = lazy(() => import("@/pages/CoverStudio"));
@@ -98,6 +99,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/reset-password" element={<OwnerReset />} />
           <Route path="/register" element={<Register />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/specs" element={<SpecLibrary />} />

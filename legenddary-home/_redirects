@@ -1,3 +1,7 @@
-# Old legenddary.com addresses Google still knows -> their current pages (301 = moved for good)
-/merch    /shop/ 301
-/merch/   /shop/ 301
+# The merch store now lives on Shopify (Legenddary Apparel). Every old shop address goes there.
+# 302 (temporary) because trey plans to move the store back to his own site later.
+/shop              https://vyc0ru-54.myshopify.com/ 302
+/shop/             https://vyc0ru-54.myshopify.com/ 302
+/shop/index.html   https://vyc0ru-54.myshopify.com/ 302
+/merch             https://vyc0ru-54.myshopify.com/ 302
+/merch/            https://vyc0ru-54.myshopify.com/ 302

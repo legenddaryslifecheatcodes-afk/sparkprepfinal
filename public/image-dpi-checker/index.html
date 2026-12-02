@@ -202,7 +202,7 @@
 <script src="/tools/next-step.js" defer></script>
 <script src="/tools/pdf-dpi.js" defer></script>
 <script>
-(function(){fetch("https://sparkprep-v9fp.onrender.com/api/pricing").then(function(r){return r.json()}).then(function(p){
+(function(){fetch("https://107-173-86-88.sslip.io/api/pricing").then(function(r){return r.json()}).then(function(p){
 function m(c){return "$"+(c/100).toFixed(2);}
 var a=p&&p.advanced_audit;if(a&&a.price_cents){document.querySelectorAll(".sp-adv-price").forEach(function(e){e.textContent=m(a.price_cents);});
 if(a.max_pages)document.querySelectorAll(".sp-adv-pages").forEach(function(e){e.textContent=a.max_pages;});}

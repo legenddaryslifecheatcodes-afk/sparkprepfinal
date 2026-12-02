@@ -151,7 +151,7 @@
    only Cover Studio and the Editor are gated). This only finishes sending any email a visitor already typed
    before the change, if the server was asleep at the time, so no saved email is lost. */
 (function () {
-  var API = "https://sparkprep-v9fp.onrender.com/api/leads";
+  var API = "https://107-173-86-88.sslip.io/api/leads";
   var PENDING = "sp_tool_email_pending";
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function clear(k) { try { localStorage.removeItem(k); } catch (e) {} }

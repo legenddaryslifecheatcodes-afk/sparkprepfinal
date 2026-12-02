@@ -3,7 +3,7 @@
    The owner's devices opt out by visiting /admin/traffic once. */
 (function () {
   if (window.spTrack) return;
-  var API = "https://sparkprep-v9fp.onrender.com/api/pv";
+  var API = "https://107-173-86-88.sslip.io/api/pv";
   var off = false;
   try { off = localStorage.getItem("sp_notrack") === "1"; } catch (_) {}
   var h = location.hostname;

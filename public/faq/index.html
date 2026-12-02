@@ -83,7 +83,7 @@
 <footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/faq/">Help &amp; FAQ</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a><a href="mailto:support@legenddary.com">Support</a></footer>
 <script>
 /* Keep the prices on this page the same as the ones the site charges (GET /api/pricing). */
-fetch("https://sparkprep-v9fp.onrender.com/api/pricing").then(function (r) { return r.json(); }).then(function (p) {
+fetch("https://107-173-86-88.sslip.io/api/pricing").then(function (r) { return r.json(); }).then(function (p) {
   function usd(c) { return "$" + (c / 100).toFixed(2); }
   var v = { book: p.book && p.book.price_cents, member_book: p.membership && p.membership.book_price_cents, membership: p.membership && p.membership.price_cents };
   document.querySelectorAll("[data-price]").forEach(function (el) { var c = v[el.getAttribute("data-price")]; if (c) el.textContent = usd(c); });

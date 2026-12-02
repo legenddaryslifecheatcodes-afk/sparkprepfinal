@@ -88,7 +88,7 @@
     <li><a href="/guides/">All guides</a></li>
   </ul>
 <script>
-(function(){fetch("https://sparkprep-v9fp.onrender.com/api/pricing").then(function(r){return r.json()}).then(function(p){
+(function(){fetch("https://107-173-86-88.sslip.io/api/pricing").then(function(r){return r.json()}).then(function(p){
 var c=p&&p.book&&p.book.price_cents;if(!c)return;var d="$"+(c/100).toFixed(2);
 document.querySelectorAll(".sp-book-price").forEach(function(e){e.textContent=d+" per book";});
 var m=p.book.member_price_cents,f=p.membership&&p.membership.price_cents;

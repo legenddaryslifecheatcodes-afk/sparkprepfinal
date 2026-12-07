@@ -168,6 +168,22 @@ export default function AuditReport() {
             Start Free Account
           </Link>
         </div>
+
+        {/* Internal links */}
+        <div className="mt-10 grid md:grid-cols-3 gap-3">
+          <Link to="/" className="marketing-surface p-4 hover:border-[#D4AF37]/40 transition-colors group">
+            <div className="font-display font-bold text-sm text-white group-hover:text-[#D4AF37]">What is SparkPrep?</div>
+            <p className="text-xs text-neutral-500 mt-1">Our full Automated Publishing Production System — idea to print-ready.</p>
+          </Link>
+          <Link to="/pricing" className="marketing-surface p-4 hover:border-[#D4AF37]/40 transition-colors group">
+            <div className="font-display font-bold text-sm text-white group-hover:text-[#D4AF37]">Plans & Pricing</div>
+            <p className="text-xs text-neutral-500 mt-1">Free tier and paid plans for every publishing pace.</p>
+          </Link>
+          <Link to="/specs" className="marketing-surface p-4 hover:border-[#D4AF37]/40 transition-colors group">
+            <div className="font-display font-bold text-sm text-white group-hover:text-[#D4AF37]">Spec Library</div>
+            <p className="text-xs text-neutral-500 mt-1">Browse KDP, IngramSpark, B&N, and Lulu specs.</p>
+          </Link>
+        </div>
       </div>
     </div>
   );

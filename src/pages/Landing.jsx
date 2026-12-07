@@ -5,7 +5,7 @@ import FoundersLaunchBanner from "@/components/FoundersLaunchBanner";
 import { LogoMark, SparkPrepLogo } from "@/components/Logo";
 import BrandWatermark from "@/components/BrandWatermark";
 import GuaranteeSeal from "@/components/GuaranteeSeal";
-import { CheckCircle2, Zap, FileCheck2, Palette, Ruler, Layers, Flame, ArrowRight } from "lucide-react";
+import { CheckCircle2, Zap, FileCheck2, Palette, Ruler, Layers, Flame, ArrowRight, AlertTriangle, DollarSign, Clock, Shield } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -28,18 +28,17 @@ export default function Landing() {
             </div>
 
             <span className="mt-8 inline-flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37] border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-1.5" data-testid="hero-tag">
-              CMYK · 300 DPI · PDF/X-1a · Print-Ready in Minutes
+              APPS · Automated Publishing Production System
             </span>
 
             <h1 className="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tighter mt-8 leading-[0.9]" data-testid="hero-title">
-              Ship a book<br />
-              without<br />
-              <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>prepress</span><br />
-              headaches.
+              From idea to<br />
+              <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>print-ready</span><br />
+              in one system.
             </h1>
 
             <p className="mt-8 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              Drop any cover or interior file into <span className="text-white font-semibold">Legenddary's Smart SparkPrep Engine</span> — it auto-fixes DPI, CMYK, bleed and spine width, then exports a fully compliant PDF/X-1a for IngramSpark, KDP, Barnes & Noble and Lulu.
+              SparkPrep is an <span className="text-white font-semibold">Automated Publishing Production System</span> — interior formatting, cover design, preflight checks, auto-fixes, and compliant PDF/X-1a export. Everything you need to go from idea to published, for KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -51,6 +50,9 @@ export default function Landing() {
               </Link>
               <Link to="/pricing" className="border border-neutral-700 text-white px-7 py-4 font-mono-spec text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] btn-industrial" data-testid="hero-cta-secondary">
                 See Pricing
+              </Link>
+              <Link to="/specs" className="border border-neutral-700 text-white px-7 py-4 font-mono-spec text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] btn-industrial" data-testid="hero-cta-specs">
+                Spec Library
               </Link>
             </div>
 
@@ -101,6 +103,96 @@ export default function Landing() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Commercial / Demo Video */}
+      <section className="border-t border-neutral-900 bg-neutral-950">
+        <div className="max-w-4xl mx-auto px-6 py-16 text-center">
+          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ See It In Action ]</span>
+          <h2 className="font-display font-black text-3xl md:text-4xl tracking-tighter mt-3">Watch how SparkPrep works</h2>
+          <div className="mt-8 aspect-video bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden">
+            {/* Replace the placeholder below with your video embed */}
+            <div className="text-neutral-500 font-mono-spec text-sm tracking-widest uppercase" id="sparkprep-demo-video">
+              <p className="text-neutral-400 text-lg mb-2">Commercial Coming Soon</p>
+              <p className="text-xs text-neutral-600">Drop your YouTube or Vimeo embed here</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* First-Time Self-Publisher Guide — SEO content targeting long-tail keywords */}
+      <section className="border-t border-neutral-900" id="self-publishing-guide">
+        <div className="max-w-4xl mx-auto px-6 py-24">
+          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ New to Self-Publishing? ]</span>
+          <h2 className="font-display font-black text-3xl md:text-5xl tracking-tighter mt-3">
+            Why every first-time author needs an <span className="text-[#D4AF37]">Automated Publishing Production System</span>
+          </h2>
+
+          <article className="mt-12 space-y-10 text-neutral-300 leading-relaxed">
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-red-500/40 bg-red-500/10 mt-1">
+                <AlertTriangle className="w-5 h-5 text-red-400" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">The problem: rejected uploads and wasted weeks</h3>
+                <p className="mt-2">
+                  You finished your manuscript. You formatted it. You uploaded to KDP or IngramSpark. Then you got the dreaded rejection email: "Your file does not meet our specifications." Maybe the images are 150 DPI instead of 300. Maybe the colors are RGB instead of CMYK. Maybe the bleed is off by a fraction of an inch. These platforms do not tell you exactly what is wrong — they just say no.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-amber-500/40 bg-amber-500/10 mt-1">
+                <DollarSign className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">Option 1: Hire a freelancer — $500 to $2,000+</h3>
+                <p className="mt-2">
+                  A professional book formatter charges <strong className="text-white">$150 to $800 for interior layout</strong> and <strong className="text-white">$200 to $700 for cover design</strong>. That is $350 to $1,500 before you even know if the files will pass the platform's checks. Turnaround is typically <strong className="text-white">1 to 4 weeks</strong>. If the formatter misses a spec, you go back and forth again. For a first-time author on a budget, that is a lot of money and time riding on someone else getting it right.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-amber-500/40 bg-amber-500/10 mt-1">
+                <Clock className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">Option 2: Professional prepress service — $800 to $3,000+</h3>
+                <p className="mt-2">
+                  Some authors go straight to a prepress or publishing-services company. These outfits handle formatting, preflight, and sometimes even printing. Expect to pay <strong className="text-white">$800 to $3,000</strong> depending on the package. Turnaround is <strong className="text-white">2 to 6 weeks</strong>. Quality is usually high, but the price is out of reach for most indie authors publishing their first book.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-[#D4AF37]/40 bg-[#D4AF37]/10 mt-1">
+                <Shield className="w-5 h-5 text-[#D4AF37]" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — your entire publishing production line in one system</h3>
+                <p className="mt-2">
+                  SparkPrep is an <strong className="text-white">Automated Publishing Production System (APPS)</strong> built for self-publishers. It does not just check your files — it takes you from idea to print-ready. Interior formatting, cover design, preflight checks against KDP, IngramSpark, Barnes & Noble, and Lulu specs, auto-fixes for DPI, color mode, bleed, trim, spine width, and fonts — then exports a compliant PDF/X-1a. Everything that used to require multiple freelancers, multiple tools, and multiple weeks happens in one place.
+                </p>
+                <p className="mt-3">
+                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. When you are ready to export, paid plans start at a fraction of what a single freelancer session costs. No juggling vendors. No waiting weeks. No guessing why your upload got rejected.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/[0.04]">
+              <p className="font-display font-bold text-lg text-white">The bottom line for first-time authors:</p>
+              <p className="mt-2 text-neutral-300">
+                You do not need to spend hundreds or thousands of dollars across multiple freelancers to get your book print-ready. You do not need to wait weeks. SparkPrep is a complete Automated Publishing Production System — from idea to print-ready — so you can publish with confidence on your first try.
+              </p>
+              <div className="mt-4">
+                <Link to="/register" className="btn-gold px-6 py-3 font-mono-spec text-xs tracking-widest uppercase inline-flex items-center gap-2 btn-industrial">
+                  Try SparkPrep Free <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -172,8 +264,43 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-neutral-900 py-8 text-xs text-neutral-600 font-mono-spec tracking-widest uppercase text-center">
-        © Legenddary — Publish · Automate · Elevate · We Build. You Legenddary.
+      <footer className="border-t border-neutral-900 py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-4 gap-8 text-sm">
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Product</div>
+              <div className="space-y-2">
+                <Link to="/pricing" className="block text-neutral-400 hover:text-white transition-colors">Plans & Pricing</Link>
+                <Link to="/audit" className="block text-neutral-400 hover:text-white transition-colors">99¢ Audit</Link>
+                <Link to="/specs" className="block text-neutral-400 hover:text-white transition-colors">Spec Library</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Get Started</div>
+              <div className="space-y-2">
+                <Link to="/register" className="block text-neutral-400 hover:text-white transition-colors">Create Free Account</Link>
+                <Link to="/login" className="block text-neutral-400 hover:text-white transition-colors">Log In</Link>
+                <Link to="/audit" className="block text-neutral-400 hover:text-white transition-colors">Run an Audit</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Learn</div>
+              <div className="space-y-2">
+                <a href="#self-publishing-guide" className="block text-neutral-400 hover:text-white transition-colors">First-Time Author Guide</a>
+                <Link to="/specs" className="block text-neutral-400 hover:text-white transition-colors">Platform Specs</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Company</div>
+              <div className="space-y-2">
+                <a href="https://legenddary.com" className="block text-neutral-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Legenddary.com</a>
+              </div>
+            </div>
+          </div>
+          <div className="mt-10 pt-6 border-t border-neutral-900 text-xs text-neutral-600 font-mono-spec tracking-widest uppercase text-center">
+            © Legenddary — Publish · Automate · Elevate · We Build. You Legenddary.
+          </div>
+        </div>
       </footer>
     </div>
   );

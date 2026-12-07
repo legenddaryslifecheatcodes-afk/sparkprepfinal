@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
@@ -230,6 +230,25 @@ export default function Pricing() {
 
         <div className="mt-12 text-center">
           <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Upgrade or downgrade any time — new limits apply on the next billing cycle.</span>
+        </div>
+
+        {/* Internal links */}
+        <div className="mt-16 border-t border-neutral-800 pt-12">
+          <h3 className="font-mono-spec text-xs tracking-widest uppercase text-neutral-500 mb-6">[ Explore SparkPrep ]</h3>
+          <div className="grid md:grid-cols-3 gap-4">
+            <Link to="/" className="marketing-surface p-6 hover:border-[#D4AF37]/40 transition-colors group">
+              <div className="font-display font-bold text-lg text-white group-hover:text-[#D4AF37] transition-colors">What is SparkPrep?</div>
+              <p className="text-sm text-neutral-400 mt-2">See how our Automated Publishing Production System takes you from idea to print-ready.</p>
+            </Link>
+            <Link to="/audit" className="marketing-surface p-6 hover:border-[#FF6A00]/40 transition-colors group">
+              <div className="font-display font-bold text-lg text-white group-hover:text-[#FF6A00] transition-colors">99¢ Audit</div>
+              <p className="text-sm text-neutral-400 mt-2">Not ready to commit? Run a one-time preflight audit on any file — no account needed.</p>
+            </Link>
+            <Link to="/specs" className="marketing-surface p-6 hover:border-[#D4AF37]/40 transition-colors group">
+              <div className="font-display font-bold text-lg text-white group-hover:text-[#D4AF37] transition-colors">Spec Library</div>
+              <p className="text-sm text-neutral-400 mt-2">Browse the exact print specifications for every supported platform.</p>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

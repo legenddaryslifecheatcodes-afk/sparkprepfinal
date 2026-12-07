@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
@@ -231,6 +231,27 @@ export default function AuditLanding() {
               <p className="text-sm text-neutral-400 mt-2 leading-relaxed">{f.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Internal links */}
+      <section className="border-t border-neutral-900 bg-neutral-950">
+        <div className="max-w-6xl mx-auto px-6 py-16">
+          <h3 className="font-mono-spec text-xs tracking-widest uppercase text-neutral-500 mb-6">[ Explore SparkPrep ]</h3>
+          <div className="grid md:grid-cols-3 gap-4">
+            <Link to="/" className="marketing-surface p-6 hover:border-[#D4AF37]/40 transition-colors group">
+              <div className="font-display font-bold text-lg text-white group-hover:text-[#D4AF37] transition-colors">What is SparkPrep?</div>
+              <p className="text-sm text-neutral-400 mt-2">Learn how our Automated Publishing Production System takes you from idea to print-ready.</p>
+            </Link>
+            <Link to="/pricing" className="marketing-surface p-6 hover:border-[#D4AF37]/40 transition-colors group">
+              <div className="font-display font-bold text-lg text-white group-hover:text-[#D4AF37] transition-colors">Plans & Pricing</div>
+              <p className="text-sm text-neutral-400 mt-2">Free tier, single-book plans, and studio subscriptions. Find the right fit.</p>
+            </Link>
+            <Link to="/specs" className="marketing-surface p-6 hover:border-[#D4AF37]/40 transition-colors group">
+              <div className="font-display font-bold text-lg text-white group-hover:text-[#D4AF37] transition-colors">Spec Library</div>
+              <p className="text-sm text-neutral-400 mt-2">Browse the exact print specs for KDP, IngramSpark, Barnes & Noble, and Lulu.</p>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

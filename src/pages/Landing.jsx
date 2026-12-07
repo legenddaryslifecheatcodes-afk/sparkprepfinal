@@ -51,6 +51,9 @@ export default function Landing() {
               <Link to="/pricing" className="border border-neutral-700 text-white px-7 py-4 font-mono-spec text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] btn-industrial" data-testid="hero-cta-secondary">
                 See Pricing
               </Link>
+              <Link to="/specs" className="border border-neutral-700 text-white px-7 py-4 font-mono-spec text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] btn-industrial" data-testid="hero-cta-specs">
+                Spec Library
+              </Link>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-6 text-xs font-mono-spec tracking-widest text-neutral-500 uppercase">
@@ -261,8 +264,43 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-neutral-900 py-8 text-xs text-neutral-600 font-mono-spec tracking-widest uppercase text-center">
-        © Legenddary — Publish · Automate · Elevate · We Build. You Legenddary.
+      <footer className="border-t border-neutral-900 py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-4 gap-8 text-sm">
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Product</div>
+              <div className="space-y-2">
+                <Link to="/pricing" className="block text-neutral-400 hover:text-white transition-colors">Plans & Pricing</Link>
+                <Link to="/audit" className="block text-neutral-400 hover:text-white transition-colors">99¢ Audit</Link>
+                <Link to="/specs" className="block text-neutral-400 hover:text-white transition-colors">Spec Library</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Get Started</div>
+              <div className="space-y-2">
+                <Link to="/register" className="block text-neutral-400 hover:text-white transition-colors">Create Free Account</Link>
+                <Link to="/login" className="block text-neutral-400 hover:text-white transition-colors">Log In</Link>
+                <Link to="/audit" className="block text-neutral-400 hover:text-white transition-colors">Run an Audit</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Learn</div>
+              <div className="space-y-2">
+                <a href="#self-publishing-guide" className="block text-neutral-400 hover:text-white transition-colors">First-Time Author Guide</a>
+                <Link to="/specs" className="block text-neutral-400 hover:text-white transition-colors">Platform Specs</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Company</div>
+              <div className="space-y-2">
+                <a href="https://legenddary.com" className="block text-neutral-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Legenddary.com</a>
+              </div>
+            </div>
+          </div>
+          <div className="mt-10 pt-6 border-t border-neutral-900 text-xs text-neutral-600 font-mono-spec tracking-widest uppercase text-center">
+            © Legenddary — Publish · Automate · Elevate · We Build. You Legenddary.
+          </div>
+        </div>
       </footer>
     </div>
   );

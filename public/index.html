@@ -4,19 +4,19 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0A0A0A" />
-        <meta name="description" content="SparkPrep checks your book cover and interior files against the exact rules KDP, IngramSpark, and Barnes & Noble use to reject submissions -- bleed, trim, CMYK, DPI, fonts -- then fixes what it can, before you upload." />
+        <meta name="description" content="Free book preflight engine for self-publishers. SparkPrep checks your cover and interior PDF against KDP, IngramSpark, Barnes & Noble, and Lulu specs — DPI, CMYK, bleed, trim, spine width, fonts — auto-fixes issues, and exports print-ready PDF/X-1a in minutes." />
         <link rel="canonical" href="https://sparkprep.legenddary.com/" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="SparkPrep" />
-        <meta property="og:title" content="SparkPrep — Stop guessing why your book got rejected" />
-        <meta property="og:description" content="Preflight and auto-fix your book cover and interior for KDP, IngramSpark, Barnes & Noble, and Lulu -- bleed, trim, CMYK, DPI, and more. Print-ready PDF/X-1a in minutes." />
+        <meta property="og:title" content="SparkPrep — Free Book Preflight Engine for Self-Publishers" />
+        <meta property="og:description" content="Upload your book PDF. SparkPrep checks DPI, CMYK, bleed, spine width and fonts against KDP, IngramSpark, B&N and Lulu specs — fixes issues — exports print-ready PDF/X-1a in minutes. Free to start." />
         <meta property="og:url" content="https://sparkprep.legenddary.com/" />
         <meta property="og:image" content="https://sparkprep.legenddary.com/brand/sparkprep-logo.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="SparkPrep — Stop guessing why your book got rejected" />
-        <meta name="twitter:description" content="Preflight and auto-fix your book cover and interior for KDP, IngramSpark, Barnes & Noble, and Lulu -- bleed, trim, CMYK, DPI, and more." />
+        <meta name="twitter:title" content="SparkPrep — Free Book Preflight Engine for Self-Publishers" />
+        <meta name="twitter:description" content="Upload your book PDF. SparkPrep checks DPI, CMYK, bleed, spine width and fonts against KDP, IngramSpark, B&N and Lulu specs — fixes issues — exports print-ready PDF/X-1a. Free to start." />
         <meta name="twitter:image" content="https://sparkprep.legenddary.com/brand/sparkprep-logo.png" />
 
         <script type="application/ld+json">
@@ -34,6 +34,63 @@
             "priceCurrency": "USD",
             "description": "Free tier with unlimited previews and compliance reports"
           }
+        }
+        </script>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a book preflight check?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A book preflight check scans your cover and interior PDF files against the exact print specifications required by platforms like KDP, IngramSpark, Barnes & Noble, and Lulu. It catches problems like wrong DPI, RGB instead of CMYK color mode, incorrect bleed margins, and spine width errors before you upload — so your book does not get rejected."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does professional book formatting cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Hiring a freelance book formatter typically costs $200 to $1,500 depending on page count, complexity, and turnaround time. Interior formatting alone runs $150 to $800, and cover design adds $200 to $700 more. The process usually takes 1 to 4 weeks. SparkPrep's preflight engine checks and auto-fixes your files for free, with paid export starting at a fraction of freelancer rates."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does KDP keep rejecting my book?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The most common reasons KDP rejects books are: images below 300 DPI, RGB color mode instead of CMYK, missing or incorrect bleed (0.125 inches required), wrong trim size, spine width that does not match page count, and fonts that are not embedded. SparkPrep checks all of these automatically and fixes what it can."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is PDF/X-1a and why do I need it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PDF/X-1a is a print-industry standard file format that guarantees your PDF contains embedded fonts, CMYK colors, and correct bleed — everything a printer needs to reproduce your book exactly as designed. IngramSpark, KDP, and other print-on-demand platforms accept or prefer PDF/X-1a files because they eliminate most common print errors."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Preflight Your Book for Print-on-Demand",
+          "description": "Use SparkPrep to check and fix your book files before uploading to KDP, IngramSpark, or Barnes & Noble.",
+          "step": [
+            {"@type": "HowToStep", "name": "Choose your platform", "text": "Select whether you are publishing on IngramSpark, KDP, Barnes & Noble, or Lulu."},
+            {"@type": "HowToStep", "name": "Set trim size and paper stock", "text": "Enter your book's trim dimensions and choose your paper type (cream, white, glossy)."},
+            {"@type": "HowToStep", "name": "Enter your page count", "text": "Type your total page count so SparkPrep can calculate the exact spine width."},
+            {"@type": "HowToStep", "name": "Upload your file", "text": "Drop your cover or interior PDF into SparkPrep. It scans DPI, color mode, bleed, fonts, and trim."},
+            {"@type": "HowToStep", "name": "Export print-ready PDF/X-1a", "text": "SparkPrep auto-fixes issues and exports a fully compliant PDF/X-1a ready to upload."}
+          ]
         }
         </script>
 
@@ -55,7 +112,7 @@
         work correctly both with client-side routing and a non-root public URL.
         Learn how to configure a non-root public URL by running `npm run build`.
         -->
-        <title>Legenddary · SparkPrep — Publish. Automate. Elevate.</title>
+        <title>SparkPrep — Free Book Preflight Engine for Self-Publishers | Fix KDP & IngramSpark Rejections</title>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
     </head>
     <body>

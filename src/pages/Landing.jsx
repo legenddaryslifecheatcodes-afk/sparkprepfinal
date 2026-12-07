@@ -5,7 +5,7 @@ import FoundersLaunchBanner from "@/components/FoundersLaunchBanner";
 import { LogoMark, SparkPrepLogo } from "@/components/Logo";
 import BrandWatermark from "@/components/BrandWatermark";
 import GuaranteeSeal from "@/components/GuaranteeSeal";
-import { CheckCircle2, Zap, FileCheck2, Palette, Ruler, Layers, Flame, ArrowRight } from "lucide-react";
+import { CheckCircle2, Zap, FileCheck2, Palette, Ruler, Layers, Flame, ArrowRight, AlertTriangle, DollarSign, Clock, Shield } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -32,14 +32,13 @@ export default function Landing() {
             </span>
 
             <h1 className="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tighter mt-8 leading-[0.9]" data-testid="hero-title">
-              Ship a book<br />
-              without<br />
-              <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>prepress</span><br />
-              headaches.
+              Your book,<br />
+              <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>print-ready</span><br />
+              in minutes.
             </h1>
 
             <p className="mt-8 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              Drop any cover or interior file into <span className="text-white font-semibold">Legenddary's Smart SparkPrep Engine</span> — it auto-fixes DPI, CMYK, bleed and spine width, then exports a fully compliant PDF/X-1a for IngramSpark, KDP, Barnes & Noble and Lulu.
+              Upload your cover or interior PDF. SparkPrep checks DPI, CMYK, bleed, spine width, and fonts — fixes what it can — and exports a print-ready PDF/X-1a. Works with KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -101,6 +100,96 @@ export default function Landing() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Commercial / Demo Video */}
+      <section className="border-t border-neutral-900 bg-neutral-950">
+        <div className="max-w-4xl mx-auto px-6 py-16 text-center">
+          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ See It In Action ]</span>
+          <h2 className="font-display font-black text-3xl md:text-4xl tracking-tighter mt-3">Watch how SparkPrep works</h2>
+          <div className="mt-8 aspect-video bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden">
+            {/* Replace the placeholder below with your video embed */}
+            <div className="text-neutral-500 font-mono-spec text-sm tracking-widest uppercase" id="sparkprep-demo-video">
+              <p className="text-neutral-400 text-lg mb-2">Commercial Coming Soon</p>
+              <p className="text-xs text-neutral-600">Drop your YouTube or Vimeo embed here</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* First-Time Self-Publisher Guide — SEO content targeting long-tail keywords */}
+      <section className="border-t border-neutral-900" id="self-publishing-guide">
+        <div className="max-w-4xl mx-auto px-6 py-24">
+          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ New to Self-Publishing? ]</span>
+          <h2 className="font-display font-black text-3xl md:text-5xl tracking-tighter mt-3">
+            Why every first-time author needs a <span className="text-[#D4AF37]">preflight engine</span>
+          </h2>
+
+          <article className="mt-12 space-y-10 text-neutral-300 leading-relaxed">
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-red-500/40 bg-red-500/10 mt-1">
+                <AlertTriangle className="w-5 h-5 text-red-400" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">The problem: rejected uploads and wasted weeks</h3>
+                <p className="mt-2">
+                  You finished your manuscript. You formatted it. You uploaded to KDP or IngramSpark. Then you got the dreaded rejection email: "Your file does not meet our specifications." Maybe the images are 150 DPI instead of 300. Maybe the colors are RGB instead of CMYK. Maybe the bleed is off by a fraction of an inch. These platforms do not tell you exactly what is wrong — they just say no.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-amber-500/40 bg-amber-500/10 mt-1">
+                <DollarSign className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">Option 1: Hire a freelancer — $500 to $2,000+</h3>
+                <p className="mt-2">
+                  A professional book formatter charges <strong className="text-white">$150 to $800 for interior layout</strong> and <strong className="text-white">$200 to $700 for cover design</strong>. That is $350 to $1,500 before you even know if the files will pass the platform's checks. Turnaround is typically <strong className="text-white">1 to 4 weeks</strong>. If the formatter misses a spec, you go back and forth again. For a first-time author on a budget, that is a lot of money and time riding on someone else getting it right.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-amber-500/40 bg-amber-500/10 mt-1">
+                <Clock className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">Option 2: Professional prepress service — $800 to $3,000+</h3>
+                <p className="mt-2">
+                  Some authors go straight to a prepress or publishing-services company. These outfits handle formatting, preflight, and sometimes even printing. Expect to pay <strong className="text-white">$800 to $3,000</strong> depending on the package. Turnaround is <strong className="text-white">2 to 6 weeks</strong>. Quality is usually high, but the price is out of reach for most indie authors publishing their first book.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-[#D4AF37]/40 bg-[#D4AF37]/10 mt-1">
+                <Shield className="w-5 h-5 text-[#D4AF37]" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — check and fix your files in minutes</h3>
+                <p className="mt-2">
+                  SparkPrep is a <strong className="text-white">preflight engine built for self-publishers</strong>. Upload your cover or interior PDF and SparkPrep instantly scans it against the exact rules KDP, IngramSpark, Barnes & Noble, and Lulu use. It checks DPI, color mode, bleed, trim, spine width, and embedded fonts. When something is off, it auto-fixes what it can and tells you exactly what still needs attention — in plain English, not prepress jargon.
+                </p>
+                <p className="mt-3">
+                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. When you are ready to export a print-ready PDF/X-1a, paid plans start at a fraction of what a single freelancer session costs. No waiting weeks. No guessing why your upload got rejected.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/[0.04]">
+              <p className="font-display font-bold text-lg text-white">The bottom line for first-time authors:</p>
+              <p className="mt-2 text-neutral-300">
+                You do not need to spend hundreds or thousands of dollars to get your book print-ready. You do not need to wait weeks. SparkPrep checks your files the same way the platforms do — before you upload — so you can publish with confidence on your first try.
+              </p>
+              <div className="mt-4">
+                <Link to="/register" className="btn-gold px-6 py-3 font-mono-spec text-xs tracking-widest uppercase inline-flex items-center gap-2 btn-industrial">
+                  Try SparkPrep Free <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

@@ -1,0 +1,35 @@
+# SparkPrep — Automated Publishing Production System (APPS)
+
+> SparkPrep is an Automated Publishing Production System that takes self-published authors from idea to print-ready. It is not just a preflight tool — it is a complete production system covering manuscript formatting, interior layout, cover design compliance, barcode and ISBN verification, PDF/X-1a export, and print-spec validation for Amazon KDP, IngramSpark, Barnes & Noble Press, and Lulu.
+
+## Key Pages
+
+- Home: https://sparkprep.legenddary.com/
+- Pricing: https://sparkprep.legenddary.com/pricing
+- Free Audit: https://sparkprep.legenddary.com/audit
+- Print Spec Library: https://sparkprep.legenddary.com/specs
+- Self-Publishing Cost Guide: https://sparkprep.legenddary.com/#self-publishing-guide
+- Sign Up: https://sparkprep.legenddary.com/register
+
+## What SparkPrep Does
+
+SparkPrep replaces the expensive, slow process of hiring freelancers or prepress services for book production. Instead of paying $500-$3,000+ and waiting weeks, authors get automated formatting, compliance checks, and print-ready exports in one system.
+
+### The 5-Step Workflow
+1. Upload your manuscript
+2. Choose your trim size and print specs
+3. SparkPrep formats interior and cover automatically
+4. Run the automated preflight audit (PDF/X-1a, bleed, spine, barcode)
+5. Export print-ready files for any distributor
+
+## Who It's For
+
+- First-time self-published authors who don't know print specs
+- Experienced indie authors who want faster turnaround
+- Small publishers managing multiple titles
+- Authors tired of KDP rejections for formatting errors
+
+## Company
+
+SparkPrep is a product of Legenddary LLC.
+Website: https://legenddary.com

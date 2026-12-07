@@ -28,17 +28,17 @@ export default function Landing() {
             </div>
 
             <span className="mt-8 inline-flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37] border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-1.5" data-testid="hero-tag">
-              CMYK · 300 DPI · PDF/X-1a · Print-Ready in Minutes
+              APPS · Automated Publishing Production System
             </span>
 
             <h1 className="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tighter mt-8 leading-[0.9]" data-testid="hero-title">
-              Your book,<br />
+              From idea to<br />
               <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>print-ready</span><br />
-              in minutes.
+              in one system.
             </h1>
 
             <p className="mt-8 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              Upload your cover or interior PDF. SparkPrep checks DPI, CMYK, bleed, spine width, and fonts — fixes what it can — and exports a print-ready PDF/X-1a. Works with KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
+              SparkPrep is an <span className="text-white font-semibold">Automated Publishing Production System</span> — interior formatting, cover design, preflight checks, auto-fixes, and compliant PDF/X-1a export. Everything you need to go from idea to published, for KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -123,7 +123,7 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto px-6 py-24">
           <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ New to Self-Publishing? ]</span>
           <h2 className="font-display font-black text-3xl md:text-5xl tracking-tighter mt-3">
-            Why every first-time author needs a <span className="text-[#D4AF37]">preflight engine</span>
+            Why every first-time author needs an <span className="text-[#D4AF37]">Automated Publishing Production System</span>
           </h2>
 
           <article className="mt-12 space-y-10 text-neutral-300 leading-relaxed">
@@ -168,12 +168,12 @@ export default function Landing() {
                 <Shield className="w-5 h-5 text-[#D4AF37]" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — check and fix your files in minutes</h3>
+                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — your entire publishing production line in one system</h3>
                 <p className="mt-2">
-                  SparkPrep is a <strong className="text-white">preflight engine built for self-publishers</strong>. Upload your cover or interior PDF and SparkPrep instantly scans it against the exact rules KDP, IngramSpark, Barnes & Noble, and Lulu use. It checks DPI, color mode, bleed, trim, spine width, and embedded fonts. When something is off, it auto-fixes what it can and tells you exactly what still needs attention — in plain English, not prepress jargon.
+                  SparkPrep is an <strong className="text-white">Automated Publishing Production System (APPS)</strong> built for self-publishers. It does not just check your files — it takes you from idea to print-ready. Interior formatting, cover design, preflight checks against KDP, IngramSpark, Barnes & Noble, and Lulu specs, auto-fixes for DPI, color mode, bleed, trim, spine width, and fonts — then exports a compliant PDF/X-1a. Everything that used to require multiple freelancers, multiple tools, and multiple weeks happens in one place.
                 </p>
                 <p className="mt-3">
-                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. When you are ready to export a print-ready PDF/X-1a, paid plans start at a fraction of what a single freelancer session costs. No waiting weeks. No guessing why your upload got rejected.
+                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. When you are ready to export, paid plans start at a fraction of what a single freelancer session costs. No juggling vendors. No waiting weeks. No guessing why your upload got rejected.
                 </p>
               </div>
             </div>
@@ -181,7 +181,7 @@ export default function Landing() {
             <div className="mt-8 p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/[0.04]">
               <p className="font-display font-bold text-lg text-white">The bottom line for first-time authors:</p>
               <p className="mt-2 text-neutral-300">
-                You do not need to spend hundreds or thousands of dollars to get your book print-ready. You do not need to wait weeks. SparkPrep checks your files the same way the platforms do — before you upload — so you can publish with confidence on your first try.
+                You do not need to spend hundreds or thousands of dollars across multiple freelancers to get your book print-ready. You do not need to wait weeks. SparkPrep is a complete Automated Publishing Production System — from idea to print-ready — so you can publish with confidence on your first try.
               </p>
               <div className="mt-4">
                 <Link to="/register" className="btn-gold px-6 py-3 font-mono-spec text-xs tracking-widest uppercase inline-flex items-center gap-2 btn-industrial">

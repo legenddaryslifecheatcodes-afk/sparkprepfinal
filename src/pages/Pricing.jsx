@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import { usePricing, money, isBookModel, specialNote, savePercent } from "@/lib/pricing";
 import { useAuth } from "@/context/AuthContext";
@@ -76,6 +76,12 @@ export default function Pricing() {
               : <PricesUpdating />}
           </>
         )}
+        <div className="mt-10 pt-6 border-t border-neutral-800 flex flex-wrap gap-4 text-xs text-neutral-500">
+          <Link to="/" className="hover:text-white transition-colors">What is SparkPrep?</Link>
+          <Link to="/audit" className="hover:text-white transition-colors">Free Book Check</Link>
+          <Link to="/specs" className="hover:text-white transition-colors">Spec Library</Link>
+          <Link to="/guides/sparkprep-vs-hiring-a-freelancer/" className="hover:text-white transition-colors">SparkPrep vs Freelancer</Link>
+        </div>
       </div>
     </div>
   );

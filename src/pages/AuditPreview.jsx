@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
@@ -190,6 +190,11 @@ export default function AuditPreview() {
             For interiors, the standard audit checks <span className="text-neutral-300">page 1</span> of your file. The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
           </p>
         )}
+        <div className="mt-8 pt-6 border-t border-neutral-800 flex flex-wrap gap-4 text-xs text-neutral-500">
+          <Link to="/" className="hover:text-white transition-colors">What is SparkPrep?</Link>
+          <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
+          <Link to="/guides/what-is-preflight-first-time-authors/" className="hover:text-white transition-colors">What is Preflight?</Link>
+        </div>
       </div>
     </div>
   );

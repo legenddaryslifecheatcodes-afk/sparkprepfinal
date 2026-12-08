@@ -50,6 +50,12 @@ export default function Register() {
           </button>
         </form>
         <p className="mt-6 text-sm text-neutral-500">Already have one? <Link to={`/login${window.location.search}`} className="text-white underline" data-testid="link-login">Log in</Link></p>
+        <div className="mt-8 pt-6 border-t border-neutral-800 flex flex-wrap gap-4 text-xs text-neutral-500">
+          <Link to="/" className="hover:text-white transition-colors">What is SparkPrep?</Link>
+          <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
+          <Link to="/audit" className="hover:text-white transition-colors">Free Book Check</Link>
+          <Link to="/specs" className="hover:text-white transition-colors">Spec Library</Link>
+        </div>
       </div>
     </div>
   );

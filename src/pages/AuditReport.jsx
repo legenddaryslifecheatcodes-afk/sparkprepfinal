@@ -271,6 +271,14 @@ export default function AuditReport() {
             </Link>
           </div>
         )}
+
+        <div className="mt-10 pt-6 border-t border-neutral-800 flex flex-wrap gap-4 text-xs text-neutral-500">
+          <Link to="/" className="hover:text-white transition-colors">What is SparkPrep?</Link>
+          <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
+          <Link to="/audit" className="hover:text-white transition-colors">Run Another Check</Link>
+          <Link to="/specs" className="hover:text-white transition-colors">Spec Library</Link>
+          <Link to="/guides/what-is-preflight-first-time-authors/" className="hover:text-white transition-colors">What is Preflight?</Link>
+        </div>
       </div>
     </div>
   );

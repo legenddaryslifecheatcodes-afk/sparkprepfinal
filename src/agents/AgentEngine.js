@@ -77,10 +77,16 @@ function createDefaultState() {
     activityLog: [],
     dailyReports: [],
     metrics: {
-      siteVisits: { today: 0, mtd: 0, lastMonth: 0 },
-      subscribers: { total: 0, target: 45 },
-      revenue: { mtd: 0, target: 3400 },
-      conversions: { trial: 0, paid: 0 },
+      siteVisits: { today: null, mtd: null, lastMonth: null },
+      subscribers: { total: null, target: 45 },
+      revenue: { mtd: null, target: 3400 },
+      conversions: { trial: null, paid: null },
+      totalUsers: null,
+      totalProjects: null,
+      emailLeads: { total: null, mtd: null },
+      dataSources: {},
+      backendConnected: false,
+      lastSync: null,
     },
     dataLoop: {
       marketingToPromo: [],
@@ -862,16 +868,24 @@ class AgentEngine {
     try {
       const { data } = await api.get('/admin/stats');
       if (data) {
-        this.state.metrics.siteVisits.today = data.visits_today || 0;
-        this.state.metrics.siteVisits.mtd = data.visits_mtd || 0;
-        this.state.metrics.siteVisits.lastMonth = data.visits_last_month || 0;
-        this.state.metrics.subscribers.total = data.subscribers || 0;
-        this.state.metrics.revenue.mtd = data.revenue_mtd || 0;
-        this.state.metrics.conversions.trial = data.trial_signups || 0;
-        this.state.metrics.conversions.paid = data.paid_conversions || 0;
+        // null means the data source is unavailable; 0 means actual zero.
+        // We preserve null so the UI can distinguish "no data source" from "zero activity".
+        this.state.metrics.siteVisits.today = data.visits_today;
+        this.state.metrics.siteVisits.mtd = data.visits_mtd;
+        this.state.metrics.siteVisits.lastMonth = data.visits_last_month;
+        this.state.metrics.subscribers.total = data.subscribers;
+        this.state.metrics.revenue.mtd = data.revenue_mtd;
+        this.state.metrics.conversions.trial = data.trial_signups;
+        this.state.metrics.conversions.paid = data.paid_conversions;
+        this.state.metrics.totalUsers = data.total_users;
+        this.state.metrics.totalProjects = data.total_projects;
+        this.state.metrics.emailLeads = { total: data.email_leads_total, mtd: data.email_leads_mtd };
+        this.state.metrics.dataSources = data.data_sources || {};
+        this.state.metrics.backendConnected = true;
+        this.state.metrics.lastSync = data.generated_at;
       }
     } catch {
-      // Backend stats endpoint may not exist yet — metrics stay at last known values
+      this.state.metrics.backendConnected = false;
     }
   }
 

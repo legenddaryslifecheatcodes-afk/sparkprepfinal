@@ -33,15 +33,27 @@ const TIER_STYLES = {
 
 /* ─── Sub-components ────────────────────────────────────────────────────── */
 
+function metricDisplay(value) {
+  if (value === null || value === undefined) return { text: 'DATA UNAVAILABLE', unavailable: true };
+  if (typeof value === 'number') return { text: value.toLocaleString(), unavailable: false };
+  return { text: String(value), unavailable: false };
+}
+
 function KpiCard({ label, value, sub, accent }) {
+  const display = typeof value === 'object' && value !== null && 'text' in value ? value : metricDisplay(value);
   return (
     <div style={{
       background: '#1a2035', border: '1px solid #2a3550', borderRadius: 10,
-      padding: '14px 16px', borderTop: `2px solid ${accent}`, minWidth: 0,
+      padding: '14px 16px', borderTop: `2px solid ${display.unavailable ? '#5a6478' : accent}`, minWidth: 0,
     }}>
       <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: 1, color: '#5a6478', marginBottom: 6 }}>{label}</div>
-      <div style={{ fontSize: 24, fontWeight: 800, fontFamily: "'JetBrains Mono', monospace", color: accent }}>{value}</div>
-      {sub && <div style={{ fontSize: 11, marginTop: 4, color: '#10b981' }}>{sub}</div>}
+      <div style={{
+        fontSize: display.unavailable ? 11 : 24,
+        fontWeight: display.unavailable ? 500 : 800,
+        fontFamily: "'JetBrains Mono', monospace",
+        color: display.unavailable ? '#ef4444' : accent,
+      }}>{display.text}</div>
+      {sub && !display.unavailable && <div style={{ fontSize: 11, marginTop: 4, color: '#10b981' }}>{sub}</div>}
     </div>
   );
 }
@@ -190,11 +202,12 @@ export default function CommandCenter() {
       ['bouncedQuick'],
       ['referral', 'visitedPricing', 'downloadedGuide'],
     ];
-    const name = names[Math.floor(Math.random() * names.length)] + '-' + Date.now().toString(36).slice(-4);
+    const name = '[TEST] ' + names[Math.floor(Math.random() * names.length)] + '-' + Date.now().toString(36).slice(-4);
     addLead({
       name,
       source: sources[Math.floor(Math.random() * sources.length)],
       signals: signalSets[Math.floor(Math.random() * signalSets.length)],
+      isTest: true,
     });
   }
 
@@ -205,8 +218,8 @@ export default function CommandCenter() {
       <div style={styles.topBar}>
         <div style={styles.logo}>SPARKPREP AI COMMAND CENTER</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#8892a8' }}>
-          <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
-          All Systems Operational
+          <span style={{ width: 7, height: 7, borderRadius: '50%', background: state.metrics.backendConnected ? '#10b981' : '#ef4444', display: 'inline-block' }} />
+          {state.metrics.backendConnected ? 'Backend Connected' : 'Backend Disconnected'}
         </div>
         <div style={{ marginLeft: 'auto', fontSize: 11, color: '#5a6478', fontFamily: "'JetBrains Mono', monospace" }}>
           Cycle #{state.cycleCount} | Agents: {totalAgents}/{totalAgents}
@@ -232,7 +245,7 @@ export default function CommandCenter() {
 
             <div style={{ ...styles.grid, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
               <KpiCard label="Active Agents" value={totalAgents} sub="All online" accent="#3b82f6" />
-              <KpiCard label="Site Visits (MTD)" value={state.metrics.siteVisits.mtd.toLocaleString()} sub={state.metrics.siteVisits.lastMonth > 0 ? `Last month: ${state.metrics.siteVisits.lastMonth.toLocaleString()}` : 'From backend'} accent="#10b981" />
+              <KpiCard label="Site Visits (MTD)" value={state.metrics.siteVisits.mtd} sub={state.metrics.siteVisits.lastMonth != null ? `Last month: ${state.metrics.siteVisits.lastMonth.toLocaleString()}` : undefined} accent="#10b981" />
               <KpiCard label="Active Leads" value={leads.filter(l => l.status !== 'converted').length} accent="#8b5cf6" />
               <KpiCard label="Hot Leads" value={leads.filter(l => classifyLead(l.score) === 'hot').length} sub="Expedited to Sales" accent="#ef4444" />
               <KpiCard label="Subscribers" value={state.metrics.subscribers.total} sub={`Target: ${state.metrics.subscribers.target}`} accent="#f59e0b" />
@@ -366,7 +379,7 @@ export default function CommandCenter() {
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
               <h2 style={{ fontSize: 20, fontWeight: 700 }}>Lead Scoring Board</h2>
-              <button style={{ ...styles.btn, marginLeft: 'auto' }} onClick={handleAddTestLead}>+ Simulate New Lead</button>
+              <button style={{ ...styles.btn, marginLeft: 'auto', border: '1px solid rgba(245,158,11,0.4)', color: '#f59e0b' }} onClick={handleAddTestLead}>⚠ Add Test Lead (sandbox only)</button>
             </div>
 
             <div style={{ ...styles.grid, gridTemplateColumns: 'repeat(3, 1fr)', marginBottom: 16 }}>
@@ -489,7 +502,7 @@ export default function CommandCenter() {
                 </div>
 
                 <div style={{ ...styles.grid, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
-                  <KpiCard label="Site Visits (MTD)" value={report.metrics.siteVisits.mtd.toLocaleString()} accent="#10b981" />
+                  <KpiCard label="Site Visits (MTD)" value={report.metrics.siteVisits.mtd} accent="#10b981" />
                   <KpiCard label="Total Leads" value={report.pipeline.total} accent="#8b5cf6" />
                   <KpiCard label="Hot / Warm / Cold" value={`${report.pipeline.hot}/${report.pipeline.warm}/${report.pipeline.cold}`} accent="#ef4444" />
                   <KpiCard label="Conversions" value={report.pipeline.converted} accent="#f59e0b" />

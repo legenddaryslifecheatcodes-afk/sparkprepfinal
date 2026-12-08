@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
-import { Copy, Plus, ShieldOff, Star, Users, KeyRound, ChevronRight, ChevronDown } from "lucide-react";
+import { Copy, Plus, ShieldOff, Star, Users, KeyRound, ChevronRight, ChevronDown, Mail, Download, Lock } from "lucide-react";
 
 const STATUS_COLOR = {
   unredeemed: "text-emerald-400 border-emerald-500/30 bg-emerald-500/5",
@@ -75,6 +75,11 @@ export default function AdminBeta() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Admin · Beta program ]</span>
         <h1 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-2" data-testid="admin-title">Beta command center.</h1>
+
+        <a href="/admin/traffic" className="mt-6 inline-block btn-gold px-5 py-2.5 font-mono-spec text-xs tracking-widest uppercase" data-testid="admin-traffic-link">See site traffic</a>
+
+        <EmailList />
+        <LockedTitleFix />
 
         {/* Stat strip */}
         <div className="mt-8 grid md:grid-cols-6 gap-3">
@@ -238,6 +243,284 @@ export default function AdminBeta() {
             </div>
           )}
         </div>
+
+        <BookFlags />
+        <Backups />
+        <UnsolvedCases />
+      </div>
+    </div>
+  );
+}
+
+// Customer-data backups: SparkPrep saves one every night (last 7 kept on the server); "Download backup now"
+// gives the owner a copy for a USB drive at home, so no lockout or accident can cost SparkPrep its customers.
+function Backups() {
+  const [list, setList] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { api.get("/admin/backups").then(({ data }) => setList(data.backups)).catch(() => setList([])); }, []);
+
+  const save = async (path, fallbackName) => {
+    setBusy(path);
+    try {
+      const res = await api.get(path, { responseType: "blob" });
+      const name = (res.headers["content-disposition"] || "").match(/filename="?([^";]+)/)?.[1] || fallbackName;
+      const url = URL.createObjectURL(res.data);
+      const a = document.createElement("a");
+      a.href = url; a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);   // freeing it instantly can cancel the download in some browsers
+      toast.success("Backup downloaded — copy it to your USB drive.");
+    } catch (e) { toast.error("Backup download failed."); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <div className="mt-12" data-testid="backups">
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Keep SparkPrep safe ]</span>
+      <h2 className="font-display font-black text-2xl tracking-tight mt-1">Backups</h2>
+      <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
+        Every customer account, book project and payment record. SparkPrep saves a backup every night and keeps the last 7.
+        Download one regularly and copy it to your USB drive at home — then no lockout or accident can cost you your customers.
+      </p>
+      <button
+        onClick={() => save("/admin/backup", "sparkprep-backup.json.gz")}
+        disabled={!!busy}
+        className="mt-4 px-4 py-2.5 btn-gold font-mono-spec text-xs tracking-widest uppercase disabled:opacity-50"
+        data-testid="download-backup"
+      >
+        {busy === "/admin/backup" ? "Preparing…" : "Download backup now"}
+      </button>
+      {list && list.length > 0 && (
+        <div className="mt-4 space-y-1">
+          {list.map((b) => (
+            <div key={b.name} className="flex items-center justify-between text-xs text-neutral-400 max-w-xl">
+              <span>Nightly · {new Date(b.created_at).toLocaleString()} · {Math.max(1, Math.round(b.bytes / 1024))} KB</span>
+              <button onClick={() => save(`/admin/backups/${b.name}`, b.name)} disabled={!!busy} className="text-[#D4AF37] underline disabled:opacity-50">
+                Download
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Every issue SparkPrep couldn't fix -- details only, never the customer's file. The owner's goal: this
+// list stays empty, because SparkPrep has no issue it can't fix. Mark one solved once SparkPrep can fix it.
+function UnsolvedCases() {
+  const [cases, setCases] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const load = () => api.get("/admin/unsolved-cases").then(({ data }) => setCases(data.cases)).catch(() => setCases([]));
+  useEffect(() => { load(); }, []);
+
+  const solved = async (caseId) => {
+    setBusy(caseId);
+    try {
+      await api.post(`/admin/unsolved-cases/${caseId}/solved`);
+      toast.success("Marked solved.");
+      load();
+    } catch (e) { toast.error(fmtErr(e.response?.data?.detail)); }
+    finally { setBusy(null); }
+  };
+
+  return (
+    <div className="mt-12" data-testid="unsolved-cases">
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Goal: nothing SparkPrep can't fix ]</span>
+      <h2 className="font-display font-black text-2xl tracking-tight mt-1">Unsolved cases</h2>
+      <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
+        Every issue SparkPrep couldn't fix on its own — from Repair Bay or at export — with the book's specs and what went
+        wrong. Details only; customers' files are never kept. When SparkPrep learns to fix one, mark it solved.
+      </p>
+      {cases === null ? (
+        <div className="mt-4 font-mono-spec text-xs text-neutral-500">Loading…</div>
+      ) : cases.length === 0 ? (
+        <div className="mt-4 text-sm text-emerald-400">Nothing open — SparkPrep fixed everything it's seen.</div>
+      ) : (
+        <div className="mt-4 space-y-2">
+          {cases.map((c) => (
+            <div key={c.case_id} className="marketing-surface p-4" data-testid="unsolved-case-row">
+              <div className="flex items-start justify-between gap-4 flex-wrap">
+                <div className="text-sm">
+                  <span className="font-mono-spec text-[10px] tracking-widest uppercase mr-2 text-amber-400">
+                    {c.source === "export" ? "At export" : "Repair Bay"}
+                  </span>
+                  <span className="text-white font-semibold">{c.platform} · {c.trim_size} · {c.binding} · {c.page_count}pp</span>
+                  <div className="font-mono-spec text-[10px] text-neutral-500 mt-1">
+                    last seen {new Date(c.last_seen).toLocaleString()} · seen {c.times_seen}×
+                  </div>
+                </div>
+                <button
+                  onClick={() => solved(c.case_id)}
+                  disabled={busy === c.case_id}
+                  className="px-3 py-1.5 border border-emerald-500 text-emerald-400 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-emerald-500/10 disabled:opacity-50"
+                >
+                  Mark solved
+                </button>
+              </div>
+              <ul className="mt-2 text-xs text-neutral-300 space-y-1">
+                {(c.open || []).map((o, i) => (
+                  <li key={i}><span className="text-amber-300">{o.title}</span>{o.why ? ` — ${o.why}` : ""}</li>
+                ))}
+              </ul>
+              {c.file_facts && Object.keys(c.file_facts).length > 0 && (
+                <div className="mt-2 font-mono-spec text-[10px] text-neutral-500">
+                  {Object.entries(c.file_facts).map(([slot, f]) => (
+                    <div key={slot}>{slot}: {Object.entries(f).map(([k, v]) => `${k} ${v}`).join(" · ")}</div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Exports the same-book check blocked ("different") or let through while unsure ("unclear").
+// "Same book — allow" resets that book's fingerprint so its next export becomes the new baseline.
+function BookFlags() {
+  const [flags, setFlags] = useState(null);
+  const [busy, setBusy] = useState(null);
+
+  const load = () => api.get("/admin/book-flags").then(({ data }) => setFlags(data.flags)).catch(() => setFlags([]));
+  useEffect(() => { load(); }, []);
+
+  const allow = async (projectId) => {
+    setBusy(projectId);
+    try {
+      await api.post("/admin/book-flags/rebaseline", { project_id: projectId });
+      toast.success("Allowed — their next export becomes the new baseline.");
+      load();
+    } catch (e) { toast.error(fmtErr(e.response?.data?.detail)); }
+    finally { setBusy(null); }
+  };
+
+  const open = (flags || []).filter((f) => !f.reviewed);
+  return (
+    <div className="mt-12" data-testid="book-flags">
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Same-book check ]</span>
+      <h2 className="font-display font-black text-2xl tracking-tight mt-1">Flagged books</h2>
+      <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
+        One book pass covers one book and its revisions. <span className="text-red-300">Blocked</span> means the files looked like a
+        different book. <span className="text-amber-300">Unsure</span> means the export was allowed but couldn't be confirmed.
+        If a customer emails that it really is the same book, press "Same book — allow".
+      </p>
+      {flags === null ? (
+        <div className="mt-4 font-mono-spec text-xs text-neutral-500">Loading…</div>
+      ) : open.length === 0 ? (
+        <div className="mt-4 text-sm text-neutral-500">Nothing to review.</div>
+      ) : (
+        <div className="mt-4 space-y-2">
+          {open.map((f) => (
+            <div key={f.id} className="marketing-surface p-4 flex items-center justify-between gap-4 flex-wrap" data-testid="book-flag-row">
+              <div className="text-sm">
+                <span className={`font-mono-spec text-[10px] tracking-widest uppercase mr-2 ${f.blocked ? "text-red-400" : "text-amber-400"}`}>
+                  {f.blocked ? "Blocked" : "Unsure"}
+                </span>
+                <span className="text-white font-semibold">{f.project_name || "Untitled"}</span>
+                <span className="text-neutral-400"> · {f.user_email || f.user_id}</span>
+                <div className="font-mono-spec text-[10px] text-neutral-500 mt-1">
+                  {new Date(f.created_at).toLocaleString()}
+                  {f.details?.interior_similarity != null && ` · interior match ${Math.round(f.details.interior_similarity * 100)}%`}
+                  {f.details?.cover_similarity != null && ` · cover match ${Math.round(f.details.cover_similarity * 100)}%`}
+                </div>
+              </div>
+              <button
+                onClick={() => allow(f.project_id)}
+                disabled={busy === f.project_id}
+                className="px-3 py-1.5 border border-[#D4AF37] text-[#D4AF37] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#D4AF37]/10 disabled:opacity-50"
+              >
+                Same book — allow
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Every email SparkPrep has: free tool users (the email box on the free calculators) plus real accounts.
+function EmailList() {
+  const [info, setInfo] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    api.get("/admin/leads").then(({ data }) => setInfo(data)).catch(() => setInfo({ count: 0, from_free_tools: 0, emails: [] }));
+  }, []);
+
+  const download = async () => {
+    setBusy(true);
+    try {
+      const { data, headers } = await api.get("/admin/leads.csv", { responseType: "blob" });
+      const name = (headers["content-disposition"] || "").match(/filename="([^"]+)"/)?.[1] || "sparkprep-emails.csv";
+      const url = URL.createObjectURL(data);
+      const a = document.createElement("a");
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) { toast.error(fmtErr(e.response?.data?.detail)); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <div className="mt-8 marketing-surface p-6 border-[#D4AF37]/30" data-testid="email-list-panel">
+      <div className="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Email list ]</span>
+          <h2 className="font-display font-black text-2xl tracking-tight mt-1 flex items-center gap-2">
+            <Mail className="w-5 h-5 text-[#D4AF37]" /> {info ? info.count : "…"} emails
+          </h2>
+          <p className="text-sm text-neutral-400 mt-1">
+            {info ? `${info.from_free_tools} from the free tools, the rest from accounts.` : "Loading…"}
+          </p>
+        </div>
+        <button onClick={download} disabled={busy} className="btn-gold px-5 py-2.5 font-mono-spec text-xs tracking-widest uppercase flex items-center gap-2 btn-industrial disabled:opacity-50" data-testid="email-list-download">
+          <Download className="w-3.5 h-3.5" /> {busy ? "Preparing…" : "Download all emails"}
+        </button>
+      </div>
+      {info?.emails?.length > 0 && (
+        <ul className="mt-4 text-sm text-neutral-300 space-y-1">
+          {info.emails.slice(0, 5).map((r) => (
+            <li key={r.email} className="flex justify-between gap-3 border-b border-neutral-800 py-1">
+              <span className="truncate">{r.email}</span>
+              <span className="font-mono-spec text-[10px] text-neutral-500 shrink-0">{r.where_from}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// The owner's override for a locked title or author name (a real typo a customer emailed about).
+function LockedTitleFix() {
+  const [form, setForm] = useState({ project_id: "", name: "", author_name: "" });
+  const [busy, setBusy] = useState(false);
+
+  const save = async () => {
+    setBusy(true);
+    try {
+      const { data } = await api.post("/admin/projects/title", form);
+      toast.success(`Updated: "${data.name}"${data.author_name ? ` by ${data.author_name}` : ""}`);
+      setForm({ project_id: "", name: "", author_name: "" });
+    } catch (e) { toast.error(fmtErr(e.response?.data?.detail)); }
+    finally { setBusy(false); }
+  };
+
+  const field = "mt-1 w-full bg-black border border-neutral-800 focus:border-[#D4AF37] px-3 py-2 text-sm text-white outline-none";
+  return (
+    <div className="mt-4 marketing-surface p-6" data-testid="locked-title-panel">
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Locked titles ]</span>
+      <h2 className="font-display font-black text-2xl tracking-tight mt-1 flex items-center gap-2"><Lock className="w-5 h-5 text-[#D4AF37]" /> Correct a locked title</h2>
+      <p className="text-sm text-neutral-400 mt-1">For a real typo only. Paste the customer's book link, then the correct title and author name.</p>
+      <div className="mt-4 grid md:grid-cols-[1.4fr_1fr_1fr_auto] gap-3 items-end">
+        <input value={form.project_id} onChange={(e) => setForm({ ...form, project_id: e.target.value })} placeholder="Book link (…/editor/…)" className={field} data-testid="locked-title-book" />
+        <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Correct title" className={field} data-testid="locked-title-name" />
+        <input value={form.author_name} onChange={(e) => setForm({ ...form, author_name: e.target.value })} placeholder="Correct author name" className={field} data-testid="locked-title-author" />
+        <button onClick={save} disabled={busy || !form.project_id.trim() || !form.name.trim()} className="btn-gold px-5 py-2.5 font-mono-spec text-xs tracking-widest uppercase btn-industrial disabled:opacity-50" data-testid="locked-title-save">
+          {busy ? "Saving…" : "Save"}
+        </button>
       </div>
     </div>
   );

@@ -4,14 +4,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api, fmtErr } from "@/lib/api";
+import { usePricing, isBookModel } from "@/lib/pricing";
 import { toast } from "sonner";
+import TitleLockNotice from "@/components/TitleLockNotice";
 
 export default function NewProjectDialog({ open, onOpenChange, onCreated }) {
   const [specs, setSpecs] = useState(null);
+  const bookModel = isBookModel(usePricing());
   const [form, setForm] = useState({
     name: "Untitled Book", platform: "kdp", trim_size: "6x9",
-    paper_type: "white_50lb", binding: "paperback", page_count: 200, project_type: "cover",
-    series_name: "",
+    paper_type: "white_50lb", binding: "paperback", page_count: 200, project_type: "combined",
+    series_name: "", author_name: "",
   });
   const [busy, setBusy] = useState(false);
 
@@ -40,6 +43,10 @@ export default function NewProjectDialog({ open, onOpenChange, onCreated }) {
           <div>
             <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Title</Label>
             <Input value={form.name} onChange={e=>setForm({...form, name: e.target.value})} className="mt-1" data-testid="np-name" />
+          </div>
+          <div>
+            <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Author name</Label>
+            <Input value={form.author_name} onChange={e=>setForm({...form, author_name: e.target.value})} className="mt-1" placeholder="As it appears on the cover" data-testid="np-author" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -91,16 +98,21 @@ export default function NewProjectDialog({ open, onOpenChange, onCreated }) {
               <Input type="number" min={24} value={form.page_count} onChange={e=>setForm({...form, page_count: parseInt(e.target.value)||0})} className="mt-1" data-testid="np-pages" />
             </div>
             <div>
-              <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Type</Label>
+              <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">This book needs</Label>
               <Select value={form.project_type} onValueChange={v => setForm({...form, project_type: v})}>
                 <SelectTrigger className="mt-1" data-testid="np-type"><SelectValue /></SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="combined">Cover + Interior</SelectItem>
                   <SelectItem value="cover">Cover only</SelectItem>
                   <SelectItem value="interior">Interior only</SelectItem>
-                  <SelectItem value="combined">Cover + Interior</SelectItem>
                 </SelectContent>
               </Select>
             </div>
+            {bookModel && (
+              <p className="col-span-2 text-xs text-neutral-500" data-testid="np-one-book-note">
+                Cover, interior, or both is one book at one price. Keep both parts in this one project, and add the other part later if you need to.
+              </p>
+            )}
           </div>
           <div>
             <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Series (optional)</Label>
@@ -113,7 +125,8 @@ export default function NewProjectDialog({ open, onOpenChange, onCreated }) {
             />
             <p className="text-[11px] text-neutral-500 mt-1">Books sharing a series name get checked for consistent trim/binding/paper from the dashboard.</p>
           </div>
-          <button onClick={submit} disabled={busy} className="w-full bg-black text-white py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-800 disabled:opacity-50 btn-industrial" data-testid="np-submit">
+          <TitleLockNotice title={form.name} author={form.author_name} confirm={false} testid="np-names" />
+          <button onClick={submit} disabled={busy} className="w-full bg-black text-white py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-800 disabled:opacity-50 btn-industrial" data-testid="np-submit" data-next-step="Click to create">
             {busy ? "Creating…" : "Create Project"}
           </button>
         </div>

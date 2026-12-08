@@ -4,13 +4,20 @@ import { api, fmtErr, API_URL } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
-import FoundersBanner from "@/components/FoundersBanner";
 import NewProjectDialog from "@/components/NewProjectDialog";
 import BrandWatermark from "@/components/BrandWatermark";
-import { Plus, FileText, Trash2, Layers, ShieldAlert, PackageCheck, Download, ChevronDown } from "lucide-react";
+import { Plus, FileText, Trash2, Layers, ShieldAlert, PackageCheck, Download, ChevronDown, PenTool, NotebookPen, AlertTriangle } from "lucide-react";
+import { usePricing, money, isBookModel } from "@/lib/pricing";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const pricing = usePricing();
+  const bookModel = isBookModel(pricing);
+  const [books, setBooks] = useState(null);
+  useEffect(() => {
+    if (!bookModel) return;
+    api.get("/me/books").then(({ data }) => setBooks(data)).catch(() => setBooks(null));
+  }, [bookModel]);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
@@ -89,7 +96,6 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-[#F7F7F9]">
       <Nav dark={false} />
-      <FoundersBanner />
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
@@ -103,6 +109,9 @@ export default function Dashboard() {
         </div>
 
         {/* Usage */}
+        {bookModel ? (
+          <BookStats books={books} pricing={pricing} projectCount={projects.length} />
+        ) : (
         <div className="grid md:grid-cols-5 gap-4 mt-10">
           <div className="bg-white border border-neutral-200 p-6" data-testid="stat-tier">
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Plan</div>
@@ -132,6 +141,24 @@ export default function Dashboard() {
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Platforms unlocked</div>
             <div className="font-display font-black text-2xl mt-2 tracking-tight">{tier === "free" ? 2 : 4}</div>
           </div>
+        </div>
+        )}
+
+        {/* Make a book from scratch: the two free studios, each sends its work into a book here */}
+        <div className="mt-10 grid md:grid-cols-2 gap-4" data-testid="studio-shortcuts">
+          {[
+            ["/cover-studio", PenTool, "Design a cover", "Cover Studio: free templates and fonts, front, spine and back sized to your book."],
+            ["/interior-studio", NotebookPen, "Write the inside pages", "Interior Studio: type or bring in Word, pick a book style, watch the printed pages build."],
+          ].map(([to, I, title, text]) => (
+            <Link key={to} to={to} className="bg-white border border-neutral-200 hover:border-black p-5 flex items-start gap-4 transition-colors">
+              <I className="w-6 h-6 text-[#D4AF37] shrink-0 mt-0.5" />
+              <span>
+                <span className="block font-display font-bold text-lg tracking-tight">{title}</span>
+                <span className="block text-sm text-neutral-600 mt-0.5">{text}</span>
+                <span className="block font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 mt-2">Free · Sends straight into a book here →</span>
+              </span>
+            </Link>
+          ))}
         </div>
 
         {/* Series consistency */}
@@ -233,12 +260,12 @@ export default function Dashboard() {
                 <FileText className="w-8 h-8 mx-auto text-neutral-400" />
                 <p className="font-display font-bold text-2xl tracking-tight mt-4">No projects yet</p>
                 <p className="text-neutral-500 mt-2">Kick off your first print-ready book in under a minute.</p>
-                <button onClick={() => setOpen(true)} className="mt-6 bg-black text-white px-6 py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-800 btn-industrial" data-testid="empty-new-project">Create Project</button>
+                <button onClick={() => setOpen(true)} className="mt-6 bg-black text-white px-6 py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-800 btn-industrial" data-testid="empty-new-project" data-next-step="Start your first book" data-next-step-priority="2">Create Project</button>
               </div>
             </div>
           ) : (
             <div className="grid md:grid-cols-3 gap-4">
-              {projects.map(p => (
+              {projects.map((p, idx) => (
                 <div key={p.id} className={`bg-white border p-6 transition-colors group ${selected.has(p.id) ? "border-black" : "border-neutral-200 hover:border-black"}`} data-testid={`project-${p.id}`}>
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
@@ -266,7 +293,18 @@ export default function Dashboard() {
                     <div>Paper · {p.paper_type.split("_")[0]}</div>
                     <div>Bind · {p.binding.split("_")[0]}</div>
                   </div>
-                  <button onClick={() => nav(`/editor/${p.id}`)} className="mt-6 w-full border border-black py-2 font-mono-spec text-xs tracking-widest uppercase hover:bg-black hover:text-white transition-colors btn-industrial" data-testid={`open-${p.id}`}>
+                  {p.cover_refit && (
+                    <div className="mt-4 text-xs text-amber-800 bg-amber-50 border border-amber-200 p-2 flex items-start gap-1.5" data-testid={`refit-${p.id}`}>
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-px" />
+                      <div className="flex-1">
+                        The page count changed, so the cover needs its new spine.
+                        <button onClick={() => nav(`/cover-studio?book=${p.id}&refit=1`)} className="mt-2 w-full btn-gold py-1.5 font-mono-spec text-[10px] tracking-widest uppercase btn-industrial" data-testid={`refit-go-${p.id}`} data-next-step="Click to fix" data-next-step-label={`Re-fit the cover of ${p.name}`} data-next-step-priority="2">
+                          Re-fit my cover
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  <button onClick={() => nav(`/editor/${p.id}`)} className="mt-6 w-full border border-black py-2 font-mono-spec text-xs tracking-widest uppercase hover:bg-black hover:text-white transition-colors btn-industrial" data-testid={`open-${p.id}`} {...(idx === 0 ? { "data-next-step": "Pick up where you left off", "data-next-step-label": `Open ${p.name}` } : {})}>
                     Open Editor →
                   </button>
                 </div>
@@ -276,6 +314,50 @@ export default function Dashboard() {
         </div>
       </div>
       <NewProjectDialog open={open} onOpenChange={setOpen} onCreated={(p) => { setOpen(false); nav(`/editor/${p.id}`); }} />
+    </div>
+  );
+}
+
+function BookStats({ books, pricing, projectCount }) {
+  const available = books?.available_books ?? 0;
+  const active = books?.active_windows || [];
+  const soonest = active.length ? Math.min(...active.map((w) => w.seconds_left)) : null;
+  const sub = books?.subscription;
+  const monthly = pricing?.membership || pricing?.plans?.find((p) => p.id === "book_1");
+  const daysLeft = soonest != null ? Math.max(0, Math.ceil(soonest / 86400)) : null;
+  return (
+    <div className="grid md:grid-cols-4 gap-4 mt-10" data-testid="book-stats">
+      <div className="bg-white border border-neutral-200 p-6" data-testid="stat-books-ready">
+        <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Books ready to start</div>
+        <div className="font-display font-black text-2xl mt-2 tracking-tight">{books ? available : "—"}</div>
+        <Link to="/pricing" className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 hover:text-black mt-4 inline-block">
+          Get a book · {money(books?.book_price_cents ?? pricing?.book?.price_cents)} →
+        </Link>
+      </div>
+      <div className="bg-white border border-neutral-200 p-6" data-testid="stat-books-active">
+        <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Active books</div>
+        <div className="font-display font-black text-2xl mt-2 tracking-tight">{books ? active.length : "—"}</div>
+        {daysLeft != null && (
+          <div className="mt-2 font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500">
+            Next window ends in {daysLeft} day{daysLeft === 1 ? "" : "s"}
+          </div>
+        )}
+      </div>
+      <div className="bg-white border border-neutral-200 p-6" data-testid="stat-subscription">
+        <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">{pricing?.membership ? "Membership" : "Subscription"}</div>
+        <div className="font-display font-black text-2xl mt-2 tracking-tight">
+          {sub ? `${sub.plan_name}${sub.status && sub.status !== "active" ? ` · ${sub.status}` : ""}` : "None"}
+        </div>
+        {!sub && monthly && (
+          <Link to="/pricing" className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 hover:text-black mt-4 inline-block">
+            {pricing?.membership ? `Join · ${money(monthly.price_cents)}/month, books ${money(monthly.book_price_cents)} →` : `${money(monthly.price_cents)}/month →`}
+          </Link>
+        )}
+      </div>
+      <div className="bg-white border border-neutral-200 p-6" data-testid="stat-projects">
+        <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Projects</div>
+        <div className="font-display font-black text-2xl mt-2 tracking-tight">{projectCount}</div>
+      </div>
     </div>
   );
 }

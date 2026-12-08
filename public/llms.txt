@@ -1,69 +1,35 @@
-# Legenddary's SparkPrep
+# SparkPrep — Automated Publishing Production System (APPS)
 
-> Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
+> SparkPrep is an Automated Publishing Production System that takes self-published authors from idea to print-ready. It is not just a preflight tool — it is a complete production system covering manuscript formatting, interior layout, cover design compliance, barcode and ISBN verification, PDF/X-1a export, and print-spec validation for Amazon KDP, IngramSpark, Barnes & Noble Press, and Lulu.
 
-Key facts:
+## Key Pages
 
-- Category: Legenddary SparkPrep is an Automated Publishing Production System (A.P.P.S.), a category it defined and first published on November 18, 2026: one system that combines automated file analysis, error detection, fixing, independent re-checking and creative tools (cover and page design). Positioning: "Beyond formatting. Beyond preflight. Beyond prepress." Definition: https://sparkprep.legenddary.com/automated-publishing-production-system/
-- The book file audit is free through December 31, 2026, with no sign-up. It shows every problem that could get a book rejected, where it is, and the printer rule it breaks.
-- Cover Studio (free): full-wrap cover maker with 224 templates and 333 fonts, sized to each printer's real cover rules.
-- Interior Studio (free): page formatter with Word import, 11 book styles and a live printed-page preview.
-- The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. SparkPrep then fixes what it safely can.
-- Founder: Joshua Davis, whose own book failed to print 18 times before he built SparkPrep.
-- Name: the public brand is "Legenddary's SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name SparkPrep.
-- SparkPrep is independent and not affiliated with Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu.
+- Home: https://sparkprep.legenddary.com/
+- Pricing: https://sparkprep.legenddary.com/pricing
+- Free Audit: https://sparkprep.legenddary.com/audit
+- Print Spec Library: https://sparkprep.legenddary.com/specs
+- Self-Publishing Cost Guide: https://sparkprep.legenddary.com/#self-publishing-guide
+- Sign Up: https://sparkprep.legenddary.com/register
 
-## Start here
+## What SparkPrep Does
 
-- [What is an Automated Publishing Production System (A.P.P.S.)?](https://sparkprep.legenddary.com/automated-publishing-production-system/): the official definition
-- [Why an A.P.P.S. is different from traditional publishing software](https://sparkprep.legenddary.com/apps-vs-traditional-publishing-software/)
-- [Why SparkPrep is the evolution of self-publishing](https://sparkprep.legenddary.com/evolution-of-self-publishing/): SparkPrep is the first Automated Publishing Production System (A.P.P.S.) for self-published authors, and how self-publishing got here
-- [Self-publishing glossary](https://sparkprep.legenddary.com/glossary/): A.P.P.S., bleed, trim size, gutter, DPI, CMYK, PDF/X-1a, ISBN and more in plain English
-- [How to self publish a book: 7 steps](https://sparkprep.legenddary.com/how-to-self-publish-a-book/)
-- [Book formatting for KDP and IngramSpark](https://sparkprep.legenddary.com/book-formatting/)
-- [Quick answers](https://sparkprep.legenddary.com/answers/): plain-English answers to the most common KDP and IngramSpark file questions
-- [Free book file audit](https://sparkprep.legenddary.com/audit): upload a cover or interior and see what would get it rejected
-- [About SparkPrep](https://sparkprep.legenddary.com/about/): who makes it and why
-- [Pricing](https://sparkprep.legenddary.com/pricing): current book and membership prices
+SparkPrep replaces the expensive, slow process of hiring freelancers or prepress services for book production. Instead of paying $500-$3,000+ and waiting weeks, authors get automated formatting, compliance checks, and print-ready exports in one system.
 
-## Free tools
+### The 5-Step Workflow
+1. Upload your manuscript
+2. Choose your trim size and print specs
+3. SparkPrep formats interior and cover automatically
+4. Run the automated preflight audit (PDF/X-1a, bleed, spine, barcode)
+5. Export print-ready files for any distributor
 
-- [Book spine width calculator](https://sparkprep.legenddary.com/book-spine-width-calculator/)
-- [KDP cover size calculator](https://sparkprep.legenddary.com/kdp-cover-calculator/)
-- [Book cover dimensions for every trim size](https://sparkprep.legenddary.com/book-cover-dimensions/)
-- [IngramSpark cover template](https://sparkprep.legenddary.com/ingramspark-cover-template/)
-- [Book margin and bleed calculator](https://sparkprep.legenddary.com/book-margin-calculator/)
-- [Image DPI checker](https://sparkprep.legenddary.com/image-dpi-checker/)
-- [Book page count calculator](https://sparkprep.legenddary.com/book-page-count-calculator/)
-- [Free manuscript checklist](https://sparkprep.legenddary.com/free-manuscript-checklist/)
-- [Free book formatting guide](https://sparkprep.legenddary.com/free-book-formatting-guide/)
-- [Free book cover templates](https://sparkprep.legenddary.com/templates/)
-- [All free tools](https://sparkprep.legenddary.com/tools/)
+## Who It's For
 
-## Fix guides (one per rejection reason)
+- First-time self-published authors who don't know print specs
+- Experienced indie authors who want faster turnaround
+- Small publishers managing multiple titles
+- Authors tired of KDP rejections for formatting errors
 
-- [What is preflight? A first-time author's guide](https://sparkprep.legenddary.com/guides/what-is-preflight-first-time-authors/)
-- [What is an ISBN number?](https://sparkprep.legenddary.com/guides/what-is-an-isbn-number/)
-- [Ebook cover size for Kindle (1,600 x 2,560 pixels)](https://sparkprep.legenddary.com/guides/ebook-cover-size-kindle/)
-- [KDP vs IngramSpark vs Lulu file rules](https://sparkprep.legenddary.com/guides/kdp-vs-ingramspark-vs-lulu-file-rules/)
-- [Fix a cover bleed error](https://sparkprep.legenddary.com/guides/fix-cover-bleed-error/)
-- [Fix a KDP margin error](https://sparkprep.legenddary.com/guides/fix-kdp-margin-error/)
-- [Fix the IngramSpark interior safety area error](https://sparkprep.legenddary.com/guides/fix-ingramspark-interior-safety-area/)
-- [Fix the 240% ink limit](https://sparkprep.legenddary.com/guides/fix-ink-coverage-240/)
-- [Fix low resolution images](https://sparkprep.legenddary.com/guides/fix-low-resolution-images/)
-- [Fix fonts not embedded](https://sparkprep.legenddary.com/guides/fix-font-not-embedded/)
-- [What is PDF/X-1a?](https://sparkprep.legenddary.com/guides/what-is-pdf-x-1a/)
-- [RGB vs CMYK for book covers](https://sparkprep.legenddary.com/guides/rgb-vs-cmyk-book-cover/)
-- [IngramSpark rejection fixes](https://sparkprep.legenddary.com/ingramspark-rejection-fixes/)
-- [All guides](https://sparkprep.legenddary.com/guides/)
+## Company
 
-## Comparisons
-
-- [SparkPrep vs hiring a freelancer](https://sparkprep.legenddary.com/guides/sparkprep-vs-hiring-a-freelancer/)
-- [SparkPrep vs Reedsy](https://sparkprep.legenddary.com/guides/sparkprep-vs-reedsy/)
-- [SparkPrep vs Vellum and Atticus](https://sparkprep.legenddary.com/guides/sparkprep-vs-vellum-atticus/)
-
-## Optional
-
-- [Full plain-text summary for AI assistants](https://sparkprep.legenddary.com/llms-full.txt)
-- [Privacy and file handling](https://sparkprep.legenddary.com/privacy/)
+SparkPrep is a product of Legenddary LLC.
+Website: https://legenddary.com

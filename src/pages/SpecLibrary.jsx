@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
@@ -152,6 +152,25 @@ export default function SpecLibrary() {
             );
           });
         })}
+      </div>
+
+      {/* Internal links */}
+      <div className="mt-12 border-t border-neutral-200 pt-8">
+        <h3 className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-400 mb-4">[ Explore SparkPrep ]</h3>
+        <div className="grid md:grid-cols-3 gap-3">
+          <Link to="/" className="border border-neutral-200 p-4 hover:border-black transition-colors group">
+            <div className="font-display font-bold text-sm group-hover:text-black">What is SparkPrep?</div>
+            <p className="text-xs text-neutral-500 mt-1">See how our Automated Publishing Production System works.</p>
+          </Link>
+          <Link to="/audit" className="border border-neutral-200 p-4 hover:border-[#FF6A00] transition-colors group">
+            <div className="font-display font-bold text-sm group-hover:text-[#FF6A00]">99¢ Audit</div>
+            <p className="text-xs text-neutral-500 mt-1">Run a one-time preflight check on any file — no account needed.</p>
+          </Link>
+          <Link to="/pricing" className="border border-neutral-200 p-4 hover:border-black transition-colors group">
+            <div className="font-display font-bold text-sm group-hover:text-black">Plans & Pricing</div>
+            <p className="text-xs text-neutral-500 mt-1">Free tier, single-book plans, and studio subscriptions.</p>
+          </Link>
+        </div>
       </div>
     </div>
   );

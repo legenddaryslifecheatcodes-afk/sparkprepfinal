@@ -1,0 +1,30 @@
+{
+  "/": {
+    "title": "Free KDP & IngramSpark Book Check | A.P.P.S. by Legenddary SparkPrep",
+    "description": "Legenddary SparkPrep A.P.P.S. checks, fixes and prepares print-ready books to meet KDP, IngramSpark, Lulu and Barnes & Noble Press specifications."
+  },
+  "/pricing": {
+    "title": "Pricing: One Price Per Book, Cover and Interior | Legenddary's SparkPrep",
+    "description": "Start with a free audit, your first step into the SparkPrep A.P.P.S. Then get your cover and interior fixed and print-ready for KDP, IngramSpark, B&N and Lulu."
+  },
+  "/specs": {
+    "title": "KDP Trim Sizes, Margins & Bleed + IngramSpark Specs | Legenddary's SparkPrep",
+    "description": "Every KDP trim size, margin and bleed rule in one place, plus IngramSpark, Barnes & Noble Press and Lulu specs and hardcover templates, side by side. Free."
+  },
+  "/cover-studio": {
+    "title": "Free Book Cover Maker for KDP & IngramSpark | Legenddary's SparkPrep",
+    "description": "Design a full book cover (front, spine and back) sized exactly for KDP, IngramSpark, Barnes & Noble or Lulu. 224 free templates, 333 free fonts, print guides, an AI cover designer and a 3D preview."
+  },
+  "/interior-studio": {
+    "title": "Free Book Formatting Tool for KDP & IngramSpark | Legenddary's SparkPrep",
+    "description": "Write or import your Word manuscript and watch real printed pages build beside you: 11 book styles, AI spelling and wording help, and margins set to KDP, IngramSpark, Barnes & Noble or Lulu's own rules."
+  },
+  "/audit": {
+    "title": "Free Book File Audit: KDP & IngramSpark File Checker | Legenddary's SparkPrep",
+    "description": "Free this holiday season, no sign-up: upload your book cover or interior and see every problem KDP or IngramSpark would reject it for, from bleed and spine width to margins, DPI, ink and fonts."
+  },
+  "/register": {
+    "title": "Create Your Free SparkPrep Account | Legenddary's SparkPrep",
+    "description": "Create a free SparkPrep account to check your book cover and interior files against KDP and IngramSpark print rules."
+  }
+}

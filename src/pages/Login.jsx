@@ -17,7 +17,9 @@ export default function Login() {
     try {
       await login(email, pw);
       toast.success("Signed in");
-      nav("/dashboard");
+      // Back to where they came from (e.g. the Cover Studio), only ever a page on this site.
+      const next = new URLSearchParams(window.location.search).get("next");
+      nav(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
     } catch (err) {
       toast.error(fmtErr(err.response?.data?.detail) || err.message);
     } finally { setBusy(false); }
@@ -38,17 +40,11 @@ export default function Login() {
             <label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Password</label>
             <input type="password" required value={pw} onChange={e=>setPw(e.target.value)} className="mt-2 w-full bg-transparent border border-neutral-700 px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" data-testid="login-password" />
           </div>
-          <button type="submit" disabled={busy} className="w-full btn-gold py-3.5 font-mono-spec text-xs tracking-widest uppercase disabled:opacity-50 btn-industrial" data-testid="login-submit">
+          <button type="submit" disabled={busy} className="w-full btn-gold py-3.5 font-mono-spec text-xs tracking-widest uppercase disabled:opacity-50 btn-industrial" data-testid="login-submit" data-next-step="Click to sign in">
             {busy ? "Signing in…" : "Continue"}
           </button>
         </form>
-        <p className="mt-6 text-sm text-neutral-500">No account? <Link to="/register" className="text-white underline" data-testid="link-register">Create one</Link></p>
-        <div className="mt-8 pt-6 border-t border-neutral-800 flex flex-wrap gap-4 text-xs text-neutral-500">
-          <Link to="/" className="hover:text-white transition-colors">What is SparkPrep?</Link>
-          <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
-          <Link to="/audit" className="hover:text-white transition-colors">99¢ Audit</Link>
-          <Link to="/specs" className="hover:text-white transition-colors">Spec Library</Link>
-        </div>
+        <p className="mt-6 text-sm text-neutral-500">No account? <Link to={`/register${window.location.search}`} className="text-white underline" data-testid="link-register">Create one</Link></p>
       </div>
     </div>
   );

@@ -1,8 +1,12 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { Toaster } from "sonner";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import AssistantWidget from "@/components/AssistantWidget";
+import RouteSeo from "@/components/RouteSeo";
+import OpenHouseBanner from "@/components/OpenHouseBanner";
+import NextStepPointer from "@/components/NextStepPointer";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
@@ -19,10 +23,28 @@ import PaymentCancel from "@/pages/PaymentCancel";
 import BetaRedeem from "@/pages/BetaRedeem";
 import BetaFeedback from "@/pages/BetaFeedback";
 import AdminBeta from "@/pages/AdminBeta";
+import AdminTraffic from "@/pages/AdminTraffic";
+import AdminInsights from "@/pages/AdminInsights";
+
+// The Cover Studio carries its own drawing engine, so it loads only when someone opens it.
+const CoverStudio = lazy(() => import("@/pages/CoverStudio"));
+const InteriorStudio = lazy(() => import("@/pages/InteriorStudio"));
+// Legenddary SparkPrep Author Studio (members' workspace, 2026-11-25)
+const StudioHome = lazy(() => import("@/pages/studio/StudioHome"));
+const StudioBook = lazy(() => import("@/pages/studio/StudioBook"));
+const StudioTemplates = lazy(() => import("@/pages/studio/StudioTemplates"));
+const StudioLibrary = lazy(() => import("@/pages/studio/StudioLibrary"));
+const studioWait = <div className="min-h-screen bg-[#0a0908] p-10 text-sm font-mono-spec text-neutral-500">Opening the Author Studio…</div>;
 
 function Protected({ children }) {
-  const { user, loading } = useAuth();
-  if (loading) return <div className="p-10 text-sm font-mono-spec text-neutral-500">Loading…</div>;
+  const { user, loading, openHouse, startGuest } = useAuth();
+  const [guestFailed, setGuestFailed] = useState(false);
+  // During the Open House nobody is sent to log in: a guest account is made for them instead.
+  const makeGuest = !loading && !user && openHouse?.active && !guestFailed;
+  useEffect(() => {
+    if (makeGuest) startGuest().catch(() => setGuestFailed(true));
+  }, [makeGuest]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (loading || makeGuest || (!user && openHouse === null)) return <div className="p-10 text-sm font-mono-spec text-neutral-500">Loading…</div>;
   if (!user) return <Navigate to="/login" replace />;
   return children;
 }
@@ -30,8 +52,17 @@ function Protected({ children }) {
 function AdminOnly({ children }) {
   const { user, loading } = useAuth();
   if (loading) return <div className="p-10 text-sm font-mono-spec text-neutral-500">Loading…</div>;
-  if (!user) return <Navigate to="/login" replace />;
-  if (!user.is_admin) return <Navigate to="/dashboard" replace />;
+  // After logging in, come straight back to the owner page that was asked for (2026-11-28: the owner logged in from
+  // /admin/insights and landed on My Books instead).
+  if (!user) return <Navigate to={`/login?next=${encodeURIComponent(window.location.pathname)}`} replace />;
+  if (!user.is_admin) {
+    return (
+      <div className="p-10 max-w-lg mx-auto text-sm" data-testid="admin-only-notice">
+        <p className="font-semibold">This page is only for the site owner's account.</p>
+        <p className="mt-2 text-neutral-600">You're logged in as {user.email}. Log out and log back in with the owner's account to see it.</p>
+      </div>
+    );
+  }
   return children;
 }
 
@@ -61,21 +92,33 @@ export default function App() {
       <BrowserRouter>
         <Toaster richColors position="top-center" />
         <AssistantWidget />
+        <RouteSeo />
+        <OpenHouseBanner />
+        <NextStepPointer />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/specs" element={<SpecLibrary />} />
+          <Route path="/cover-studio" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening Cover Studio…</div>}><CoverStudio /></Suspense>} />
+          <Route path="/interior-studio" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening Interior Studio…</div>}><InteriorStudio /></Suspense>} />
           <Route path="/audit" element={<AuditLanding />} />
           <Route path="/audit/:id/preview" element={<AuditPreview />} />
           <Route path="/audit/:id/report" element={<AuditReport />} />
           <Route path="/beta/redeem" element={<BetaRedeem />} />
           <Route path="/beta/feedback" element={<Protected><BetaFeedback /></Protected>} />
           <Route path="/admin/beta" element={<AdminOnly><AdminBeta /></AdminOnly>} />
+          <Route path="/admin/traffic" element={<AdminOnly><AdminTraffic /></AdminOnly>} />
+          <Route path="/admin/insights" element={<AdminOnly><AdminInsights /></AdminOnly>} />
           <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
           <Route path="/editor/:id" element={<Protected><Editor /></Protected>} />
           <Route path="/account" element={<Protected><Account /></Protected>} />
+          <Route path="/studio" element={<Protected><Suspense fallback={studioWait}><StudioHome /></Suspense></Protected>} />
+          <Route path="/studio/book/:id" element={<Protected><Suspense fallback={studioWait}><StudioBook /></Suspense></Protected>} />
+          <Route path="/studio/templates" element={<Protected><Suspense fallback={studioWait}><StudioTemplates /></Suspense></Protected>} />
+          <Route path="/studio/library" element={<Protected><Suspense fallback={studioWait}><StudioLibrary /></Suspense></Protected>} />
+          <Route path="/studio/library/:slug" element={<Protected><Suspense fallback={studioWait}><StudioLibrary /></Suspense></Protected>} />
           <Route path="/payment/success" element={<PaymentSuccess />} />
           <Route path="/payment/cancel" element={<PaymentCancel />} />
           <Route path="*" element={<Navigate to="/" />} />

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { api, fmtErr } from "@/lib/api";
+import { usePricing, isBookModel } from "@/lib/pricing";
 import { toast } from "sonner";
-import { ShieldCheck, FileSearch, Lock, Wrench, AlertTriangle } from "lucide-react";
+import { ShieldCheck, FileSearch, Lock, Loader2, Wrench, AlertTriangle, RotateCcw } from "lucide-react";
 
 // Mirrors backend ADVANCED_INTERIOR_PRICE_CENTS in server.py -- keep in sync.
 const PRICE_BY_TIER = {
@@ -13,20 +14,23 @@ const PRICE_BY_TIER = {
 };
 const MAX_PAGES = 300;
 
-export default function AdvancedInteriorCheckCard({ project, user, projectId }) {
-  const [status, setStatus] = useState(null); // null = loading, {paid, runs_used, max_runs, last_run, is_stale}
+function pagesOf(f) {
+  const p = f.pinpoint || {};
+  const list = p.pages || p.pages_affected;
+  if (Array.isArray(list) && list.length) return list;
+  return null;
+}
+
+export default function AdvancedInteriorCheckCard({ project, user, projectId, onProjectChange, refreshKey }) {
+  const [status, setStatus] = useState(null); // null = loading; server shape: {paid, runs_used, max_runs, last_run, is_stale}
   const [purchasing, setPurchasing] = useState(false);
   const [running, setRunning] = useState(false);
+  const bookModel = isBookModel(usePricing());
 
   const tier = user?.tier || "free";
   const price = PRICE_BY_TIER[tier] ?? PRICE_BY_TIER.free;
   const hasSubscriberDiscount = tier !== "free";
   const overPageLimit = (project?.page_count || 0) > MAX_PAGES;
-
-  const loadStatus = () =>
-    api.get(`/projects/${projectId}/interior-check/status`)
-      .then(({ data }) => setStatus(data))
-      .catch(() => setStatus({ paid: false }));
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -35,7 +39,7 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
       api.get(`/projects/${projectId}/interior-check/verify`, { params: { session_id: sessionId } })
         .then(({ data }) => {
           setStatus(data);
-          if (data.paid) toast.success("Advanced Interior Check unlocked");
+          if (data.paid) toast.success("Advanced Interior Check unlocked — press Run to check every page.");
         })
         .catch(() => setStatus({ paid: false }))
         .finally(() => {
@@ -45,9 +49,10 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
         });
       return;
     }
-    loadStatus();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId]);
+    api.get(`/projects/${projectId}/interior-check/status`)
+      .then(({ data }) => setStatus(data))
+      .catch(() => setStatus({ paid: false }));
+  }, [projectId, refreshKey]);
 
   const purchase = async () => {
     setPurchasing(true);
@@ -69,21 +74,23 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
     try {
       const { data } = await api.post(`/projects/${projectId}/interior-check/run`);
       setStatus(data);
-      const fixedCount = data.last_run?.fixed?.length || 0;
-      const unresolvedCount = data.last_run?.unresolved?.length || 0;
-      if (unresolvedCount === 0) toast.success("Advanced Interior Check complete — no issues remain.");
-      else toast.success(`Advanced Interior Check complete — ${fixedCount ? "some issues fixed automatically, " : ""}${unresolvedCount} need your attention.`);
+      const lr = data.last_run;
+      if (lr?.status === "clean") toast.success(`Checked ${lr.file_checked?.pages_checked ?? "all"} pages — no issues remain.`);
+      else toast.warning(`Check complete — ${lr?.unresolved?.length || 0} issue${lr?.unresolved?.length === 1 ? " needs" : "s need"} your attention.`);
+      // A run can replace the stored interior with SparkPrep's repaired file,
+      // so the rest of the editor must reload to show the file actually on record.
+      if (onProjectChange) await onProjectChange();
     } catch (e) {
-      toast.error(fmtErr(e.response?.data?.detail));
+      toast.error(fmtErr(e.response?.data?.detail) || "The check couldn't be completed. Please try again.");
     } finally {
       setRunning(false);
     }
   };
 
-  const runsUsed = status?.runs_used || 0;
-  const maxRuns = status?.max_runs || 3;
-  const runsRemaining = Math.max(0, maxRuns - runsUsed);
-  const lastRun = status?.last_run;
+  const runsUsed = status?.runs_used ?? 0;
+  const maxRuns = status?.max_runs ?? 3;
+  const runsLeft = Math.max(0, maxRuns - runsUsed);
+  const lastRun = status?.last_run || null;
 
   return (
     <section
@@ -95,16 +102,19 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
           <FileSearch className="w-5 h-5 text-[#B8933E] shrink-0 mt-0.5" />
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-display font-black text-lg tracking-tight">Advanced Interior Check</h3>
+              <h3 className="font-display font-black text-lg tracking-tight">{bookModel || status?.included_with_book ? "SparkPrep Standard Check" : "Advanced Interior Check"}</h3>
               <span className="font-mono-spec text-[9px] tracking-widest uppercase bg-[#D4A857] text-black px-1.5 py-0.5">
-                Add-on — not part of your plan
+                {bookModel || status?.included_with_book ? "Included with your book" : "Add-on — not part of your plan"}
               </span>
             </div>
             <p className="text-sm text-neutral-600 mt-1 max-w-2xl">
-              Full structural check of every page (up to {MAX_PAGES}), not just the standard one-page check
-              included with your account. Automatically repairs what it safely can, then tells you exactly
-              what's left. <strong>One-time purchase for this book only</strong> — it does not renew, and it
-              is not a subscription upgrade.
+              {bookModel
+                ? <>Checks every page of your interior (up to {MAX_PAGES}) — standard with every SparkPrep book. SparkPrep fixes
+                    what it safely can, then shows exactly which pages still need you. Run it any time you want a page-by-page
+                    look ({maxRuns} runs included); your export also checks every page automatically before SparkPrep Certified.</>
+                : <>Full structural check of every page (up to {MAX_PAGES}), not just the one-page check included with your account.
+                    SparkPrep fixes what it safely can, then tells you exactly which pages still need your attention.{" "}
+                    <strong>One-time purchase for this book only</strong> — {maxRuns} runs included.</>}
             </p>
           </div>
         </div>
@@ -115,103 +125,46 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
           <div className="font-mono-spec text-xs text-neutral-500">Checking status…</div>
         ) : status.paid ? (
           <div data-testid="interior-check-results">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#8A6D24]">
-                <ShieldCheck className="w-4 h-4" /> Unlocked for this book
-              </div>
-              <span className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500">
-                {runsUsed} of {maxRuns} runs used
-              </span>
-            </div>
-
-            {status.is_stale && (
-              <div className="mt-3 flex items-start gap-2 border border-amber-500/50 bg-amber-50 px-3 py-2 text-sm text-amber-800" data-testid="interior-check-stale">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>You've uploaded a different interior file since this result. Run the check again to see results for your current file.</span>
-              </div>
-            )}
-
-            {!lastRun && (
-              <p className="text-sm text-neutral-600 mt-3">
-                Ready when you are — this scans every page (up to {MAX_PAGES}), fixes what it safely can, and
-                shows you exactly what's left.
-              </p>
-            )}
-
-            {lastRun && (
-              <div className="mt-3" data-testid="interior-check-last-run">
-                <div className="inline-flex items-center gap-1.5 border border-[#D4A857]/50 bg-[#D4A857]/10 px-2.5 py-1" data-testid="pages-checked-proof">
-                  <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#8A6D24] font-bold">
-                    {lastRun.file_checked.pages_checked} of {lastRun.file_checked.total_pages} pages checked
-                    {lastRun.iterations_used > 0 && ` · ${lastRun.iterations_used} repair pass${lastRun.iterations_used > 1 ? "es" : ""}`}
-                  </span>
-                </div>
-
-                {lastRun.fixed?.length > 0 && (
-                  <div className="mt-3">
-                    <div className="flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
-                      <Wrench className="w-3.5 h-3.5" /> Fixed automatically
-                    </div>
-                    <ul className="mt-1.5 space-y-1">
-                      {lastRun.fixed.map((f, i) => (
-                        <li key={i} className="text-xs text-neutral-600 border border-emerald-700/30 bg-emerald-50 px-2.5 py-1.5">
-                          {f.action}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {lastRun.unresolved?.length > 0 ? (
-                  <div className="mt-3">
-                    <div className="text-sm font-semibold text-neutral-800">Needs your attention</div>
-                    <ul className="mt-1.5 space-y-2">
-                      {lastRun.unresolved.map((f, i) => (
-                        <li key={i} className="text-sm border border-[#D4A857]/40 bg-white px-3 py-2">
-                          <div>
-                            <span className="font-mono-spec text-[9px] tracking-widest uppercase mr-2 text-neutral-500">
-                              {f.severity}
-                            </span>
-                            {f.title}
-                          </div>
-                          {f.why_it_fails && <p className="text-xs text-neutral-600 mt-1 leading-relaxed">{f.why_it_fails}</p>}
-                          {f.fix_steps?.length > 0 && (
-                            <ul className="text-xs text-neutral-600 mt-1 list-disc list-inside">
-                              {f.fix_steps.map((step, si) => <li key={si}>{step}</li>)}
-                            </ul>
-                          )}
-                          {f.pinpoint?.pages?.length > 0 && (
-                            <p className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 mt-1">
-                              Page{f.pinpoint.pages.length > 1 ? "s" : ""}: {f.pinpoint.pages.join(", ")}
-                            </p>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <p className="text-sm text-neutral-600 mt-3">
-                    No structural issues remain across all {lastRun.file_checked.total_pages} pages.
+            {running ? (
+              <div className="flex items-start gap-3" data-testid="interior-check-running">
+                <Loader2 className="w-5 h-5 animate-spin text-[#8A6D24] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-sm font-semibold text-[#8A6D24]">Checking every page of your interior…</div>
+                  <p className="text-xs text-neutral-600 mt-1">
+                    Long books can take a few minutes. Keep this tab open — your results will appear here.
                   </p>
-                )}
+                </div>
               </div>
+            ) : !lastRun ? (
+              <div className="flex items-end justify-between flex-wrap gap-4" data-testid="interior-check-ready">
+                <div>
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#8A6D24]">
+                    <ShieldCheck className="w-4 h-4" /> Unlocked — ready to run
+                  </div>
+                  <p className="text-xs text-neutral-600 mt-1 max-w-xl">
+                    Nothing has been checked yet. Press Run to check your interior page by page.
+                  </p>
+                  <p className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 mt-2">
+                    {runsLeft} of {maxRuns} runs left
+                  </p>
+                </div>
+                <button
+                  onClick={runCheck}
+                  disabled={runsLeft === 0}
+                  className="px-6 py-3 bg-[#D4A857] text-black font-mono-spec text-xs tracking-widest uppercase hover:brightness-105 btn-industrial disabled:opacity-50"
+                  data-testid="interior-check-run-btn"
+                >
+                  {bookModel ? "Run Standard Check" : "Run Advanced Check"}
+                </button>
+              </div>
+            ) : (
+              <RunResults lastRun={lastRun} isStale={status.is_stale} runsLeft={runsLeft} maxRuns={maxRuns} onRun={runCheck} />
             )}
-
-            <button
-              onClick={runCheck}
-              disabled={running || runsRemaining <= 0}
-              className="mt-4 w-full btn-gold py-2.5 font-mono-spec text-[10px] tracking-widest uppercase btn-industrial disabled:opacity-40 flex items-center justify-center gap-2"
-              data-testid="interior-check-run-btn"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {running
-                ? "Scanning and repairing…"
-                : runsRemaining <= 0
-                ? "No runs remaining"
-                : lastRun
-                ? `Run Again (${runsRemaining} left)`
-                : "Run Advanced Check"}
-            </button>
+          </div>
+        ) : bookModel ? (
+          <div className="flex items-start gap-2 text-sm text-neutral-700" data-testid="interior-check-needs-book">
+            <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#8A6D24]" />
+            <span>Start this book (top of the page) to run the full check — it's included, no extra charge.</span>
           </div>
         ) : (
           <div className="flex items-end justify-between flex-wrap gap-4">
@@ -224,7 +177,7 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
                 <p className="text-xs text-[#8A6D24] mt-1 font-semibold">Your subscriber discount applies</p>
               )}
               <p className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 mt-2">
-                Advanced Interior Check (up to {MAX_PAGES} pages · 3 runs included)
+                Advanced Interior Check (up to {MAX_PAGES} pages)
               </p>
             </div>
             {overPageLimit ? (
@@ -245,5 +198,98 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId }) 
         )}
       </div>
     </section>
+  );
+}
+
+function RunResults({ lastRun, isStale, runsLeft, maxRuns, onRun }) {
+  const fc = lastRun.file_checked || {};
+  const clean = lastRun.status === "clean";
+  const unresolved = lastRun.unresolved || [];
+  const fixedActions = [...new Set((lastRun.fixed || []).map((f) => f.action).filter(Boolean))];
+
+  return (
+    <div>
+      {isStale && (
+        <div className="mb-3 border border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-900 flex items-start gap-2" data-testid="interior-check-stale">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          Your interior file has changed since this check ran. These results are for the previous file — run the check again to check the current one.
+        </div>
+      )}
+
+      <div className={`flex items-center gap-2 text-sm font-semibold ${clean ? "text-emerald-700" : "text-[#8A6D24]"}`}>
+        {clean ? <ShieldCheck className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
+        {clean
+          ? "Check complete — no issues remain"
+          : `Check complete — ${unresolved.length} issue${unresolved.length === 1 ? " needs" : "s need"} your attention`}
+      </div>
+
+      {fc.total_pages > 0 && (
+        <div className="mt-1.5 inline-flex items-center gap-1.5 border border-[#D4A857]/50 bg-[#D4A857]/10 px-2.5 py-1" data-testid="pages-checked-proof">
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#8A6D24] font-bold">
+            {fc.pages_checked} of {fc.total_pages} pages checked · run {lastRun.run_number} of {maxRuns}
+          </span>
+        </div>
+      )}
+
+      {fixedActions.length > 0 && (
+        <div className="mt-3" data-testid="interior-check-fixed">
+          <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Fixed automatically</div>
+          <ul className="mt-1 space-y-1">
+            {fixedActions.map((a, i) => (
+              <li key={i} className="text-sm text-emerald-800 flex items-start gap-1.5">
+                <Wrench className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {a}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {unresolved.length > 0 && (
+        <div className="mt-3">
+          <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Needs your attention</div>
+          <ul className="mt-1 space-y-2" data-testid="interior-check-unresolved">
+            {unresolved.map((f, i) => {
+              const pages = pagesOf(f);
+              return (
+                <li key={i} className="text-sm border border-[#D4A857]/40 bg-white px-3 py-2">
+                  <div>
+                    <span className={`font-mono-spec text-[9px] tracking-widest uppercase mr-2 ${f.severity === "fail" ? "text-red-700" : "text-amber-700"}`}>
+                      {f.severity}
+                    </span>
+                    {f.title}
+                  </div>
+                  {f.why_it_fails && <p className="text-xs text-neutral-600 mt-1 leading-relaxed">{f.why_it_fails}</p>}
+                  {pages && (
+                    <p className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 mt-1">
+                      Page{pages.length > 1 ? "s" : ""}: {pages.join(", ")}
+                    </p>
+                  )}
+                  {f.fix_steps?.length > 0 && (
+                    <ol className="list-decimal pl-5 mt-1.5 text-xs text-neutral-700 space-y-0.5">
+                      {f.fix_steps.map((s, j) => <li key={j}>{s}</li>)}
+                    </ol>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      <div className="mt-4 flex items-center justify-between flex-wrap gap-3">
+        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">
+          {runsLeft} of {maxRuns} runs left
+        </span>
+        {runsLeft > 0 && (
+          <button
+            onClick={onRun}
+            className="px-4 py-2 border border-[#D4A857] text-[#8A6D24] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#D4A857]/10 btn-industrial flex items-center gap-1.5"
+            data-testid="interior-check-rerun-btn"
+          >
+            <RotateCcw className="w-3 h-3" /> Run again
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

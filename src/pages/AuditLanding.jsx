@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
@@ -392,6 +392,13 @@ export default function AuditLanding() {
           ))}
         </div>
       </section>
+
+      <div className="max-w-5xl mx-auto px-6 pb-16 pt-6 border-t border-neutral-800 flex flex-wrap gap-4 text-xs text-neutral-500">
+        <Link to="/" className="hover:text-white transition-colors">What is SparkPrep?</Link>
+        <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
+        <Link to="/specs" className="hover:text-white transition-colors">Spec Library</Link>
+        <Link to="/guides/what-is-preflight-first-time-authors/" className="hover:text-white transition-colors">What is Preflight?</Link>
+      </div>
     </div>
   );
 }

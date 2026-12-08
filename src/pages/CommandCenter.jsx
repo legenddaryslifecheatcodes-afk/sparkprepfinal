@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { useAgentEngine } from '../agents/useAgentEngine';
 import { classifyLead } from '../agents/AgentEngine';
+import { useAuth } from '../context/AuthContext';
+import Nav from '../components/Nav';
 
 /* ─── Tiny helpers ──────────────────────────────────────────────────────── */
 
@@ -126,6 +128,7 @@ function LeadRow({ lead }) {
 /* ─── Main Page ─────────────────────────────────────────────────────────── */
 
 export default function CommandCenter() {
+  const { user } = useAuth();
   const { state, getActivityLog, getLatestReport, getFlags, addLead, exportData } = useAgentEngine();
   const [view, setView] = useState('dashboard');
   const [deptView, setDeptView] = useState(null);
@@ -197,6 +200,7 @@ export default function CommandCenter() {
 
   return (
     <div style={styles.page}>
+      <Nav dark />
       {/* Top bar */}
       <div style={styles.topBar}>
         <div style={styles.logo}>SPARKPREP AI COMMAND CENTER</div>
@@ -228,7 +232,7 @@ export default function CommandCenter() {
 
             <div style={{ ...styles.grid, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
               <KpiCard label="Active Agents" value={totalAgents} sub="All online" accent="#3b82f6" />
-              <KpiCard label="Site Visits (MTD)" value={state.metrics.siteVisits.mtd.toLocaleString()} sub="+18% vs last month" accent="#10b981" />
+              <KpiCard label="Site Visits (MTD)" value={state.metrics.siteVisits.mtd.toLocaleString()} sub={state.metrics.siteVisits.lastMonth > 0 ? `Last month: ${state.metrics.siteVisits.lastMonth.toLocaleString()}` : 'From backend'} accent="#10b981" />
               <KpiCard label="Active Leads" value={leads.filter(l => l.status !== 'converted').length} accent="#8b5cf6" />
               <KpiCard label="Hot Leads" value={leads.filter(l => classifyLead(l.score) === 'hot').length} sub="Expedited to Sales" accent="#ef4444" />
               <KpiCard label="Subscribers" value={state.metrics.subscribers.total} sub={`Target: ${state.metrics.subscribers.target}`} accent="#f59e0b" />

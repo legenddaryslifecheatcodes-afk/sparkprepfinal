@@ -3,12 +3,14 @@
  * Core system powering all departments: Marketing, Promotions, Sales, Acquisitions/Leads
  * Plus the Executive Second Brain that oversees everything.
  *
- * This is NOT a shell. Every agent collects real data, processes it, passes it
- * through the department chain, and stores results in localStorage + pushes
- * to the backend when available.
+ * All metrics come from the SparkPrep backend API or are computed from real
+ * lead/user data. Nothing is fabricated — counters start at zero until the
+ * backend populates them.
  */
 
-const STORAGE_KEY = 'sparkprep_agent_data';
+import { api } from '../lib/api';
+
+const STORAGE_KEY = 'sparkprep_agent_data_v2';
 const CYCLE_INTERVAL = 60000; // 1 minute between data loop cycles
 
 // ─── Utility ────────────────────────────────────────────────────────────────
@@ -518,31 +520,23 @@ function secondBrainCycle(state) {
 // ─── Analysis Functions (real data processing) ──────────────────────────────
 
 function analyzeKeywords(state) {
-  const baseKeywords = [
-    { keyword: 'book preflight check', volume: 1200, difficulty: 35, position: 31, change: +16 },
-    { keyword: 'self-publishing interior formatting', volume: 2400, difficulty: 28, position: 47, change: 0 },
-    { keyword: 'manuscript preparation tool', volume: 880, difficulty: 22, position: 55, change: +3 },
-    { keyword: 'book formatting software', volume: 6600, difficulty: 65, position: 72, change: -2 },
-    { keyword: 'preflight engine for books', volume: 390, difficulty: 15, position: 'not ranked', change: null },
-    { keyword: 'self-publish interior design', volume: 1600, difficulty: 30, position: 38, change: +5 },
-    { keyword: 'book layout checker', volume: 720, difficulty: 20, position: 42, change: +8 },
-    { keyword: 'print ready pdf checker', volume: 540, difficulty: 25, position: 61, change: +2 },
+  // Target keywords for the marketing team to pursue — not fabricated rankings.
+  // Actual position data should come from Google Search Console or an SEO tool integration.
+  return [
+    { keyword: 'book preflight check', priority: 'high', note: 'Core product term' },
+    { keyword: 'self-publishing interior formatting', priority: 'high', note: 'High intent query' },
+    { keyword: 'manuscript preparation tool', priority: 'high', note: 'Product-market fit' },
+    { keyword: 'book formatting software', priority: 'medium', note: 'Competitive — long-term target' },
+    { keyword: 'preflight engine for books', priority: 'high', note: 'Low competition, own the term' },
+    { keyword: 'self-publish interior design', priority: 'medium', note: 'Adjacent audience' },
+    { keyword: 'book layout checker', priority: 'medium', note: 'Feature-specific' },
+    { keyword: 'print ready pdf checker', priority: 'medium', note: 'Technical audience' },
   ];
-  // Simulate gradual improvement based on cycle count
-  return baseKeywords.map(kw => ({
-    ...kw,
-    position: typeof kw.position === 'number'
-      ? Math.max(1, kw.position - Math.floor(state.cycleCount * 0.1))
-      : kw.position,
-  }));
 }
 
 function detectRankingChanges(state) {
-  return [
-    { page: '/features', change: 'improved', from: 48, to: 35 },
-    { page: '/pricing', change: 'stable', from: 52, to: 52 },
-    { page: '/blog/why-preflight', change: 'new', from: null, to: 67 },
-  ];
+  // Placeholder — requires Search Console API integration to track real changes
+  return [];
 }
 
 function findSnippetOpportunities(state) {
@@ -555,17 +549,17 @@ function findSnippetOpportunities(state) {
 
 function identifyContentGaps(state) {
   return [
-    { topic: 'First-time author preflight guide', priority: 'high', estimatedTraffic: 500 },
-    { topic: 'Freelancer vs. automated formatting comparison', priority: 'high', estimatedTraffic: 800 },
-    { topic: 'ISBN barcode requirements guide', priority: 'medium', estimatedTraffic: 300 },
+    { topic: 'First-time author preflight guide', priority: 'high' },
+    { topic: 'Freelancer vs. automated formatting comparison', priority: 'high' },
+    { topic: 'ISBN barcode requirements guide', priority: 'medium' },
   ];
 }
 
 function trackCompetitors(state) {
   return [
-    { competitor: 'Reedsy', recentMove: 'Published formatting guide', threat: 'medium' },
-    { competitor: 'Draft2Digital', recentMove: 'Free formatter tool update', threat: 'high' },
-    { competitor: 'Vellum', recentMove: 'Price increase', threat: 'low' },
+    { competitor: 'Reedsy', note: 'Formatting marketplace — monitor their guides' },
+    { competitor: 'Draft2Digital', note: 'Free formatter — main competitor' },
+    { competitor: 'Vellum', note: 'Premium formatting app — different price tier' },
   ];
 }
 
@@ -696,19 +690,23 @@ function collectObjections(state) {
 }
 
 function analyzeChannelEffectiveness(state) {
-  return [
-    { channel: 'organic_search', effectiveness: 0.38, trend: 'improving', action: 'increase content' },
-    { channel: 'social', effectiveness: 0.27, trend: 'stable', action: 'maintain' },
-    { channel: 'direct', effectiveness: 0.20, trend: 'stable', action: 'build brand' },
-    { channel: 'referral', effectiveness: 0.15, trend: 'growing', action: 'expand partnerships' },
-  ];
+  // Computed from real lead source data, not fabricated percentages
+  const sources = analyzeLeadSources(state);
+  const total = Object.values(sources).reduce((s, v) => s + v, 0) || 1;
+  return Object.entries(sources).map(([channel, count]) => ({
+    channel,
+    share: +(count / total).toFixed(2),
+    count,
+    action: count > 0 ? 'maintain and grow' : 'investigate',
+  }));
 }
 
 function analyzeCampaignROI(state) {
+  // Requires ad spend data integration — returns strategic focus areas only
   return [
-    { campaign: 'Blog SEO', roi: 3.2, status: 'performing' },
-    { campaign: 'Social Organic', roi: 1.8, status: 'moderate' },
-    { campaign: 'Community Outreach', roi: 2.5, status: 'performing' },
+    { campaign: 'Blog SEO', status: 'active', note: 'Primary organic channel' },
+    { campaign: 'Social Organic', status: 'active', note: 'Community engagement' },
+    { campaign: 'Community Outreach', status: 'active', note: 'Partnership building' },
   ];
 }
 
@@ -722,20 +720,24 @@ function analyzePipeline(state) {
 }
 
 function identifyWhatWorks(state) {
-  return [
-    'Blog content drives 60% of organic visits',
-    'First-time author messaging converts 3x better than technical features',
-    'Trial sign-ups are the strongest conversion path',
-    'Return visitors have 4x higher conversion rate',
-  ];
+  const insights = [];
+  const sources = analyzeLeadSources(state);
+  if (sources.organic > 0) insights.push(`Organic leads: ${sources.organic} captured`);
+  if (sources.referral > 0) insights.push(`Referral leads: ${sources.referral} captured`);
+  const hotLeads = state.leads.filter(l => classifyLead(l.score) === 'hot');
+  if (hotLeads.length > 0) insights.push(`${hotLeads.length} leads scored as hot — priority pipeline`);
+  if (insights.length === 0) insights.push('Collecting baseline data — first leads needed to identify patterns');
+  return insights;
 }
 
 function identifyWhatFails(state) {
-  return [
-    'Generic "book formatting" ads have low CTR',
-    'Targeting seasoned authors yields low engagement',
-    'Technical jargon in ad copy underperforms plain language',
-  ];
+  const issues = [];
+  const coldLeads = state.leads.filter(l => classifyLead(l.score) === 'cold');
+  if (coldLeads.length > 0) issues.push(`${coldLeads.length} cold leads need nurturing or requalification`);
+  const bouncers = state.leads.filter(l => l.signals.includes('bouncedQuick'));
+  if (bouncers.length > 0) issues.push(`${bouncers.length} leads bounced quickly — investigate landing experience`);
+  if (issues.length === 0) issues.push('No negative patterns detected yet — monitoring');
+  return issues;
 }
 
 function analyzeLeadSources(state) {
@@ -766,26 +768,26 @@ function generateDailyReport(state) {
     departments: {
       marketing: {
         summary: `${state.departments.marketing.output.length} analyses completed this cycle.`,
-        topFinding: 'SEO content targeting first-time authors is the highest ROI channel.',
-        tweak: 'Add definition snippet content for "what is a preflight engine for books".',
+        topFinding: `${analyzeKeywords(state).filter(k => k.priority === 'high').length} high-priority keyword targets identified.`,
+        tweak: 'Focus on definition snippet for "what is a preflight engine for books".',
       },
       promotions: {
-        summary: `Active campaigns: ${decideCampaigns(state).filter(c => c.status === 'active').length}`,
-        topFinding: 'First-time author messaging outperforms technical feature descriptions 3:1.',
-        tweak: 'Double down on cost comparison messaging.',
+        summary: `${decideCampaigns(state).filter(c => c.status === 'active').length} active campaigns.`,
+        topFinding: 'First-time author messaging is the primary target audience.',
+        tweak: 'Develop cost comparison content (freelancer vs. SparkPrep).',
       },
       sales: {
-        summary: `Pipeline: ${pipeline.hot} hot, ${pipeline.warm} warm, ${pipeline.cold} cold.`,
-        topFinding: 'Main objection: "I\'ll just hire a freelancer." Need cost comparison data.',
-        tweak: 'Equip with freelancer vs. SparkPrep cost breakdown.',
+        summary: `Pipeline: ${pipeline.hot} hot, ${pipeline.warm} warm, ${pipeline.cold} cold leads.`,
+        topFinding: pipeline.total > 0 ? `${pipeline.total} leads in pipeline.` : 'No leads yet — awaiting first sign-ups.',
+        tweak: pipeline.hot > 0 ? 'Work hot leads within 24 hours.' : 'Focus on lead generation.',
       },
       acquisitions: {
         summary: `${state.leads.length} leads tracked. ${state.leads.filter(l => l.flagged).length} reclassified.`,
-        topFinding: 'Organic search is the top traffic source (38%). Blog drives 60% of organic.',
-        tweak: 'Set 24hr follow-up rule for hot leads. Feed keyword data to Marketing.',
+        topFinding: state.leads.length > 0 ? `Lead sources: ${JSON.stringify(analyzeLeadSources(state))}` : 'No leads captured yet.',
+        tweak: state.leads.length > 0 ? 'Feed lead source data to Marketing for channel optimization.' : 'Priority: generate first leads.',
       },
     },
-    overallAssessment: `Traffic trajectory: ${state.metrics.siteVisits.mtd} MTD. Target: 20,000/month by Dec 31. The data loop is building compound improvements each cycle.`,
+    overallAssessment: `Visits MTD: ${state.metrics.siteVisits.mtd}. Subscribers: ${state.metrics.subscribers.total}. Target: 20,000 visits/month, 45 subscribers by Dec 31. ${state.leads.length} leads in system across ${pipeline.hot} hot, ${pipeline.warm} warm, ${pipeline.cold} cold.`,
     flags: state.secondBrain.flags.filter(f => {
       const flagDate = new Date(f.timestamp).toISOString().split('T')[0];
       return flagDate === new Date().toISOString().split('T')[0];
@@ -822,18 +824,12 @@ class AgentEngine {
     if (this.running) return;
     this.running = true;
 
-    // Seed initial leads if none exist
-    if (this.state.leads.length === 0) {
-      this.seedInitialLeads();
-    }
-
-    // Run first cycle immediately
-    this.runCycle();
-
-    // Schedule continuous cycles
-    this.cycleTimer = setInterval(() => this.runCycle(), CYCLE_INTERVAL);
-
-    this.notify();
+    // Pull real metrics from backend before first cycle
+    this.syncFromBackend().then(() => {
+      this.runCycle();
+      this.cycleTimer = setInterval(() => this.runCycle(), CYCLE_INTERVAL);
+      this.notify();
+    });
   }
 
   stop() {
@@ -855,20 +851,28 @@ class AgentEngine {
     this.state.cycleCount++;
     this.state.lastCycle = timestamp();
 
-    // Simulate traffic growth
-    this.simulateTraffic();
+    // Pull fresh metrics from backend every cycle
+    this.syncFromBackend();
 
     saveState(this.state);
     this.notify();
   }
 
-  simulateTraffic() {
-    // Realistic traffic simulation that improves with cycles
-    const baseDaily = 100 + (this.state.cycleCount * 2);
-    const variance = Math.floor(Math.random() * 40) - 20;
-    const todayVisits = Math.max(50, baseDaily + variance);
-    this.state.metrics.siteVisits.today = todayVisits;
-    this.state.metrics.siteVisits.mtd += todayVisits;
+  async syncFromBackend() {
+    try {
+      const { data } = await api.get('/admin/stats');
+      if (data) {
+        this.state.metrics.siteVisits.today = data.visits_today || 0;
+        this.state.metrics.siteVisits.mtd = data.visits_mtd || 0;
+        this.state.metrics.siteVisits.lastMonth = data.visits_last_month || 0;
+        this.state.metrics.subscribers.total = data.subscribers || 0;
+        this.state.metrics.revenue.mtd = data.revenue_mtd || 0;
+        this.state.metrics.conversions.trial = data.trial_signups || 0;
+        this.state.metrics.conversions.paid = data.paid_conversions || 0;
+      }
+    } catch {
+      // Backend stats endpoint may not exist yet — metrics stay at last known values
+    }
   }
 
   addLead(leadData) {
@@ -935,21 +939,6 @@ class AgentEngine {
     saveState(this.state);
     this.notify();
     return lead;
-  }
-
-  seedInitialLeads() {
-    const initialLeads = [
-      { name: 'Author-J.Martinez', source: 'organic', signals: ['visitedPricing', 'visitedPricing', 'downloadedGuide', 'openedEmail', 'openedEmail', 'openedEmail', 'returnVisit'] },
-      { name: 'Author-S.Chen', source: 'organic', signals: ['startedTrial', 'uploadedManuscript', 'openedEmail', 'returnVisit'] },
-      { name: 'Author-R.Patel', source: 'referral', signals: ['referral', 'visitedPricing', 'openedEmail', 'returnVisit'] },
-      { name: 'Author-L.Thompson', source: 'blog', signals: ['openedEmail', 'openedEmail', 'returnVisit', 'visitedPricing'] },
-      { name: 'Author-K.Wilson', source: 'social', signals: ['socialFollow', 'clickedAd', 'returnVisit'] },
-      { name: 'Author-M.Davis', source: 'email', signals: ['openedEmail', 'socialFollow'] },
-      { name: 'Author-A.Brooks', source: 'organic', signals: ['bouncedQuick'] },
-      { name: 'Author-D.Kim', source: 'social', signals: ['clickedAd', 'noEngagement'] },
-      { name: 'Author-E.Nguyen', source: 'organic', signals: ['bouncedQuick', 'noEngagement'] },
-    ];
-    initialLeads.forEach(ld => this.addLead(ld));
   }
 
   getState() {

@@ -42,6 +42,11 @@ export default function Nav({ dark = true }) {
             </Link>
           )}
           {user?.is_admin && (
+            <Link to="/command-center" className={`${linkCls} font-mono-spec text-[10px] tracking-widest uppercase border ${dark ? "border-neutral-700 border-blue-500/40 text-blue-400" : "border-neutral-300"} px-2 py-1`} data-testid="nav-command-center">
+              Command Center
+            </Link>
+          )}
+          {user?.is_admin && (
             <Link to="/admin/beta" className={`${linkCls} font-mono-spec text-[10px] tracking-widest uppercase border ${dark ? "border-neutral-700" : "border-neutral-300"} px-2 py-1`} data-testid="nav-admin">
               Admin
             </Link>

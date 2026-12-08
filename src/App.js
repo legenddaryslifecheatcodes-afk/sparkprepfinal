@@ -20,6 +20,7 @@ import BetaRedeem from "@/pages/BetaRedeem";
 import BetaFeedback from "@/pages/BetaFeedback";
 import AdminBeta from "@/pages/AdminBeta";
 import CommandCenter from "@/pages/CommandCenter";
+import RefundPolicy from "@/pages/RefundPolicy";
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/payment/success" element={<PaymentSuccess />} />
           <Route path="/payment/cancel" element={<PaymentCancel />} />
           <Route path="/command-center" element={<AdminOnly><CommandCenter /></AdminOnly>} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </BrowserRouter>

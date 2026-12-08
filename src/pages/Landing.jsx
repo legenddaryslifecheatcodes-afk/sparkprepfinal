@@ -294,6 +294,7 @@ export default function Landing() {
               <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-3">Company</div>
               <div className="space-y-2">
                 <a href="https://legenddary.com" className="block text-neutral-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Legenddary.com</a>
+                <Link to="/refund-policy" className="block text-neutral-400 hover:text-white transition-colors">Refund Policy</Link>
               </div>
             </div>
           </div>

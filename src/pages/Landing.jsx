@@ -28,17 +28,17 @@ export default function Landing() {
             </div>
 
             <span className="mt-8 inline-flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37] border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-1.5" data-testid="hero-tag">
-              APPS · Automated Publishing Production System
+              Self-Publishing Made Simple
             </span>
 
             <h1 className="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tighter mt-8 leading-[0.9]" data-testid="hero-title">
-              From idea to<br />
+              Your book,<br />
               <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>print-ready</span><br />
-              in one system.
+              in minutes.
             </h1>
 
             <p className="mt-8 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              SparkPrep is an <span className="text-white font-semibold">Automated Publishing Production System</span> — interior formatting, cover design, preflight checks, auto-fixes, and compliant PDF/X-1a export. Everything you need to go from idea to published, for KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
+              SparkPrep formats your interior, designs your cover, checks every file against <span className="text-white font-semibold">KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu</span> requirements, fixes problems automatically, and exports a print-ready PDF. No design skills needed. No expensive freelancers. Just upload and go.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -126,7 +126,7 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto px-6 py-24">
           <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ New to Self-Publishing? ]</span>
           <h2 className="font-display font-black text-3xl md:text-5xl tracking-tighter mt-3">
-            Why every first-time author needs an <span className="text-[#D4AF37]">Automated Publishing Production System</span>
+            Why your first book keeps getting <span className="text-[#D4AF37]">rejected</span> — and how to fix it
           </h2>
 
           <article className="mt-12 space-y-10 text-neutral-300 leading-relaxed">
@@ -135,9 +135,9 @@ export default function Landing() {
                 <AlertTriangle className="w-5 h-5 text-red-400" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">The problem: rejected uploads and wasted weeks</h3>
+                <h3 className="font-display font-bold text-xl text-white">The problem: you upload your book and it gets rejected</h3>
                 <p className="mt-2">
-                  You finished your manuscript. You formatted it. You uploaded to KDP or IngramSpark. Then you got the dreaded rejection email: "Your file does not meet our specifications." Maybe the images are 150 DPI instead of 300. Maybe the colors are RGB instead of CMYK. Maybe the bleed is off by a fraction of an inch. These platforms do not tell you exactly what is wrong — they just say no.
+                  You wrote your book. You formatted it the best you could. You uploaded it to Amazon KDP or IngramSpark. Then you got that email: "Your file does not meet our specifications." Maybe your images aren't high enough quality. Maybe your colors are wrong for printing. Maybe your margins are off by a hair. The worst part? They don't tell you exactly what's wrong — they just say no. So you guess, re-upload, and get rejected again.
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function Landing() {
               <div>
                 <h3 className="font-display font-bold text-xl text-white">Option 1: Hire a freelancer — $500 to $2,000+</h3>
                 <p className="mt-2">
-                  A professional book formatter charges <strong className="text-white">$150 to $800 for interior layout</strong> and <strong className="text-white">$200 to $700 for cover design</strong>. That is $350 to $1,500 before you even know if the files will pass the platform's checks. Turnaround is typically <strong className="text-white">1 to 4 weeks</strong>. If the formatter misses a spec, you go back and forth again. For a first-time author on a budget, that is a lot of money and time riding on someone else getting it right.
+                  You can pay someone to format your book. Interior layout runs <strong className="text-white">$150 to $800</strong>. Cover design is another <strong className="text-white">$200 to $700</strong>. That's $350 to $1,500 before you even know if the files will actually pass. Turnaround? <strong className="text-white">1 to 4 weeks</strong>. And if the freelancer misses something, you're going back and forth paying more. For a first-time author on a budget, that's a huge gamble.
                 </p>
               </div>
             </div>
@@ -159,9 +159,9 @@ export default function Landing() {
                 <Clock className="w-5 h-5 text-amber-400" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">Option 2: Professional prepress service — $800 to $3,000+</h3>
+                <h3 className="font-display font-bold text-xl text-white">Option 2: Professional publishing service — $800 to $3,000+</h3>
                 <p className="mt-2">
-                  Some authors go straight to a prepress or publishing-services company. These outfits handle formatting, preflight, and sometimes even printing. Expect to pay <strong className="text-white">$800 to $3,000</strong> depending on the package. Turnaround is <strong className="text-white">2 to 6 weeks</strong>. Quality is usually high, but the price is out of reach for most indie authors publishing their first book.
+                  Some authors hire a full publishing-services company to handle everything — formatting, file checks, sometimes even printing. Expect to pay <strong className="text-white">$800 to $3,000</strong>. Turnaround is <strong className="text-white">2 to 6 weeks</strong>. The quality is usually good, but most first-time authors can't afford to spend that kind of money on their first book.
                 </p>
               </div>
             </div>
@@ -171,20 +171,20 @@ export default function Landing() {
                 <Shield className="w-5 h-5 text-[#D4AF37]" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — your entire publishing production line in one system</h3>
+                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — do it yourself, the right way, in minutes</h3>
                 <p className="mt-2">
-                  SparkPrep is an <strong className="text-white">Automated Publishing Production System (APPS)</strong> built for self-publishers. It does not just check your files — it takes you from idea to print-ready. Interior formatting, cover design, preflight checks against KDP, IngramSpark, Barnes & Noble, and Lulu specs, auto-fixes for DPI, color mode, bleed, trim, spine width, and fonts — then exports a compliant PDF/X-1a. Everything that used to require multiple freelancers, multiple tools, and multiple weeks happens in one place.
+                  SparkPrep does what freelancers and publishing companies do — but <strong className="text-white">you stay in control and it takes minutes, not weeks</strong>. Format your interior. Design your cover. SparkPrep checks every file against the exact rules that KDP, IngramSpark, Barnes & Noble, and Lulu require, fixes problems automatically, and exports a print-ready PDF that won't get rejected.
                 </p>
                 <p className="mt-3">
-                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. When you are ready to export, paid plans start at a fraction of what a single freelancer session costs. No juggling vendors. No waiting weeks. No guessing why your upload got rejected.
+                  Start free with <strong className="text-white">unlimited previews and file checks</strong>. When you're ready to export, paid plans cost less than a single freelancer session. No middlemen. No waiting. No more rejection emails.
                 </p>
               </div>
             </div>
 
             <div className="mt-8 p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/[0.04]">
-              <p className="font-display font-bold text-lg text-white">The bottom line for first-time authors:</p>
+              <p className="font-display font-bold text-lg text-white">Here's the truth:</p>
               <p className="mt-2 text-neutral-300">
-                You do not need to spend hundreds or thousands of dollars across multiple freelancers to get your book print-ready. You do not need to wait weeks. SparkPrep is a complete Automated Publishing Production System — from idea to print-ready — so you can publish with confidence on your first try.
+                You don't need to spend hundreds or thousands of dollars to get your book print-ready. You don't need to wait weeks. SparkPrep handles formatting, file checks, fixes, and export — so you can publish with confidence on your very first try.
               </p>
               <div className="mt-4">
                 <Link to="/register" className="btn-gold px-6 py-3 font-mono-spec text-xs tracking-widest uppercase inline-flex items-center gap-2 btn-industrial">
@@ -199,17 +199,17 @@ export default function Landing() {
       {/* Feature Bento */}
       <section className="border-t border-neutral-900">
         <div className="max-w-7xl mx-auto px-6 py-24">
-          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ The Prepress Toolkit ]</span>
-          <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3 max-w-3xl">Every reason your book gets<br />rejected, <span className="text-[#D4AF37]">eliminated</span>.</h2>
+          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ What SparkPrep Checks For You ]</span>
+          <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3 max-w-3xl">Every reason your book gets<br />rejected, <span className="text-[#D4AF37]">fixed automatically</span>.</h2>
 
           <div className="grid md:grid-cols-12 gap-4 mt-14">
             {[
-              { icon: Ruler, title: "Live DPI Reader", desc: "See effective DPI as you size and place images. Red/yellow/green feedback in real time.", span: "md:col-span-5", accent: true },
-              { icon: Palette, title: "One-Click CMYK", desc: "Instantly convert RGB uploads into print-safe CMYK — no swatch juggling.", span: "md:col-span-4" },
-              { icon: Layers, title: "Auto-Flatten", desc: "Transparency? Layers? All flattened at export.", span: "md:col-span-3" },
-              { icon: Zap, title: "Spine Calculator", desc: "Type your page count. Get exact spine width per paper stock.", span: "md:col-span-4" },
-              { icon: FileCheck2, title: "PDF/X-1a Export", desc: "Every export ships with embedded fonts, 300 DPI, correct trim + bleed.", span: "md:col-span-5", accent: true },
-              { icon: CheckCircle2, title: "4 Platform Compliance", desc: "IngramSpark, KDP, B&N & Lulu templates baked in.", span: "md:col-span-3" },
+              { icon: Ruler, title: "Image Quality Check", desc: "See instantly if your images are sharp enough for print. Green means good, red means fix it.", span: "md:col-span-5", accent: true },
+              { icon: Palette, title: "Color Conversion", desc: "Printers need CMYK colors, not screen colors. SparkPrep converts them in one click.", span: "md:col-span-4" },
+              { icon: Layers, title: "File Cleanup", desc: "Layers and transparency cause print errors. SparkPrep flattens everything automatically.", span: "md:col-span-3" },
+              { icon: Zap, title: "Spine Calculator", desc: "Enter your page count, get the exact spine width for your cover. No math required.", span: "md:col-span-4" },
+              { icon: FileCheck2, title: "Print-Ready PDF Export", desc: "Every export includes embedded fonts, high-res images, and correct margins.", span: "md:col-span-5", accent: true },
+              { icon: CheckCircle2, title: "Works With All 4 Platforms", desc: "Built-in rules for KDP, IngramSpark, Barnes & Noble, and Lulu.", span: "md:col-span-3" },
             ].map((f, i) => (
               <div key={i} className={`marketing-surface p-8 ${f.accent ? "border-[#D4AF37]/30 bg-gradient-to-br from-[#D4AF37]/[0.06] to-transparent" : ""} ${f.span} min-h-[220px] flex flex-col justify-between`} data-testid={`feature-${i}`}>
                 <div className={`w-10 h-10 flex items-center justify-center ${f.accent ? "bg-[#D4AF37] text-black" : "border border-neutral-700 text-white"}`}>
@@ -229,9 +229,9 @@ export default function Landing() {
       <section className="border-t border-neutral-900 bg-neutral-950">
         <div className="max-w-7xl mx-auto px-6 py-24">
           <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ Workflow ]</span>
-          <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3 max-w-3xl">Five steps.<br />Then <span className="text-[#D4AF37]">export</span>.</h2>
+          <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3 max-w-3xl">Five steps.<br />Then <span className="text-[#D4AF37]">publish</span>.</h2>
           <div className="grid md:grid-cols-5 gap-4 mt-12">
-            {["Choose platform", "Set trim + paper", "Enter page count", "Drop your file", "Export PDF/X-1a"].map((step, i) => (
+            {["Pick your platform", "Set your book size", "Enter page count", "Upload your file", "Export print-ready PDF"].map((step, i) => (
               <div key={i} className={`border ${i === 4 ? "border-[#D4AF37] bg-[#D4AF37]/5" : "border-neutral-800"} p-6`} data-testid={`step-${i}`}>
                 <div className={`font-mono-spec text-[10px] tracking-widest ${i === 4 ? "text-[#D4AF37]" : "text-neutral-600"}`}>STEP {String(i + 1).padStart(2, "0")}</div>
                 <div className={`font-display font-bold text-xl mt-4 tracking-tight ${i === 4 ? "text-[#D4AF37]" : "text-white"}`}>{step}</div>
@@ -252,7 +252,7 @@ export default function Landing() {
             Stop guessing.<br />
             <span style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Start printing.</span>
           </h2>
-          <p className="text-neutral-400 mt-6 max-w-xl mx-auto">Free tier includes unlimited previews & compliance reports — upgrade anytime to export. No credit card. Or run a 99¢ audit right now, no account required.</p>
+          <p className="text-neutral-400 mt-6 max-w-xl mx-auto">Start free — check your files unlimited times. Upgrade when you're ready to export. No credit card needed. Or run a quick 99¢ file check right now, no account required.</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link to="/register" className="btn-gold px-8 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="footer-cta">
               Get Started — It's Free

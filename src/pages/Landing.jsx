@@ -38,7 +38,7 @@ export default function Landing() {
             </h1>
 
             <p className="mt-8 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              SparkPrep is an <span className="text-white font-semibold">Automated Publishing Production System</span> — interior formatting, cover design, preflight checks, auto-fixes, and compliant PDF/X-1a export. Everything you need to go from idea to published, for KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
+              <strong className="text-white">Legenddary SparkPrep</strong> is the self-publishing industry's first <span className="text-white font-semibold">Automated Publishing Production System (APPS)</span> — interior formatting, cover design, preflight checks, auto-repairs, and compliant PDF/X-1a export. From idea to print-ready for KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -61,6 +61,11 @@ export default function Landing() {
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> Amazon KDP</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> Barnes & Noble</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> Lulu</span>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-[11px] font-mono-spec tracking-widest text-[#D4AF37]/50 uppercase">
+              <span>The Evolution of Self Publishing</span>
+              <span className="text-neutral-700">·</span>
+              <span>Power Without Complexity</span>
             </div>
           </div>
 
@@ -110,7 +115,7 @@ export default function Landing() {
       <section className="border-t border-neutral-900 bg-neutral-950">
         <div className="max-w-4xl mx-auto px-6 py-16 text-center">
           <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ See It In Action ]</span>
-          <h2 className="font-display font-black text-3xl md:text-4xl tracking-tighter mt-3">Watch how SparkPrep works</h2>
+          <h2 className="font-display font-black text-3xl md:text-4xl tracking-tighter mt-3">Watch how <span className="text-[#D4AF37]">Legenddary SparkPrep</span> works</h2>
           <div className="mt-8 aspect-video bg-neutral-900 border border-neutral-800 flex items-center justify-center overflow-hidden">
             {/* Replace the placeholder below with your video embed */}
             <div className="text-neutral-500 font-mono-spec text-sm tracking-widest uppercase" id="sparkprep-demo-video">
@@ -171,12 +176,12 @@ export default function Landing() {
                 <Shield className="w-5 h-5 text-[#D4AF37]" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-white">Option 3: SparkPrep — your entire publishing production line in one system</h3>
+                <h3 className="font-display font-bold text-xl text-white">Option 3: Legenddary SparkPrep — your entire publishing production line in one system</h3>
                 <p className="mt-2">
-                  SparkPrep is an <strong className="text-white">Automated Publishing Production System (APPS)</strong> built for self-publishers. It does not just check your files — it takes you from idea to print-ready. Interior formatting, cover design, preflight checks against KDP, IngramSpark, Barnes & Noble, and Lulu specs, auto-fixes for DPI, color mode, bleed, trim, spine width, and fonts — then exports a compliant PDF/X-1a. Everything that used to require multiple freelancers, multiple tools, and multiple weeks happens in one place.
+                  <strong className="text-white">Legenddary SparkPrep</strong> is the self-publishing industry's first <strong className="text-white">Automated Publishing Production System (APPS)</strong>. It doesn't just check your files — it repairs them and takes you from idea to print-ready. Interior formatting, cover design, preflight checks against KDP, IngramSpark, Barnes & Noble, and Lulu specs, auto-repairs for DPI, color mode, bleed, trim, spine width, and fonts — then exports a compliant PDF/X-1a. Everything that used to require multiple freelancers, multiple tools, and multiple weeks, in one place.
                 </p>
                 <p className="mt-3">
-                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. When you are ready to export, paid plans start at a fraction of what a single freelancer session costs. No juggling vendors. No waiting weeks. No guessing why your upload got rejected.
+                  The free tier gives you <strong className="text-white">unlimited previews and compliance reports</strong>. Paid plans start at a fraction of what a single freelancer session costs. No juggling vendors. No waiting weeks. No guessing why your upload got rejected.
                 </p>
               </div>
             </div>
@@ -184,7 +189,7 @@ export default function Landing() {
             <div className="mt-8 p-6 border border-[#D4AF37]/30 bg-[#D4AF37]/[0.04]">
               <p className="font-display font-bold text-lg text-white">The bottom line for first-time authors:</p>
               <p className="mt-2 text-neutral-300">
-                You do not need to spend hundreds or thousands of dollars across multiple freelancers to get your book print-ready. You do not need to wait weeks. SparkPrep is a complete Automated Publishing Production System — from idea to print-ready — so you can publish with confidence on your first try.
+                You do not need to spend hundreds or thousands of dollars across multiple freelancers to get your book print-ready. You do not need to wait weeks. <strong className="text-white">Legenddary SparkPrep</strong> is the self-publishing industry's first Automated Publishing Production System — from idea to print-ready — so you can publish with confidence on your first try. <em>The Evolution of Self Publishing. Power Without Complexity.</em>
               </p>
               <div className="mt-4">
                 <Link to="/register" className="btn-gold px-6 py-3 font-mono-spec text-xs tracking-widest uppercase inline-flex items-center gap-2 btn-industrial">
@@ -298,7 +303,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="mt-10 pt-6 border-t border-neutral-900 text-xs text-neutral-600 font-mono-spec tracking-widest uppercase text-center">
-            © Legenddary — Publish · Automate · Elevate · We Build. You Legenddary.
+            © Legenddary SparkPrep — The Evolution of Self Publishing · Power Without Complexity · A <a href="https://legenddary.com" className="hover:text-[#D4AF37] transition-colors" target="_blank" rel="noopener noreferrer">Legenddary</a> product.
           </div>
         </div>
       </footer>

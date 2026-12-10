@@ -251,6 +251,11 @@ export default function Pricing() {
           </div>
         </div>
       </div>
+      <div className="border-t border-neutral-900 py-6 text-center">
+        <Link to="/refund-policy" className="text-xs text-neutral-500 hover:text-neutral-300 font-mono-spec tracking-widest uppercase">
+          Refund Policy
+        </Link>
+      </div>
     </div>
   );
 }

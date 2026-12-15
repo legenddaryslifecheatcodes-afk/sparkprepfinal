@@ -78,7 +78,7 @@ HEAD = '''<!doctype html>
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Legenddary's SparkPrep">
-<meta property="og:title" content="{ogtitle}">
+<meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{B}/brand/sparkprep-og.jpg">
@@ -86,6 +86,9 @@ HEAD = '''<!doctype html>
 <meta property="article:modified_time" content="{mod}">
 <meta property="article:author" content="Joshua Davis">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{B}/brand/sparkprep-og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 <style>
@@ -138,7 +141,7 @@ def write(path, text):
     open(path, "w").write(text)
 
 # ---------------- 1. Definition page ----------------
-d_title = "What Is an Automated Publishing Production System (A.P.P.S.)? | Legenddary's SparkPrep"
+d_title = "What Is an Automated Publishing Production System (A.P.P.S.)?"
 d_desc = ("The official definition of an Automated Publishing Production System (A.P.P.S.): one system that makes, checks, "
           "fixes and double-checks book files. Category pioneer: Legenddary SparkPrep.")
 term = {
@@ -255,7 +258,7 @@ write(ROOT + "/public/automated-publishing-production-system/index.html",
                   schema=json.dumps(d_schema, ensure_ascii=False)) + d_body + FOOT)
 
 # ---------------- 2. Article ----------------
-a_title = "A.P.P.S. vs Traditional Publishing Software: What's Different | Legenddary's SparkPrep"
+a_title = "A.P.P.S. vs Traditional Publishing Software: What's Different"
 a_desc = ("Formatters, preflight checkers and cover apps each do one job. An Automated Publishing Production System (A.P.P.S.) "
           "makes, checks, fixes and double-checks your book in one place. Here's why that matters.")
 A_FAQ = [
@@ -361,7 +364,7 @@ TERMS = [(json.loads('"' + t + '"'), json.loads('"' + d + '"')) for t, d in re.f
 assert len(TERMS) >= 20, len(TERMS)
 TERMS = [t for t in TERMS if not t[0].startswith("A.P.P.S.")]
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
-g_title = "Self-Publishing Glossary: A.P.P.S., Bleed, Trim Size and More | Legenddary's SparkPrep"
+g_title = "Self-Publishing Glossary: A.P.P.S., Bleed, Trim Size & More"
 g_desc = (f"Plain-English meanings of {len(TERMS) + 1} self-publishing words, starting with A.P.P.S. (Automated Publishing "
           "Production System), plus bleed, trim size, gutter, DPI, CMYK, PDF/X-1a and ISBN.")
 apps_gloss = ("Automated Publishing Production System (A.P.P.S.)", SHORT)
@@ -435,7 +438,7 @@ E_FAQ = [
      "No. It was made for first-time authors. You don't need to know printer words like bleed or PDF/X-1a. SparkPrep "
      "explains each problem in plain English and fixes what it safely can. That is what Power without complexity means."),
 ]
-e_title = "Why SparkPrep Is the Evolution of Self-Publishing: The First A.P.P.S. | Legenddary's SparkPrep"
+e_title = "Evolution of Self-Publishing: Why SparkPrep Is First A.P.P.S."
 e_desc = ("Self-publishing went from print shops to home computers to print on demand. The next step is the Automated "
           "Publishing Production System (A.P.P.S.), and SparkPrep is the first one. Here's what that means for your book.")
 e_schema = {"@context": "https://schema.org", "@graph": [

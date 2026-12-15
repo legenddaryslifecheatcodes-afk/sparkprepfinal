@@ -10,7 +10,7 @@ def e(s): return html.escape(s, quote=True)
 PAGES = [
 {
  "slug": "how-to-self-publish-a-book",
- "title": "How to Self Publish a Book in 2026: 7 Simple Steps for Beginners | " + BRAND,
+ "title": "How to Self Publish a Book in 2026: 7 Steps for Beginners",
  "desc": "Self publish your first book on Amazon KDP and IngramSpark in 7 plain-English steps: what it costs, how long it takes and how to avoid a rejection.",
  "eyebrow": "Step-by-step guide · Updated November 15, 2026",
  "h1": "How to self publish a book: 7 simple steps",
@@ -109,6 +109,9 @@ def build(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{B}/brand/sparkprep-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(p["title"])}">
+<meta name="twitter:description" content="{e(p["desc"])}">
+<meta name="twitter:image" content="{B}/brand/sparkprep-og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False)}</script>

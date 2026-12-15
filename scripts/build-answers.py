@@ -76,7 +76,7 @@ QA = [
   [("/about/","About SparkPrep"),("/automated-publishing-production-system/","What is an A.P.P.S.?"),("/audit","Try the free audit")]),
 ]
 def e(s): return html.escape(s, quote=True)
-title = "Self-Publishing File Questions, Answered in Plain English | Legenddary's SparkPrep"
+title = "Self-Publishing File Questions, Answered in Plain English"
 desc = "Short, plain-English answers to the questions first-time authors ask about KDP and IngramSpark files: bleed, spine width, margins, DPI, CMYK, ink limits, PDF/X-1a and rejections."
 url = B + "/answers/"
 schema = {"@context":"https://schema.org","@graph":[
@@ -107,7 +107,10 @@ page = f'''<!doctype html>
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{B}/brand/sparkprep-og.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{B}/brand/sparkprep-og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>

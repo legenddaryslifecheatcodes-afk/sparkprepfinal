@@ -106,7 +106,10 @@ function head({ title, description, url, type, extra = "" }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/brand/sparkprep-og.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE}/brand/sparkprep-og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 ${extra}
@@ -302,7 +305,7 @@ ${links.map(([, href, text, note]) => `    <li><a href="${href}">${text}</a>: ${
 
 function hub(all) {
   const url = `${SITE}/guides/`;
-  const title = "Print Book Rejection Fixes: KDP, IngramSpark & Lulu Guides | Legenddary's SparkPrep";
+  const title = "Print Book Rejection Fixes: KDP, IngramSpark & Lulu Guides";
   const description = "Plain-English guides to every common print book rejection: the error, why it happens, how to fix it yourself in Word, Acrobat or InDesign, and the fast fix with SparkPrep.";
   const schema = {
     "@context": "https://schema.org",

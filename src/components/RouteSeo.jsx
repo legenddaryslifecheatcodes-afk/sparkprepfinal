@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import PAGES from "@/lib/seoPages.json";
+import TITLE_OVERRIDES from "@/lib/seoTitleOverrides.json";
 
 // Per-page title, description and canonical for search engines. index.html only
 // carries the homepage's, so without this every route looked like a copy of "/".
@@ -8,6 +9,8 @@ const SITE = "https://sparkprep.legenddary.com";
 
 // Titles and descriptions live in seoPages.json so the build step (scripts/prerender-seo.mjs)
 // can bake the same ones into each page's HTML for crawlers that don't run JavaScript.
+// TITLE_OVERRIDES holds the shortened titles (65 characters or less) for pages that were too long.
+// The build step (scripts/inject-tracker.mjs) applies the same map to the static HTML pages.
 
 // Private or one-off pages that should never show up in search results.
 const NOINDEX = /^\/(login|reset-password|dashboard|editor|account|admin|beta|payment|studio|audit\/[^/]+\/)/;
@@ -29,12 +32,13 @@ export default function RouteSeo() {
   useEffect(() => {
     const page = PAGES[pathname];
     if (page) {
-      document.title = page.title;
+      const title = TITLE_OVERRIDES[pathname] || TITLE_OVERRIDES[pathname.replace(/\/+$/, "") || "/"] || page.title;
+      document.title = title;
       setMeta('meta[name="description"]', "content", page.description);
-      setMeta('meta[property="og:title"]', "content", page.title);
+      setMeta('meta[property="og:title"]', "content", title);
       setMeta('meta[property="og:description"]', "content", page.description);
       setMeta('meta[property="og:url"]', "content", SITE + pathname);
-      setMeta('meta[name="twitter:title"]', "content", page.title);
+      setMeta('meta[name="twitter:title"]', "content", title);
       setMeta('meta[name="twitter:description"]', "content", page.description);
       setMeta('link[rel="canonical"]', "href", SITE + pathname);
     }

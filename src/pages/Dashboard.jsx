@@ -108,6 +108,23 @@ export default function Dashboard() {
           </button>
         </div>
 
+        {user?.is_admin && (
+          <div className="mt-8 bg-white border-2 border-[#D4AF37] p-5 flex flex-wrap items-center justify-between gap-4" data-testid="admin-second-brain">
+            <div>
+              <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">[ Owner tools ]</span>
+              <h2 className="font-display font-black text-xl tracking-tight mt-1">Second Brain owner page</h2>
+              <p className="text-sm text-neutral-600 mt-1">Open the owner page to set up SEO connections for Google Search Console and Bing Webmaster.</p>
+            </div>
+            <a
+              href={`${API_URL}/second-brain/dashboard`}
+              className="btn-gold px-5 py-2.5 font-mono-spec text-xs tracking-widest uppercase btn-industrial whitespace-nowrap"
+              data-testid="admin-second-brain-link"
+            >
+              Open Second Brain →
+            </a>
+          </div>
+        )}
+
         {/* Usage */}
         {bookModel ? (
           <BookStats books={books} pricing={pricing} projectCount={projects.length} />

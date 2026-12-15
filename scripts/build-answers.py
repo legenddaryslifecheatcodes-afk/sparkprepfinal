@@ -111,6 +111,7 @@ page = f'''<!doctype html>
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{B}/brand/sparkprep-og.jpg">
+<meta name="twitter:image:alt" content="Legenddary SparkPrep logo: The Evolution of Self Publishing">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>

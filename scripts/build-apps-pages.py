@@ -89,6 +89,7 @@ HEAD = '''<!doctype html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{B}/brand/sparkprep-og.jpg">
+<meta name="twitter:image:alt" content="Legenddary SparkPrep logo: The Evolution of Self Publishing">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 <style>

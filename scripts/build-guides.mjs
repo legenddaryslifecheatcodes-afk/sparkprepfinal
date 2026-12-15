@@ -110,6 +110,7 @@ function head({ title, description, url, type, extra = "" }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}/brand/sparkprep-og.jpg">
+<meta name="twitter:image:alt" content="Legenddary SparkPrep logo: The Evolution of Self Publishing">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 ${extra}

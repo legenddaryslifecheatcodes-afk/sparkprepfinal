@@ -261,7 +261,7 @@ write(ROOT + "/public/automated-publishing-production-system/index.html",
 # ---------------- 2. Article ----------------
 a_title = "A.P.P.S. vs Traditional Publishing Software: What's Different"
 a_desc = ("Formatters, preflight checkers and cover apps each do one job. An Automated Publishing Production System (A.P.P.S.) "
-          "makes, checks, fixes and double-checks your book in one place. Here's why that matters.")
+          "makes, checks, fixes and double-checks your book in one place.")
 A_FAQ = [
     ("How is an A.P.P.S. different from a book formatter?",
      "A book formatter lays out your pages. An Automated Publishing Production System (A.P.P.S.) also designs the cover, checks both files against the printer's rules, fixes the problems it finds and double-checks every fix, all in one system."),
@@ -440,8 +440,8 @@ E_FAQ = [
      "explains each problem in plain English and fixes what it safely can. That is what Power without complexity means."),
 ]
 e_title = "Evolution of Self-Publishing: Why SparkPrep Is First A.P.P.S."
-e_desc = ("Self-publishing went from print shops to home computers to print on demand. The next step is the Automated "
-          "Publishing Production System (A.P.P.S.), and SparkPrep is the first one. Here's what that means for your book.")
+e_desc = ("Self-publishing went from print shops to home computers to print on demand. Next is the Automated Publishing "
+          "Production System (A.P.P.S.). SparkPrep is the first one. Here's what that means.")
 e_schema = {"@context": "https://schema.org", "@graph": [
     {"@type": "Article", "@id": EVO_URL + "#article", "url": EVO_URL, "mainEntityOfPage": EVO_URL,
      "headline": "Why SparkPrep is the evolution of self-publishing",

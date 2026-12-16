@@ -30,6 +30,35 @@ function howLong(sec) {
   return m < 60 ? `${m} min` : `${Math.round(m / 6) / 10} hr`;
 }
 
+function failureWhen(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+}
+
+// Server failure entries only carry safe fields: timestamp, stage, error type, clean message and the internal
+// request ID. Show them under the visitor trouble they match, or as background failures when no trouble owns them.
+function FailureRow({ f }) {
+  return (
+    <li className="py-2.5 text-xs border-t border-neutral-800/70 first:border-t-0 first:pt-0">
+      <div className="flex justify-between gap-3 flex-wrap">
+        <span className="text-red-300 font-semibold break-words">
+          {f.stage || "server"}{f.error_type ? ` · ${f.error_type}` : ""}
+        </span>
+        {failureWhen(f.timestamp) && (
+          <span className="text-neutral-500 shrink-0">{failureWhen(f.timestamp)}</span>
+        )}
+      </div>
+      {f.message && <div className="text-neutral-300 mt-1 break-words">{f.message}</div>}
+      {f.request_id && (
+        <div className="text-[11px] text-neutral-500 mt-1 font-mono-spec break-all">
+          Request ID: {f.request_id}
+        </div>
+      )}
+    </li>
+  );
+}
+
 function Stat({ label, value, hint, accent }) {
   return (
     <div className="marketing-surface p-4">
@@ -178,6 +207,8 @@ export default function AdminInsights() {
   }, [live, days]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const t = data?.totals;
+  const backgroundFailures = data?.background_failures || [];
+  const backgroundCount = data?.background_failure_count ?? backgroundFailures.length;
 
   return (
     <div className="marketing min-h-screen">
@@ -275,9 +306,49 @@ export default function AdminInsights() {
                         {g.visitors} {g.visitors === 1 ? "person" : "people"} · {g.count} time{g.count === 1 ? "" : "s"}
                         {g.pages.length ? ` · on ${g.pages.join(", ")}` : ""}
                       </div>
+                      {((g.failures || []).length > 0 || (g.failure_count || 0) > 0) && (
+                        <div className="mt-2 border-l-2 border-red-900/70 pl-3" data-testid="trouble-failures">
+                          <div className="text-[10px] font-mono-spec uppercase tracking-widest text-red-400">
+                            Server failure log · {g.failure_count ?? (g.failures || []).length} match{(g.failure_count ?? (g.failures || []).length) === 1 ? "" : "es"}
+                          </div>
+                          {(g.failures || []).length > 0 ? (
+                            <ul className="mt-1">
+                              {(g.failures || []).map((f, fi) => (
+                                <FailureRow key={`${f.request_id || f.timestamp || "failure"}-${fi}`} f={f} />
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className="text-xs text-neutral-500 mt-1">Matching server failure details are not available.</p>
+                          )}
+                          {(g.failure_count || 0) > (g.failures || []).length && (
+                            <div className="text-[11px] text-neutral-500 mt-1">
+                              Showing the newest {(g.failures || []).length} of {g.failure_count} matching server failures.
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>
+              )}
+            </Section>
+
+            <Section icon={AlertTriangle} title="Background failures" tone="bad"
+              hint="Server failures that have no visitor trouble attached, such as background export jobs. Newest 20 shown. Only the stage, error type, clean message and internal request ID are kept.">
+              {backgroundCount === 0 ? (
+                <p className="text-sm text-neutral-500 mt-3">No background failures in this range.</p>
+              ) : (
+                <div data-testid="background-failures">
+                  <div className="text-xs text-neutral-500 mt-2">
+                    {backgroundCount} failure{backgroundCount === 1 ? "" : "s"} in this range
+                    {backgroundCount > backgroundFailures.length ? ` · showing the newest ${backgroundFailures.length}` : ""}
+                  </div>
+                  <ul className="mt-2">
+                    {backgroundFailures.map((f, i) => (
+                      <FailureRow key={`${f.request_id || f.timestamp || "background"}-${i}`} f={f} />
+                    ))}
+                  </ul>
+                </div>
               )}
             </Section>
 

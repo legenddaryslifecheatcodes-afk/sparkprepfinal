@@ -52,7 +52,7 @@
   "cta": {
     "text": "Don't want to rebuild your cover by hand? Upload it and SparkPrep checks the bleed on every edge and extends it for you in minutes, without stretching your art out of shape.",
     "button": "Fix my cover bleed",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

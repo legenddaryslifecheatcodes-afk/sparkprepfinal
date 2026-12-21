@@ -21,7 +21,7 @@
   "cta": {
     "text": "Legenddary SparkPrep checks every page's size against your trim and bleed choice and resizes the pages for you, in minutes.",
     "button": "Fix my page size",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

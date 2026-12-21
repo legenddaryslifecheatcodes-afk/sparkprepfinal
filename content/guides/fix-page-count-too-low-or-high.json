@@ -21,7 +21,7 @@
   "cta": {
     "text": "Legenddary SparkPrep checks your page count against your printer's limits the moment you set up your book, before you upload anything.",
     "button": "Check my page count",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

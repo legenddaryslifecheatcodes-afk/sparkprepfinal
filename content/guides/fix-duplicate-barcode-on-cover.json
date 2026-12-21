@@ -23,7 +23,7 @@
   "cta": {
     "text": "Enter your ISBN and Legenddary SparkPrep adds one barcode in the right spot for your printer, or skips it if your art already has one.",
     "button": "Fix my barcode",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

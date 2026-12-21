@@ -20,7 +20,7 @@
   "cta": {
     "text": "Not sure if your book is thick enough for spine text? SparkPrep checks your page count against your printer's rule and tells you before you upload.",
     "button": "Check my spine",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

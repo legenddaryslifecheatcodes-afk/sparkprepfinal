@@ -21,7 +21,7 @@
   "cta": {
     "text": "Catch an ISBN mismatch before the printer does. SparkPrep reads the barcode on your cover and checks it against your book.",
     "button": "Check my ISBN",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

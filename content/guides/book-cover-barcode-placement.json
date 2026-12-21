@@ -35,7 +35,7 @@
   "cta": {
     "text": "Not sure your back cover is clear? SparkPrep checks the barcode area and reads the ISBN on your cover against your book's ISBN, and flags any mismatch in minutes.",
     "button": "Check my back cover",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

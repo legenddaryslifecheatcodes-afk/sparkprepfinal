@@ -37,7 +37,7 @@
   "cta": {
     "text": "Printing in more than one place? Pick your printer and SparkPrep checks your files against that printer's own rules, then makes a version each one accepts, in minutes.",
     "button": "Check my files for each printer",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

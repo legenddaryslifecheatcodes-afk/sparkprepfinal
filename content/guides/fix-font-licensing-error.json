@@ -20,7 +20,7 @@
   "cta": {
     "text": "SparkPrep checks every font in your file, flags the ones that can't be embedded, and the Interior Studio's fonts are all open-license and safe to print.",
     "button": "Check my fonts",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

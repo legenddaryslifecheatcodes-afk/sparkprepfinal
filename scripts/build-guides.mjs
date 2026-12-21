@@ -169,7 +169,7 @@ function treyFormat(g, diy) {
 ` : ""}  <blockquote>${esc(g.error)}</blockquote>
   ${g.errorNote ? `<p class="note">${g.errorNote}</p>` : ""}${akaList(g)}
   <div class="card"><p style="margin:0"><strong>Quick fix:</strong> ${g.quickfix || "SparkPrep scans your cover and interior against the exact platform rules, pinpoints the issue, and fixes it for you with one click."}</p>
-    <p style="margin:10px 0 0">👉 <a href="${g.cta.href || "/"}">Fix your file instantly at sparkprep.legenddary.com</a></p></div>
+    <p style="margin:10px 0 0">👉 <a href="${g.cta.href || "/audit"}">Fix your file instantly at sparkprep.legenddary.com</a></p></div>
 
   <h2>${eh ? `Why you get ${q(eh)}` : "Why did your file get rejected?"}</h2>
   ${g.why}
@@ -184,7 +184,7 @@ ${checkFixed(g)}
     <h2>How to fix it instantly (the SparkPrep way)</h2>
     <p>No design software? Upload your file to SparkPrep, an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.). It checks it against the printer's own rules, explains each problem in plain English, fixes what it safely can and exports a print-ready PDF.</p>
     ${g.spNote ? `<p>${g.spNote}</p>` : ""}
-    <a class="btn" href="${g.cta.href || "/"}">${esc(g.cta.button)}</a>
+    <a class="btn" href="${g.cta.href || "/audit"}">${esc(g.cta.button)}</a>
   </section>
 ${costBox(g)}`;
 }
@@ -273,7 +273,7 @@ ${costBox(g)}
   <section class="cta">
     <h2>${g.body ? "Get it done in minutes" : "4. The automated fix"}</h2>
     <p><strong>${g.cta.text}</strong></p>
-    <a class="btn" href="${g.cta.href || "/"}">${esc(g.cta.button)}</a>
+    <a class="btn" href="${g.cta.href || "/audit"}">${esc(g.cta.button)}</a>
   </section>
 `}${faq.length ? `
   <h2>Quick answers</h2>

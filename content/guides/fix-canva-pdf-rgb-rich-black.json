@@ -23,7 +23,7 @@
   "cta": {
     "text": "Upload your Canva PDF. Legenddary SparkPrep converts it to CMYK, keeps ink under 240%, makes B&W pages black-only and exports a PDF/X-1a.",
     "button": "Fix my Canva file",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

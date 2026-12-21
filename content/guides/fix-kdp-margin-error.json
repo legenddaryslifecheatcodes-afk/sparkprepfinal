@@ -38,7 +38,7 @@
   "cta": {
     "text": "Don't want to redo your layout margin by margin? SparkPrep checks every page against KDP's table for your page count and moves your content back inside the safe area in minutes.",
     "button": "Fix my KDP margins",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

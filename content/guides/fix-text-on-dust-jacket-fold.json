@@ -20,7 +20,7 @@
   "cta": {
     "text": "SparkPrep builds dust jacket sizes from your printer's own template numbers and flags any text sitting on a fold, before you upload.",
     "button": "Check my dust jacket",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

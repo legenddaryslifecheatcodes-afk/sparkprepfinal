@@ -22,7 +22,7 @@
   "cta": {
     "text": "Legenddary SparkPrep checks your jacket against IngramSpark's or B&N Press's own jacket numbers (they differ) and flags text sitting on the folds.",
     "button": "Check my dust jacket",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

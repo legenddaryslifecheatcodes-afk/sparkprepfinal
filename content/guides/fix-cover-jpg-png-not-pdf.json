@@ -22,7 +22,7 @@
   "cta": {
     "text": "Upload your cover as a JPG, PNG or TIFF. Legenddary SparkPrep checks the size and DPI, converts it to CMYK and exports a PDF/X-1a your printer accepts.",
     "button": "Turn my cover into a PDF",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

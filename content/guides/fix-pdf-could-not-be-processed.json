@@ -21,7 +21,7 @@
   "cta": {
     "text": "Legenddary SparkPrep tells you straight away if a file can't be read, and every file it exports is a fresh, clean print PDF with no locks.",
     "button": "Check my file",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

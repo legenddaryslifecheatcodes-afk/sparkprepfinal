@@ -20,7 +20,7 @@
   "cta": {
     "text": "SparkPrep reads the words on your cover, measures how close each one sits to the trim and spine folds, and shows you exactly which ones to move.",
     "button": "Check my cover text",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

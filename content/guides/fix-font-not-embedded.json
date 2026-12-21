@@ -45,7 +45,7 @@
   "cta": {
     "text": "Don't want to hunt font by font? SparkPrep finds every unembedded font in your PDF and exports a print-ready PDF/X-1a with all fonts embedded, in minutes.",
     "button": "Fix my fonts",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

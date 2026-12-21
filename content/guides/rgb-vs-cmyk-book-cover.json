@@ -37,7 +37,7 @@
   "cta": {
     "text": "Don't want to guess how your colors will print? SparkPrep converts your cover to print-ready CMYK, keeps the ink under your printer's limit, and shows you what will change, in minutes.",
     "button": "Convert my cover to CMYK",
-    "href": "/"
+    "href": "/audit"
   },
   "faq": [
     {

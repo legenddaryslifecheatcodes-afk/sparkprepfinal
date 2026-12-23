@@ -2,10 +2,8 @@ import { Link } from "react-router-dom";
 import Nav from "@/components/Nav";
 import SeasonBanner from "@/components/SeasonBanner";
 import FoundersLaunchBanner from "@/components/FoundersLaunchBanner";
-import { LogoMark, SparkPrepLogo } from "@/components/Logo";
-import BrandWatermark from "@/components/BrandWatermark";
-import GuaranteeSeal from "@/components/GuaranteeSeal";
-import { CheckCircle2, Zap, FileCheck2, Palette, Ruler, Layers, Flame, ArrowRight, AlertTriangle, DollarSign, Clock, Shield } from "lucide-react";
+import { SparkPrepLogo } from "@/components/Logo";
+import { CheckCircle2, Zap, FileCheck2, Palette, Ruler, Layers, ArrowRight, AlertTriangle, DollarSign, Clock, Shield } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -15,99 +13,94 @@ export default function Landing() {
       <Nav dark />
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <BrandWatermark variant="dark" position="hero-left" scale={0.62} maxPx={780} />
+      <section className="relative overflow-hidden" data-testid="hero">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 55% at 50% 22%, rgba(229,193,88,0.22), rgba(212,175,55,0.06) 45%, transparent 70%)" }} />
+        <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[478px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, rgb(229,193,88), transparent)", boxShadow: "rgba(229,193,88,0.45) 0px 0px 24px 4px" }} />
 
-        <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-28 grid md:grid-cols-12 gap-10 items-center">
-          <div className="md:col-span-7">
-            <div className="flex items-center gap-3">
-              <LogoMark size={32} />
-              <span className="font-mono-spec text-[10px] tracking-[0.28em] uppercase text-[#D4AF37]">
-                Publish · Automate · Elevate
-              </span>
-            </div>
+        <div className="relative max-w-5xl mx-auto px-5 pt-12 md:pt-16 pb-16 text-center">
+          <Link to="/" className="block w-fit mx-auto" data-testid="hero-brand-logo">
+            <img alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[170px] sm:h-[210px] md:h-[250px] w-auto object-contain" draggable="false" fetchPriority="high" src="/brand/sparkprep-logo.png" style={{ filter: "drop-shadow(rgba(229,193,88,0.45) 0px 0px 28px)" }} />
+          </Link>
 
-            <span className="mt-8 inline-flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37] border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-1.5" data-testid="hero-tag">
-              APPS · Automated Publishing Production System
+          <span className="mt-4 inline-block font-display font-black text-xs md:text-sm tracking-[0.4em] uppercase text-black rounded-full px-7 py-2 shadow-[0_0_24px_rgba(229,193,88,0.55)]" data-testid="hero-tag" style={{ background: "linear-gradient(rgb(243,220,138), rgb(212,175,55) 60%, rgb(184,147,62))" }}>
+            Introducing
+          </span>
+
+          <h1 className="mt-4" data-testid="hero-title">
+            <span className="block mb-3 font-display font-black italic text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight" data-testid="hero-check-line" style={{ textShadow: "rgba(0,0,0,0.9) 0px 2px 12px" }}>
+              Free KDP &amp; IngramSpark Book Check
             </span>
+            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(rgb(255,241,184) 0%, rgb(243,220,138) 25%, rgb(212,175,55) 60%, rgb(156,122,46) 100%) text", WebkitTextFillColor: "transparent", filter: "drop-shadow(rgba(229,193,88,0.55) 0px 0px 22px) drop-shadow(rgba(0,0,0,0.8) 0px 4px 2px)" }}>
+              A.P.P.S.
+            </span>
+            <span className="block mt-1 font-display font-black italic text-2xl sm:text-3xl md:text-4xl tracking-tight leading-tight" style={{ textShadow: "rgba(0,0,0,0.9) 0px 2px 12px" }}>
+              <span className="text-[#F3DC8A]">Automated Publishing</span> <span className="text-white">Production System</span>
+            </span>
+          </h1>
 
-            <h1 className="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tighter mt-8 leading-[0.9]" data-testid="hero-title">
-              From idea to<br />
-              <span className="text-[#D4AF37]" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>print-ready</span><br />
-              in one system.
-            </h1>
+          <p className="mt-6 max-w-3xl mx-auto text-lg md:text-2xl text-white leading-relaxed font-medium" data-testid="hero-intro" style={{ textShadow: "rgba(0,0,0,0.9) 0px 2px 10px" }}>
+            <strong className="text-[#F3DC8A]">Legenddary SparkPrep A.P.P.S.</strong> checks, fixes and prepares print-ready books to meet KDP, IngramSpark, Lulu and Barnes &amp; Noble Press specifications.
+          </p>
 
-            <p className="mt-8 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              <strong className="text-white">Legenddary SparkPrep</strong> is the self-publishing industry's first <span className="text-white font-semibold">Automated Publishing Production System (APPS)</span> — interior formatting, cover design, preflight checks, auto-repairs, and compliant PDF/X-1a export. From idea to print-ready for KDP, IngramSpark, Barnes&nbsp;&&nbsp;Noble, and Lulu.
+          <ol className="mt-12 grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
+            {[
+              { n: 1, h: "Free Book Check", p: "Use our free book check before December 31. It looks at your whole cover and the first page of your inside pages for problems that get files rejected by Amazon KDP and IngramSpark. No account and no credit card, just your email." },
+              { n: 2, h: "Finds the Problems", p: "The Legenddary SparkPrep A.P.P.S. looks through your book files for print problems, from missing bleed to the wrong spine width, so you know what needs attention before you submit." },
+              { n: 3, h: "Fixes Them and Checks Again", p: "Finding problems is only the start. The A.P.P.S. fixes what it safely can, then checks each fix a second time, so your files line up with the printer's rules." },
+              { n: 4, h: "Write, Design and Export in One Place", p: "Write and edit your book with the built-in editor. Make a cover with AI help or start from one of 224 templates. Format your pages and download print-ready files, all in one place." },
+              { n: 5, h: "Costs Far Less Than Hiring It Out", p: "Why pay hundreds or thousands for separate publishing services? Legenddary SparkPrep gives you the tools, the checks and the fixes for $74.99 per book. Members pay $49.99 (membership is $9.99/month)." },
+              { n: 6, h: "Built for Every Major Printer", p: "The A.P.P.S. knows the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu. It checks your files against each one's rules before you submit." },
+            ].map(({ n, h, p }) => (
+              <li key={n} className="flex gap-4 rounded-2xl border border-[#D4AF37]/40 bg-black/70 p-5 md:p-6">
+                <span className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-black text-xl md:text-2xl text-black" aria-hidden="true" style={{ background: "linear-gradient(rgb(243,220,138), rgb(212,175,55) 60%, rgb(184,147,62))" }}>{n}</span>
+                <div>
+                  <h2 className="font-display font-black italic text-xl md:text-2xl text-[#F3DC8A] leading-tight">{h}</h2>
+                  <p className="mt-2 text-base md:text-lg text-neutral-100 leading-relaxed">{p}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 max-w-3xl mx-auto border-2 border-[#E5C158] rounded-2xl bg-gradient-to-b from-[#D4AF37]/[0.16] to-black/80 px-5 md:px-10 py-8 shadow-[0_0_50px_rgba(229,193,88,0.28)]" data-testid="hero-book-box">
+            <h2 className="font-display font-black italic text-3xl md:text-5xl text-white tracking-tight leading-tight" style={{ textShadow: "rgba(0,0,0,0.9) 0px 2px 12px" }}>
+              Your Whole Book, <span className="text-[#F3DC8A]">Print-Ready.</span>
+            </h2>
+            <p className="mt-4 text-lg md:text-xl text-white font-medium">Design your cover, format your pages, check both against Amazon KDP and IngramSpark rules, fix the problems and download print-ready files. One system, one price per book.</p>
+            <p className="mt-5 text-white">
+              <span className="font-display font-black text-4xl md:text-5xl">$74.99</span>
+              <span className="text-neutral-300 text-base md:text-lg"> per book</span>
+              <span className="text-neutral-300 text-base md:text-lg"> · or <span className="font-display font-black text-2xl md:text-3xl text-[#F3DC8A]">$49.99</span> with the $9.99/month membership</span>
             </p>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/register" className="btn-gold px-7 py-4 font-mono-spec text-xs tracking-widest uppercase flex items-center gap-2 btn-industrial" data-testid="hero-cta-primary">
-                Prep My First Book <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link to="/audit" className="btn-spark px-7 py-4 font-mono-spec text-xs tracking-widest uppercase text-white flex items-center gap-2 btn-industrial" data-testid="hero-cta-audit">
-                <Flame className="w-3.5 h-3.5" /> Try the 99¢ Audit
-              </Link>
-              <Link to="/pricing" className="border border-neutral-700 text-white px-7 py-4 font-mono-spec text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] btn-industrial" data-testid="hero-cta-secondary">
-                See Pricing
-              </Link>
-              <Link to="/specs" className="border border-neutral-700 text-white px-7 py-4 font-mono-spec text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] btn-industrial" data-testid="hero-cta-specs">
-                Spec Library
-              </Link>
-            </div>
-
-            <div className="mt-10 flex flex-wrap gap-6 text-xs font-mono-spec tracking-widest text-neutral-500 uppercase">
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> IngramSpark</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> Amazon KDP</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> Barnes & Noble</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" /> Lulu</span>
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-[11px] font-mono-spec tracking-widest text-[#D4AF37]/50 uppercase">
-              <span>The Evolution of Self Publishing</span>
-              <span className="text-neutral-700">·</span>
-              <span>Power Without Complexity</span>
-            </div>
+            <Link to="/register" className="mt-6 btn-gold w-full justify-center rounded-xl px-6 py-5 md:py-6 font-display font-black italic text-xl md:text-3xl tracking-wide uppercase flex items-center gap-3 btn-industrial shadow-[0_0_30px_rgba(229,193,88,0.5)]" data-testid="hero-cta-primary">
+              <Zap className="w-7 h-7" aria-hidden="true" /> Start my book <ArrowRight className="w-7 h-7" aria-hidden="true" />
+            </Link>
+            <p className="mt-4 text-base md:text-lg text-white">Not ready yet? <Link to="/audit" className="text-[#F3DC8A] font-semibold underline underline-offset-4 hover:text-white" data-testid="hero-cta-audit">Check your book free first</Link>.</p>
           </div>
 
-          {/* Editor mock */}
-          <div className="md:col-span-5 relative">
-            <GuaranteeSeal
-              size={104}
-              className="block absolute -top-6 -right-3 sm:-top-8 sm:-right-6 sm:w-[128px] sm:h-[128px] z-10 -rotate-12 drop-shadow-[0_6px_18px_rgba(0,0,0,0.55)]"
-            />
-            <div className="marketing-surface border-[#D4AF37]/20 p-4 relative">
-              <div className="flex items-center justify-between text-xs font-mono-spec text-neutral-500 mb-3 uppercase tracking-widest">
-                <span>Cover · 6" × 9"</span>
-                <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> PASS</span>
-              </div>
-              <div className="aspect-[3/4] bg-neutral-950 relative overflow-hidden">
-                <div className="absolute inset-2 book-mockup bg-gradient-to-br from-[#3A2A0A] via-[#0A0A0A] to-[#0A0A0A] flex flex-col justify-between p-6 border-l-2 border-[#D4AF37]">
-                  <div>
-                    <p className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">Novel</p>
-                    <h3 className="font-display font-black text-2xl text-white mt-1 tracking-tight">The Long Print</h3>
-                  </div>
-                  <p className="font-mono-spec text-[10px] text-[#D4AF37]/80 tracking-widest">M. J. HANLON</p>
-                </div>
-                <div className="absolute inset-4 overlay-bleed pointer-events-none opacity-70" />
-                <div className="absolute inset-6 overlay-trim pointer-events-none opacity-70" />
-                <div className="absolute inset-8 overlay-safe pointer-events-none opacity-70" />
-              </div>
-              <div className="grid grid-cols-3 gap-2 mt-3 text-[10px] font-mono-spec tracking-widest">
-                <div className="border border-neutral-800 p-2">
-                  <div className="text-neutral-500">DPI</div>
-                  <div className="text-emerald-400">312</div>
-                </div>
-                <div className="border border-neutral-800 p-2">
-                  <div className="text-neutral-500">COLOR</div>
-                  <div className="text-emerald-400">CMYK</div>
-                </div>
-                <div className="border border-[#D4AF37]/40 bg-[#D4AF37]/5 p-2">
-                  <div className="text-neutral-500">SPINE</div>
-                  <div className="text-[#D4AF37]">0.451"</div>
-                </div>
-              </div>
+          <article className="mt-14 max-w-3xl mx-auto text-left border-l-4 border-[#D4AF37] bg-gradient-to-br from-[#123061] to-[#0A1A36] rounded-r-2xl px-5 md:px-10 py-8 shadow-[0_10px_40px_rgba(10,26,54,0.55)]" data-testid="hero-story">
+            <h2 className="font-display font-black italic text-3xl md:text-4xl text-white tracking-tight leading-tight">
+              Struggle Gave Birth to <span className="text-[#F3DC8A]">Legenddary SparkPrep</span>
+            </h2>
+            <div className="mt-5 space-y-4 text-base md:text-lg text-neutral-100 leading-relaxed">
+              <p>Legenddary SparkPrep was born out of frustration, determination, and a desire to make a difference.</p>
+              <p>Bringing a book into the world isn't always easy. The process can be overwhelming, confusing, expensive, and at times discouraging. For independent authors and self-publishers, finding the right information, resources, and help can feel like an uphill battle.</p>
+              <p>We know because we've lived that struggle ourselves.</p>
+              <p>Our goal is to make publishing knowledge, practical resources, and professional help easier to reach for the people who need them. Whether you're writing your first manuscript, getting a book ready to publish, or building a career as an independent author, we want Legenddary SparkPrep to be a resource you can depend on.</p>
+              <p className="font-display font-bold italic text-xl md:text-2xl text-[#F3DC8A]">May our story inspire you to give birth to your own dreams, and never let the pain stop you.</p>
+              <p className="text-neutral-300">Joshua Davis, Founder</p>
             </div>
-          </div>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              <Link to="/register" className="btn-gold rounded-xl px-5 py-3 font-display font-black italic uppercase tracking-wide inline-flex items-center gap-2" data-testid="hero-story-cta">
+                <Zap className="w-5 h-5" aria-hidden="true" /> Start my book
+              </Link>
+              <Link to="/audit?utm_source=home-story" className="self-center text-[#F3DC8A] font-semibold underline underline-offset-4 hover:text-white" data-testid="hero-story-audit">
+                Check my book free
+              </Link>
+            </div>
+          </article>
+
+          <p className="mt-8 font-display font-bold italic text-2xl md:text-3xl text-[#F3DC8A]" data-testid="hero-motto">Power without complexity.</p>
+          <p className="mt-3 text-base text-neutral-200">New here? <a href="/automated-publishing-production-system/" className="text-white font-semibold underline decoration-[#D4AF37] underline-offset-4 hover:text-[#F3DC8A]" data-testid="hero-apps">Read what an A.P.P.S. is</a>.</p>
         </div>
       </section>
 

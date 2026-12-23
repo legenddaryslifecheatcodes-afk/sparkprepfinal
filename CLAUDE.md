@@ -29,6 +29,7 @@ Facts here were true when written. Before acting on a status line (deployed / br
 8. **Honesty in marketing:** ads are dramatizations (FTC rule — no fake testimonials); label AI-generated actors.
 9. **The next step is always right there (2026-10-26).** Every page marks its ONE next-step button with `data-next-step="Click to fix"` (see `components/NextStepPointer.jsx`): a floating gold card flies next to it, an arrow points at it, the button glows, and clicking the card presses it. Fix buttons sit next to the problem they fix, not only in the step guide. New pages and new steps must be tagged too.
 10. **SparkPrep fixes what it can itself.** Only ask the customer for a new upload when a fix would damage the art (e.g. wrong-shaped art that would have to be stretched).
+11. **Show the owner before every deploy (2026-12-23).** Before any push or deploy that changes the live site, show the owner exactly what will go live: which pages change, and the new text, layout or design, preferably a before/after preview or screenshot. Wait for his clear yes. Never change a page's design or concept on your own. A docs-only push (CLAUDE.md) still starts the deploy workflow, so say that the site code itself is unchanged.
 
 ## 3. How it's set up — where everything lives
 

@@ -43,7 +43,7 @@ Facts here were true when written. Before acting on a status line (deployed / br
 
 **Domain / DNS (moved 2026-11-27, Trey's yes):** `legenddary.com` is registered at Namecheap but its **DNS is on Cloudflare** (zone `legenddary.com`, Free plan, nameservers `elaine.ns.cloudflare.com` / `vick.ns.cloudflare.com`). Edit DNS records in Cloudflare → legenddary.com → DNS, not at Namecheap. Records: proxied CNAMEs `sparkprep` → `sparkprep-live.pages.dev`, `www` → `legenddary-home.pages.dev`, apex → `legenddary-home.pages.dev` (Pages custom domain), and one per topic site; Google verification TXT; Resend DKIM/SPF TXT. A Redirect Rule sends `legenddary.com/*` → `https://www.legenddary.com/` (301; canonicals are www). Email forwarding (admin@, support@ → the owner's Outlook) is **Cloudflare Email Routing**, not Namecheap. The real API URL is the onrender.com one; `api.sparkprep.legenddary.com` does not exist.
 
-**Accounts:** everything logs in with the owner's Google email; Cloudflare account id starts `0d66da78`. (An old, locked Cloudflare account `84d4ccc5…` no longer matters.)
+**Accounts:** everything logs in with the owner's Google email; Cloudflare account id starts `0d66da78`. (An old, locked Cloudflare account `84d4ccc5…` no longer matters.) **Cloudflare account found again (2026-12-23, owner):** the real account is under **legenddarybusiness@outlook.com** — the owner found it and signed in. Do NOT rebuild Cloudflare or move DNS/nameservers; that task is cancelled. The temporary `legenddaryslifecheatcodes@gmail.com` account (id `77e0ecd9…`) is not the live one.
 
 **Local dev gotchas:**
 - Bash PATH can be broken in a fresh session — prepend `/c/Program Files/nodejs:/c/Program Files/Git/cmd:/c/Program Files/Git/usr/bin`.

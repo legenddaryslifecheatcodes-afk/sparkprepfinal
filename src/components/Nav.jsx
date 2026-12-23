@@ -36,7 +36,7 @@ export default function Nav({ dark = true, heroLogo = false }) {
     }
   };
   const base = dark
-    ? "border-b border-neutral-900 bg-[#0D0D0D]/90 backdrop-blur-xl"
+    ? "border-b border-neutral-900 bg-black/90 backdrop-blur-xl"
     : "border-b border-neutral-200 bg-[#F7F7F5]/90 backdrop-blur-xl";
   const linkCls = dark ? "text-neutral-400 hover:text-white transition-colors" : "text-neutral-600 hover:text-neutral-900 transition-colors";
   return (
@@ -51,7 +51,7 @@ export default function Nav({ dark = true, heroLogo = false }) {
           {/* Once scrolled, the SparkPrep logo moves here, small, beside the
               Legenddary mark, so it stays visible without covering anything. */}
           <span className={`hidden md:block transition-opacity duration-300 ${scrolled ? "opacity-100" : "opacity-0 w-0 overflow-hidden"}`} aria-hidden="true">
-            <SparkPrepLogo height={40} />
+            <SparkPrepLogo height={40} dark={dark} />
           </span>
         </Link>
         {/* "What is A.P.P.S.?" sits on the left, beside the brand (2026-11-21): on the right it slid under the
@@ -86,17 +86,17 @@ export default function Nav({ dark = true, heroLogo = false }) {
             data-testid="nav-sparkprep-logo"
             data-shrunk={scrolled ? "true" : "false"}
           >
-            <SparkPrepLogo height={140} />
+            <SparkPrepLogo height={140} dark={dark} />
           </Link>
         </div>}
         <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm">
           {user?.beta_active && (
-            <Link to="/beta/feedback" className="font-mono-spec text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-2.5 py-1.5 hover:brightness-110 btn-industrial" data-testid="nav-beta-badge">
+            <Link to="/beta/feedback" className="font-mono-spec text-[10px] tracking-widest uppercase text-black bg-[#D8D8D8] px-2.5 py-1.5 hover:brightness-110 btn-industrial" data-testid="nav-beta-badge">
               BETA · Sign Off
             </Link>
           )}
           {user?.is_admin && (
-            <Link to="/admin/insights" className="text-[#D4AF37] hover:text-[#F3DC8C] transition-colors font-semibold" data-testid="nav-site-stats">
+            <Link to="/admin/insights" className="text-[#D8D8D8] hover:text-[#FFFFFF] transition-colors font-semibold" data-testid="nav-site-stats">
               Site stats
             </Link>
           )}
@@ -105,7 +105,7 @@ export default function Nav({ dark = true, heroLogo = false }) {
               Admin
             </Link>
           )}
-          <Link to="/audit" onClick={onAuditClick} className="font-mono-spec text-[10px] tracking-widest uppercase text-white bg-[#FF6A00] px-2.5 py-1.5 hover:brightness-110 btn-industrial" data-testid="nav-audit">
+          <Link to="/audit" onClick={onAuditClick} className="font-mono-spec text-[10px] tracking-widest uppercase text-black bg-[#FFE033] px-2.5 py-1.5 hover:brightness-110 btn-industrial" data-testid="nav-audit">
             {pricing?.free_audit?.active ? "Free Audit" : pricing ? `${money(pricing.audit.price_cents)} Audit` : "Audit"}
           </Link>
           <Link to="/cover-studio" className={linkCls} data-testid="nav-cover-studio">Cover Studio</Link>
@@ -113,20 +113,20 @@ export default function Nav({ dark = true, heroLogo = false }) {
           {/* Free Tools replaces Specs + Pricing in the menu (Trey, 2026-11-22): the tools hub groups every free tool
               (calculators, DPI checker, spec library, templates, guides), so one bright link gets them seen.
               The Specs and Pricing pages stay where they are; they're linked from the tools hub, the hero and footers. */}
-          <a href="/tools/" className="font-display font-black text-sm md:text-base tracking-wide text-black px-3.5 py-1.5 rounded-md shadow-[0_0_16px_rgba(229,193,88,0.55)] hover:brightness-110 btn-industrial" style={{ background: "linear-gradient(180deg, #F3DC8A, #D4AF37 60%, #B8933E)" }} data-testid="nav-free-tools">Free Tools</a>
+          <a href="/tools/" className="font-display font-black text-sm md:text-base tracking-wide text-black px-3.5 py-1.5 rounded-md shadow-[0_0_16px_rgba(216,216,216,0.55)] hover:brightness-110 btn-industrial" style={{ background: "linear-gradient(180deg, #F0F0F0, #D8D8D8 60%, #9A9A9A)" }} data-testid="nav-free-tools">Free Tools</a>
           {/* Help & FAQ with the support email (Trey, 2026-11-27: "a place for them to reach out to"). */}
           <a href="/faq/" className={linkCls} data-testid="nav-help">Help</a>
           {user ? (
             <>
               <Link to="/dashboard" className={linkCls} data-testid="nav-dashboard">Dashboard</Link>
-              <Link to="/studio" className="text-[#D4AF37] hover:text-[#F3DC8C] transition-colors" data-testid="nav-studio">Author Studio</Link>
+              <Link to="/studio" className="text-[#D8D8D8] hover:text-[#FFFFFF] transition-colors" data-testid="nav-studio">Author Studio</Link>
               <Link to="/account" className={linkCls} data-testid="nav-account">Account</Link>
               <button onClick={logout} className={`${linkCls} font-mono-spec text-xs tracking-widest uppercase`} data-testid="nav-logout">Logout</button>
             </>
           ) : (
             <>
               <Link to="/login" className={linkCls} data-testid="nav-login">Log In</Link>
-              <Link to="/register" className="px-4 py-2 btn-gold font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="nav-signup">
+              <Link to="/register" className="px-4 py-2 btn-platinum font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="nav-signup">
                 Start Free
               </Link>
             </>
@@ -142,7 +142,7 @@ export default function Nav({ dark = true, heroLogo = false }) {
             under 768px (the original bug) or overlapping nav text (the
             first attempt at fixing it). */}
         {!heroLogo && <Link to="/" className="xl:hidden w-full flex justify-center pt-1" data-testid="nav-sparkprep-logo-mobile">
-          <SparkPrepLogo height={64} />
+          <SparkPrepLogo height={64} dark={dark} />
         </Link>}
       </div>
     </nav>

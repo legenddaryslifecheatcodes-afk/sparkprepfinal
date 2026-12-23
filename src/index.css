@@ -245,3 +245,37 @@ input[type=range].spark-range::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .sp-rescan-pulse { animation: none; }
 }
+
+/* Platinum look: pure black and platinum on the homepage; yellow and red are only for the free audit. */
+.platinum { background-color: #000000; --bg-marketing: #000000; --surface-marketing: #0D0D0D; --border-marketing: #2A2A2A; }
+.platinum .btn-gold, .btn-platinum {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D8D8D8 50%, #9A9A9A 100%);
+  color: #0A0A0A;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid #9A9A9A;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 2px 8px rgba(0,0,0,0.5);
+}
+.platinum .btn-gold-outline { color: #D8D8D8; border-color: #D8D8D8; }
+.platinum .btn-gold-outline:hover { background: rgba(216,216,216,0.1); }
+.btn-platinum:hover { filter: brightness(1.06); }
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(var(--rot)); opacity: 0; }
+  10% { opacity: 0.45; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(-180px) rotate(var(--rot)); opacity: 0; }
+}
+.float-audit-word {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(11px, 1.4vw, 18px);
+  letter-spacing: 0.22em;
+  color: #FF1A1A;
+  pointer-events: none;
+  user-select: none;
+  animation: floatUp var(--dur) var(--delay) infinite ease-in-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-audit-word { animation: none; opacity: 0.35; }
+}

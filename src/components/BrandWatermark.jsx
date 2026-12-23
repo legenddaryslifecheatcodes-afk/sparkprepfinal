@@ -42,7 +42,7 @@ export default function BrandWatermark({
     mixBlendMode: isDark ? "screen" : "normal",
     opacity: finalOpacity,
     filter: isDark
-      ? "drop-shadow(0 0 120px rgba(212,175,55,0.35))"
+      ? "grayscale(1) drop-shadow(0 0 120px rgba(216,216,216,0.35))"
       : "none",
   };
 

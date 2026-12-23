@@ -329,11 +329,11 @@ export default function NextStepPointer() {
       <svg className="sp-next-arrow" width="100%" height="100%" aria-hidden="true">
         <defs>
           <marker id="sp-next-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#F5D46B" />
+            <path d="M0,0 L10,5 L0,10 z" fill="#F0F0F0" />
           </marker>
           <linearGradient id="sp-next-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#B8902A" />
-            <stop offset="1" stopColor="#F5D46B" />
+            <stop offset="0" stopColor="#9A9A9A" />
+            <stop offset="1" stopColor="#F0F0F0" />
           </linearGradient>
         </defs>
         {(showCard && !small) && <path ref={pathRef} className="sp-next-line" fill="none" stroke="url(#sp-next-grad)" strokeWidth="2.5" strokeLinecap="round" markerEnd="url(#sp-next-head)" />}
@@ -360,10 +360,10 @@ export default function NextStepPointer() {
             <>
               <span className="sp-next-badge"><span ref={iconRef} className="sp-next-icon"><ArrowRight className="w-4 h-4" /></span></span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono-spec text-[9px] tracking-[0.2em] uppercase text-[#D4AF37]/80">{info.busy ? "Working on it" : "Next step"}</span>
+                <span className="block font-mono-spec text-[9px] tracking-[0.2em] uppercase text-[#D8D8D8]/80">{info.busy ? "Working on it" : "Next step"}</span>
                 <span className="block font-display font-bold text-[15px] leading-tight text-white">{info.busy ? "Hang tight…" : info.head}</span>
                 {info.label && <span className="block text-[11px] text-neutral-400 truncate">{info.label}</span>}
-                <span ref={offRef} className="block text-[10px] text-[#F5D46B] empty:hidden" />
+                <span ref={offRef} className="block text-[10px] text-[#F0F0F0] empty:hidden" />
               </span>
               <span className="flex flex-col gap-1 self-start" data-no-drag>
                 <button type="button" onClick={(e) => { e.stopPropagation(); setSmall(true); }} className="sp-next-mini" aria-label="Shrink the guide" title="Shrink"><X className="w-3 h-3" /></button>
@@ -381,30 +381,30 @@ export default function NextStepPointer() {
 
 const CSS = `
 .sp-next-arrow{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:visible}
-.sp-next-line{stroke-dasharray:7 7;animation:sp-next-march .9s linear infinite;filter:drop-shadow(0 0 6px rgba(212,175,55,.55))}
+.sp-next-line{stroke-dasharray:7 7;animation:sp-next-march .9s linear infinite;filter:drop-shadow(0 0 6px rgba(216,216,216,.55))}
 @keyframes sp-next-march{to{stroke-dashoffset:-14}}
-.sp-next-dot{fill:#F5D46B;animation:sp-next-ping 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.sp-next-dot{fill:#F0F0F0;animation:sp-next-ping 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes sp-next-ping{0%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.6)}}
 .sp-next-card{position:fixed;left:0;top:0;z-index:61;width:${CARD_W}px;max-width:calc(100vw - ${EDGE * 2}px);display:flex;align-items:center;gap:12px;padding:12px 12px 12px 12px;
-  background:linear-gradient(135deg,rgba(24,20,10,.94),rgba(8,8,8,.96));border:1px solid rgba(212,175,55,.55);border-radius:14px;color:#fff;cursor:pointer;user-select:none;touch-action:none;
-  box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 0 1px rgba(212,175,55,.08),0 0 28px -6px rgba(212,175,55,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:linear-gradient(135deg,rgba(16,16,18,.94),rgba(8,8,8,.96));border:1px solid rgba(216,216,216,.55);border-radius:14px;color:#fff;cursor:pointer;user-select:none;touch-action:none;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 0 1px rgba(216,216,216,.08),0 0 28px -6px rgba(216,216,216,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s;will-change:transform;animation:sp-next-in .5s cubic-bezier(.22,1,.36,1)}
-.sp-next-card:hover{border-color:#D4AF37;box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 0 1px rgba(212,175,55,.3),0 0 36px -4px rgba(212,175,55,.65)}
-.sp-next-card:focus-visible{outline:2px solid #F5D46B;outline-offset:3px}
-.sp-next-card.sp-next-dragging{transition:none;cursor:grabbing;box-shadow:0 28px 60px -12px rgba(0,0,0,.9),0 0 40px -4px rgba(212,175,55,.7)}
+.sp-next-card:hover{border-color:#D8D8D8;box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 0 1px rgba(216,216,216,.3),0 0 36px -4px rgba(216,216,216,.65)}
+.sp-next-card:focus-visible{outline:2px solid #F0F0F0;outline-offset:3px}
+.sp-next-card.sp-next-dragging{transition:none;cursor:grabbing;box-shadow:0 28px 60px -12px rgba(0,0,0,.9),0 0 40px -4px rgba(216,216,216,.7)}
 @keyframes sp-next-in{from{opacity:0}to{opacity:1}}
 .sp-next-badge{flex:none;width:38px;height:38px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#0A0A0A;
-  background:radial-gradient(circle at 30% 30%,#FBE7A1,#D4AF37 55%,#9C7A1E);box-shadow:0 0 0 3px rgba(212,175,55,.18),0 0 18px rgba(212,175,55,.6);animation:sp-next-breathe 1.8s ease-in-out infinite}
+  background:radial-gradient(circle at 30% 30%,#FFFFFF,#D8D8D8 55%,#888888);box-shadow:0 0 0 3px rgba(216,216,216,.18),0 0 18px rgba(216,216,216,.6);animation:sp-next-breathe 1.8s ease-in-out infinite}
 .sp-next-icon{display:flex;transition:transform .25s ease-out}
-@keyframes sp-next-breathe{0%,100%{box-shadow:0 0 0 3px rgba(212,175,55,.18),0 0 14px rgba(212,175,55,.5)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 26px rgba(212,175,55,.8)}}
+@keyframes sp-next-breathe{0%,100%{box-shadow:0 0 0 3px rgba(216,216,216,.18),0 0 14px rgba(216,216,216,.5)}50%{box-shadow:0 0 0 6px rgba(216,216,216,.12),0 0 26px rgba(216,216,216,.8)}}
 .sp-next-mini{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#a3a3a3;border:1px solid rgba(255,255,255,.08)}
-.sp-next-mini:hover{color:#fff;border-color:rgba(212,175,55,.6)}
+.sp-next-mini:hover{color:#fff;border-color:rgba(216,216,216,.6)}
 .sp-next-card.sp-next-small{width:52px;height:52px;padding:0;justify-content:center;border-radius:999px}
-.sp-next-orb{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:999px;color:#0A0A0A;background:radial-gradient(circle at 30% 30%,#FBE7A1,#D4AF37 55%,#9C7A1E);animation:sp-next-breathe 1.8s ease-in-out infinite}
+.sp-next-orb{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:999px;color:#0A0A0A;background:radial-gradient(circle at 30% 30%,#FFFFFF,#D8D8D8 55%,#888888);animation:sp-next-breathe 1.8s ease-in-out infinite}
 .sp-next-busy .sp-next-badge{animation:sp-next-spin 1.2s linear infinite}
 @keyframes sp-next-spin{to{transform:rotate(360deg)}}
-.sp-next-target{outline:2px solid #F5D46B!important;outline-offset:3px;animation:sp-next-halo 1.6s ease-in-out infinite!important}
-@keyframes sp-next-halo{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.0),0 0 14px rgba(212,175,55,.45)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.22),0 0 30px rgba(212,175,55,.8)}}
+.sp-next-target{outline:2px solid #F0F0F0!important;outline-offset:3px;animation:sp-next-halo 1.6s ease-in-out infinite!important}
+@keyframes sp-next-halo{0%,100%{box-shadow:0 0 0 0 rgba(216,216,216,.0),0 0 14px rgba(216,216,216,.45)}50%{box-shadow:0 0 0 6px rgba(216,216,216,.22),0 0 30px rgba(216,216,216,.8)}}
 @media (max-width:640px){.sp-next-card:not(.sp-next-small){width:232px;padding:10px;gap:10px}}
 @media (prefers-reduced-motion: reduce){.sp-next-card{transition:none;animation:none}.sp-next-line,.sp-next-dot,.sp-next-badge,.sp-next-orb,.sp-next-target{animation:none!important}}
 `;

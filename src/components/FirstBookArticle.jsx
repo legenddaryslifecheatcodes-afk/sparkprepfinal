@@ -92,7 +92,7 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
   return (
     <section className="border-t border-neutral-900 bg-neutral-950" aria-labelledby="first-book">
       <article className="max-w-3xl mx-auto px-6 py-20 text-neutral-300 text-lg leading-relaxed" data-testid="first-book-article">
-        <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ Your First Book ]</span>
+        <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">[ Your First Book ]</span>
         <h2 id="first-book" className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3 text-white">
           Publishing your first book? Read this before you upload.
         </h2>
@@ -104,7 +104,7 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
         <p className="mt-4">
           Before your book prints, a machine checks your files. If one thing is off, the book is sent back to you. The most common problems are:
         </p>
-        <ul className="mt-4 space-y-2 list-disc pl-6 marker:text-[#D4AF37]">
+        <ul className="mt-4 space-y-2 list-disc pl-6 marker:text-[#D8D8D8]">
           <li><strong className="text-white">No bleed:</strong> your cover art has to run a little past the edge, because the edge is cut off.</li>
           <li><strong className="text-white">Text too close to the edge</strong> or to the spine fold.</li>
           <li><strong className="text-white">The wrong spine width.</strong> It depends on your page count and paper, and each printer has its own number.</li>
@@ -130,7 +130,7 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
               <tr><td className="p-3">Professional cover</td><td className="p-3">About <strong className="text-white">$930</strong> (median). Most cost $630 to $1,200.</td></tr>
               <tr><td className="p-3">Newer cover designer</td><td className="p-3">About <strong className="text-white">$300 to $500</strong></td></tr>
               <tr><td className="p-3">Inside pages (formatting)</td><td className="p-3">About <strong className="text-white">$800</strong> on average. Most cost $475 to $1,275.</td></tr>
-              <tr className="bg-[#D4AF37]/[0.06]"><td className="p-3 text-white font-semibold">Cover + inside pages</td><td className="p-3"><strong className="text-white">About $1,730</strong></td></tr>
+              <tr className="bg-[#D8D8D8]/[0.06]"><td className="p-3 text-white font-semibold">Cover + inside pages</td><td className="p-3"><strong className="text-white">About $1,730</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -151,9 +151,9 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
 
         <h3 className="font-display font-bold text-2xl text-white mt-12 tracking-tight">What SparkPrep does</h3>
         <p className="mt-4">
-          SparkPrep was built by an author whose own book failed to print 18 times. It&apos;s an <a href="/automated-publishing-production-system/" className="text-[#D4AF37] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>: one system where you design, format, check, fix and export your book. Our rule for every tool: power without complexity.
+          SparkPrep was built by an author whose own book failed to print 18 times. It&apos;s an <a href="/automated-publishing-production-system/" className="text-[#D8D8D8] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>: one system where you design, format, check, fix and export your book. Our rule for every tool: power without complexity.
         </p>
-        <ul className="mt-4 space-y-2 list-disc pl-6 marker:text-[#D4AF37]">
+        <ul className="mt-4 space-y-2 list-disc pl-6 marker:text-[#D8D8D8]">
           <li><strong className="text-white">Free design tools:</strong> make your cover in Cover Studio and your pages in Interior Studio, already sized for your printer.</li>
           <li><strong className="text-white">Checks everything:</strong> your cover and your pages, against the rules of Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</li>
           <li><strong className="text-white">Plain English:</strong> it tells you what's wrong and where, without the jargon.</li>
@@ -167,7 +167,7 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
                 <th className="p-3 font-semibold"></th>
                 <th className="p-3 font-semibold">Freelancers</th>
                 <th className="p-3 font-semibold">Publishing package</th>
-                <th className="p-3 font-semibold text-[#D4AF37]">SparkPrep</th>
+                <th className="p-3 font-semibold text-[#D8D8D8]">SparkPrep</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-800">
@@ -200,7 +200,7 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
           <Link to="/audit" className="btn-gold px-7 py-4 font-mono-spec text-xs tracking-widest uppercase flex items-center gap-2 btn-industrial" data-testid="first-book-cta">
             Check my book {auditPrice ? `for ${auditPrice}` : ""} <ArrowRight className="w-4 h-4" />
           </Link>
-          <a href="/guides/what-is-preflight-first-time-authors/" className="px-7 py-4 font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37] border border-[#D4AF37]/40 hover:text-white flex items-center gap-2">
+          <a href="/guides/what-is-preflight-first-time-authors/" className="px-7 py-4 font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8] border border-[#D8D8D8]/40 hover:text-white flex items-center gap-2">
             Read the full beginner's guide
           </a>
         </div>

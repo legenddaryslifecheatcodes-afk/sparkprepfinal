@@ -87,10 +87,10 @@ function AssistantPanel({ onClose }) {
   };
 
   return (
-    <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[92vw] h-[500px] max-h-[70vh] bg-black border border-gold rounded-xl shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[92vw] h-[500px] max-h-[70vh] bg-black border border-[#D8D8D8] rounded-xl shadow-2xl flex flex-col overflow-hidden">
       <style>{BOLT_CSS}</style>
       <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800">
-        <span className="flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-gold">
+        <span className="flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">
           <Bolt mood={busy ? "thinking" : "idle"} size={20} />
           SparkPrep Assistant
         </span>
@@ -111,7 +111,7 @@ function AssistantPanel({ onClose }) {
             <div key={m.id} className={m.role === "user" ? "text-right" : "text-left"}>
               <div
                 className={`inline-block px-3 py-2 rounded-lg max-w-[85%] whitespace-pre-wrap text-left ${
-                  m.role === "user" ? "bg-gold text-black" : "bg-neutral-900 text-neutral-100"
+                  m.role === "user" ? "bg-[#D8D8D8] text-black" : "bg-neutral-900 text-neutral-100"
                 }`}
               >
                 {text || (m.role === "assistant" && isLast && busy ? <TypingDots /> : "")}
@@ -136,12 +136,12 @@ function AssistantPanel({ onClose }) {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type your question…"
           disabled={busy}
-          className="flex-1 bg-neutral-900 text-white text-sm rounded-md px-3 py-2 outline-none border border-neutral-800 focus:border-gold"
+          className="flex-1 bg-neutral-900 text-white text-sm rounded-md px-3 py-2 outline-none border border-neutral-800 focus:border-[#D8D8D8]"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="btn-gold px-3 py-2 text-xs font-mono-spec uppercase tracking-widest rounded-md disabled:opacity-50"
+          className="btn-platinum px-3 py-2 text-xs font-mono-spec uppercase tracking-widest rounded-md disabled:opacity-50"
         >
           Send
         </button>
@@ -159,7 +159,7 @@ const HINT_SEEN_KEY = "sp_assistant_hint_seen";
 function LaunchHint({ onDismiss }) {
   return (
     <div
-      className="fixed bottom-24 right-6 z-50 max-w-[220px] bg-black border border-gold rounded-xl shadow-2xl px-3.5 py-2.5 text-sm text-neutral-100 sp-hint-pop"
+      className="fixed bottom-24 right-6 z-50 max-w-[220px] bg-black border border-[#D8D8D8] rounded-xl shadow-2xl px-3.5 py-2.5 text-sm text-neutral-100 sp-hint-pop"
       role="status"
     >
       <button
@@ -202,9 +202,9 @@ export default function AssistantWidget() {
       {open && (
         <ErrorBoundary
           fallback={
-            <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[92vw] bg-black border border-gold rounded-xl shadow-2xl p-4 text-sm text-neutral-300">
+            <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[92vw] bg-black border border-[#D8D8D8] rounded-xl shadow-2xl p-4 text-sm text-neutral-300">
               The assistant is temporarily unavailable. Try again in a bit, or email{" "}
-              <a href="mailto:legenddaryslifecheatcodes@gmail.com" className="text-gold underline">
+              <a href="mailto:legenddaryslifecheatcodes@gmail.com" className="text-[#D8D8D8] underline">
                 support
               </a>
               .
@@ -216,7 +216,7 @@ export default function AssistantWidget() {
       )}
       <button
         onClick={() => { setOpen((o) => !o); if (showHint) dismissHint(); }}
-        className={`fixed bottom-6 right-6 z-50 btn-gold w-14 h-14 rounded-full flex items-center justify-center shadow-2xl text-xl ${showHint && !open ? "sp-launcher-nudge" : ""}`}
+        className={`fixed bottom-6 right-6 z-50 btn-platinum w-14 h-14 rounded-full flex items-center justify-center shadow-2xl text-xl ${showHint && !open ? "sp-launcher-nudge" : ""}`}
         aria-label="Open SparkPrep Assistant"
         data-testid="assistant-launcher"
       >
@@ -233,7 +233,7 @@ const BOLT_CSS = `
 
 /* thinking: a visible pulse -- deliberately busier than idle so a slow answer never
    looks like a frozen page. */
-@keyframes sp-bolt-pulse { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(212,175,55,0)) scale(1); } 50% { opacity: 0.85; filter: drop-shadow(0 0 5px rgba(212,175,55,0.8)); transform: scale(1.06); } }
+@keyframes sp-bolt-pulse { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(216,216,216,0)) scale(1); } 50% { opacity: 0.85; filter: drop-shadow(0 0 5px rgba(216,216,216,0.8)); transform: scale(1.06); } }
 .sp-bolt-thinking { animation: sp-bolt-pulse 0.9s ease-in-out infinite; }
 
 .sp-typing { display: inline-flex; gap: 3px; align-items: center; height: 1em; }
@@ -248,9 +248,9 @@ const BOLT_CSS = `
    never seen this control before to register it as clickable. */
 @keyframes sp-hint-pop { 0% { opacity: 0; transform: translateY(6px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 .sp-hint-pop { animation: sp-hint-pop 0.35s ease-out both; }
-.sp-hint-arrow { position: absolute; bottom: -6px; right: 22px; width: 12px; height: 12px; background: #0A0A0A; border-right: 1px solid #D4AF37; border-bottom: 1px solid #D4AF37; transform: rotate(45deg); }
+.sp-hint-arrow { position: absolute; bottom: -6px; right: 22px; width: 12px; height: 12px; background: #0A0A0A; border-right: 1px solid #D8D8D8; border-bottom: 1px solid #D8D8D8; transform: rotate(45deg); }
 
-@keyframes sp-launcher-nudge-ring { 0% { box-shadow: 0 0 0 0 rgba(212,175,55,0.55); } 100% { box-shadow: 0 0 0 14px rgba(212,175,55,0); } }
+@keyframes sp-launcher-nudge-ring { 0% { box-shadow: 0 0 0 0 rgba(216,216,216,0.55); } 100% { box-shadow: 0 0 0 14px rgba(216,216,216,0); } }
 .sp-launcher-nudge { animation: sp-launcher-nudge-ring 1.6s ease-out 3; }
 
 @media (prefers-reduced-motion: reduce) {

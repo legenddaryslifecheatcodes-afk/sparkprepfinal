@@ -34,30 +34,30 @@ export default function HowSparkPrepWorks() {
   return (
     <section className="border-t border-neutral-900" aria-labelledby="how-it-works" data-testid="how-sparkprep-works">
       <div className="max-w-5xl mx-auto px-6 py-20">
-        <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D4AF37]">[ From finished manuscript to print-ready book ]</span>
+        <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">[ From finished manuscript to print-ready book ]</span>
         <h2 id="how-it-works" className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3">How Legenddary SparkPrep works</h2>
         <p className="mt-5 text-lg text-neutral-300 max-w-3xl leading-relaxed">
           Legenddary SparkPrep is the self-publishing industry's first{" "}
-          <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D4AF37]/60 underline-offset-2 hover:text-[#D4AF37]">A.P.P.S. (Automated Publishing Production System)</a>.
+          <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D8D8D8]/60 underline-offset-2 hover:text-[#D8D8D8]">A.P.P.S. (Automated Publishing Production System)</a>.
           It handles your book from start to finish.
         </p>
         <ol className="mt-10 grid md:grid-cols-2 gap-5">
           {STEPS.map((s, i) => (
             <li key={s.title} className="border border-neutral-800 bg-white/[0.02] p-6">
               <div className="flex items-baseline gap-3">
-                <span className="font-display font-black text-3xl text-[#D4AF37]">{i + 1}</span>
+                <span className="font-display font-black text-3xl text-[#D8D8D8]">{i + 1}</span>
                 <h3 className="font-display font-bold text-xl text-white tracking-tight">{s.title}</h3>
               </div>
               <p className="mt-3 text-neutral-300 leading-relaxed">{s.body}</p>
               {s.link && (
-                <Link to={s.link.to} className="mt-4 inline-flex items-center gap-2 text-[#D4AF37] hover:text-white font-mono-spec text-xs tracking-widest uppercase">
+                <Link to={s.link.to} className="mt-4 inline-flex items-center gap-2 text-[#D8D8D8] hover:text-white font-mono-spec text-xs tracking-widest uppercase">
                   {s.link.label} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               )}
             </li>
           ))}
         </ol>
-        <div className="mt-10 max-w-3xl border-l-2 border-[#D4AF37] bg-gradient-to-br from-[#123061] to-[#0A1A36] px-5 py-4" data-testid="how-it-works-story">
+        <div className="mt-10 max-w-3xl border-l-2 border-[#D8D8D8] bg-gradient-to-br from-[#1A1A1E] to-[#0A0A0A] px-5 py-4" data-testid="how-it-works-story">
           <h3 className="font-display font-bold text-lg text-white tracking-tight">Why we built it</h3>
           <p className="mt-2 text-neutral-200 leading-relaxed">
             Our founder's book was rejected by the printer 18 times, and he almost quit. That's why Legenddary SparkPrep exists: so no other author has to go through that. (The story in our video is acted out with AI, but it really happened.)
@@ -65,7 +65,7 @@ export default function HowSparkPrepWorks() {
           <p className="mt-3 text-neutral-200 leading-relaxed">
             Don't worry about the confusing printing terms. SparkPrep learned them so you can focus on what matters: publishing your book. Congratulations on finishing it. We promise to make getting it print-ready painless.
           </p>
-          <p className="mt-3 font-display font-bold italic text-[#D4AF37]">The evolution of self-publishing. Power without complexity.</p>
+          <p className="mt-3 font-display font-bold italic text-[#D8D8D8]">The evolution of self-publishing. Power without complexity.</p>
         </div>
       </div>
     </section>

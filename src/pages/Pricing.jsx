@@ -258,23 +258,6 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
         </div>
       )}
 
-      <section className="mt-12" aria-labelledby="publishing-costs-title" data-testid="publishing-cost-comparison">
-        <span className="font-mono-spec text-xs tracking-widest uppercase text-neutral-500">[ Compare your options ]</span>
-        <h2 id="publishing-costs-title" className="font-display font-black text-3xl md:text-4xl tracking-tight mt-3">What book production can cost</h2>
-        <p className="mt-3 max-w-3xl text-neutral-400 leading-relaxed">Prices depend on the book and services you choose. These published examples can help you compare them with SparkPrep.</p>
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[640px] border border-neutral-800 text-left text-sm md:text-base">
-            <thead className="bg-neutral-900 text-white"><tr><th className="p-3">Option</th><th className="p-3">Published price example</th><th className="p-3">What the example covers</th></tr></thead>
-            <tbody className="divide-y divide-neutral-800 text-neutral-300">
-              <tr><th scope="row" className="p-3 text-white">Freelancers (Reedsy)</th><td className="p-3">About $930 cover + $800 inside pages</td><td className="p-3">About $1,730 for both, based on Reedsy’s published figures</td></tr>
-              <tr><th scope="row" className="p-3 text-white">BookBaby</th><td className="p-3">About $2,000–$7,000 for a package; cover design starts at $399</td><td className="p-3">BookBaby’s professional package example includes editing, a custom cover, formatting and a print run</td></tr>
-              <tr><th scope="row" className="p-3 text-white">SparkPrep</th><td className="p-3">{money(pricing.book.price_cents)} per book{pricing.membership ? `, or ${money(pricing.membership.book_price_cents)} per book plus ${money(pricing.membership.price_cents)}/month` : ""}</td><td className="p-3">Check and prepare your cover, inside pages, or both</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-xs leading-relaxed text-neutral-500">Sources: <a className="underline hover:text-white" href="https://reedsy.com/blog/guide/how-to-self-publish-a-book/cost-to-self-publish/" target="_blank" rel="nofollow noopener noreferrer">Reedsy’s published cost figures</a> and <a className="underline hover:text-white" href="https://www.bookbaby.com/Pricing" target="_blank" rel="nofollow noopener noreferrer">BookBaby’s pricing page</a>. Prices and package contents can change.</p>
-      </section>
-
       <div className="mt-10 marketing-surface p-6 flex items-center justify-between gap-4 flex-wrap">
         <div>
           <div className="font-display font-black text-xl">Just looking?</div>

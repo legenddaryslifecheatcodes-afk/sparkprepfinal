@@ -11,7 +11,7 @@ export function LogoMark({ size = 32, className = "" }) {
       width={size}
       height={size}
       className={`inline-block object-contain shrink-0 ${className}`}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, filter: "grayscale(1) brightness(1.8)" }}
       draggable={false}
       data-testid="legenddary-mark"
     />
@@ -28,12 +28,12 @@ export function Logo({ compact = false, dark = false }) {
         <span
           className="font-display font-black text-[19px] tracking-[0.06em]"
           style={{
-            color: brandText,
             background: dark
-              ? "linear-gradient(180deg, #F5E6B0 0%, #D4AF37 55%, #A47A1E 100%)"
+              ? "linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 35%, #B0B0B0 70%, #888888 100%)"
               : "none",
             WebkitBackgroundClip: dark ? "text" : "border-box",
-            WebkitTextFillColor: dark ? "transparent" : brandText,
+            WebkitTextFillColor: dark ? "transparent" : "#0A0A0A",
+            color: dark ? undefined : "#0A0A0A",
           }}
         >
           LEGENDDARY
@@ -56,8 +56,8 @@ export function Logo({ compact = false, dark = false }) {
 export function SparkPrepLogo({ height = 40, className = "" }) {
   return (
     <img
-      src="/brand/sparkprep-logo.png"
-      alt="SparkPrep — Print Right. Every Time."
+      src="/brand/sparkprep-logo-platinum.webp"
+      alt="Legenddary SparkPrep — The Evolution of Self Publishing"
       className={`block object-contain ${className}`}
       style={{ height, width: "auto" }}
       draggable={false}

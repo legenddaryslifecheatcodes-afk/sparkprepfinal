@@ -7,13 +7,24 @@
 
 /* Legenddary's SparkPrep — Brand Tokens */
 :root {
-  /* Primary — matte black + real gold */
+  /* Primary — deep charcoal + platinum chrome (NO GOLD) */
   --ink-black: #0A0A0A;
-  --matte-black: #0A0A0A;
-  --brand-gold: #D4AF37;
-  --brand-gold-deep: #B8933E;
-  --brand-gold-hi: #E5C158;
-  /* Secondary pop (used sparingly — 99¢ audit + season campaign) */
+  --matte-black: #000000;
+  --charcoal: #1A1A1E;
+  --charcoal-mid: #26262C;
+  /* Chrome / platinum silver system */
+  --brand-chrome: #D8D8D8;
+  --brand-chrome-hi: #F0F0F0;
+  --brand-chrome-deep: #9A9A9A;
+  --brand-chrome-gloss: #FFFFFF;
+  /* Keep gold vars mapped to chrome so old references still work */
+  --brand-gold: var(--brand-chrome);
+  --brand-gold-deep: var(--brand-chrome-deep);
+  --brand-gold-hi: var(--brand-chrome-hi);
+  /* Spark red — accent for urgency / audit CTA */
+  --spark-red: #FF1A1A;
+  --spark-red-glow: rgba(255,26,26,0.35);
+  /* Secondary pop (used sparingly) */
   --spark-orange: #FF6A00;
   /* Paper / surfaces */
   --paper-white: #F7F7F5;
@@ -23,8 +34,8 @@
 
   /* Semantic mappings */
   --bg-marketing: var(--matte-black);
-  --surface-marketing: #131313;
-  --border-marketing: #262421;
+  --surface-marketing: #0D0D0D;
+  --border-marketing: #2A2A2A;
   --text-primary-dark: #FAFAFA;
   --text-secondary-dark: #8A8580;
 
@@ -108,15 +119,9 @@
 .bg-ink { background-color: var(--matte-black); }
 .text-ink { color: var(--matte-black); }
 
-/* Noise texture */
+/* Noise texture — disabled for pure black design */
 .noise-overlay { position: relative; }
-.noise-overlay::before {
-  content: '';
-  position: absolute; inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+.noise-overlay::before { display: none; }
 
 /* Editor canvas dot grid */
 .dot-grid {
@@ -176,11 +181,107 @@
 /* Gold outline variant */
 .btn-gold-outline {
   background: transparent;
-  color: var(--brand-gold);
-  border: 1.5px solid var(--brand-gold);
+  color: var(--brand-chrome);
+  border: 1.5px solid var(--brand-chrome);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.btn-gold-outline:hover { background: rgba(212,175,55,0.1); }
+.btn-gold-outline:hover { background: rgba(216,216,216,0.1); }
+
+/* Chrome 3D button — platinum/silver for Free Audit CTA */
+.btn-chrome {
+  background: linear-gradient(180deg, var(--brand-chrome-hi) 0%, var(--brand-chrome) 45%, var(--brand-chrome-deep) 100%);
+  color: #0A0A0A;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--brand-chrome-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -1px 0 rgba(0,0,0,0.3),
+    0 2px 8px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.08);
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-chrome::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.4s ease;
+}
+.btn-chrome:hover::after { left: 120%; }
+.btn-chrome:hover { filter: brightness(1.06); }
+.btn-chrome:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
+
+/* Red urgency button */
+.btn-red-urgent {
+  background: linear-gradient(180deg, #FF4444 0%, var(--spark-red) 60%, #CC0000 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 1px solid #AA0000;
+  box-shadow: 0 0 16px var(--spark-red-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-red-urgent:hover { filter: brightness(1.08); box-shadow: 0 0 24px var(--spark-red-glow); }
+.btn-red-urgent:active { transform: translateY(1px); }
+
+/* Floating audit words — drift upward slowly in hero background */
+@keyframes floatUp {
+  0%   { transform: translateY(0px) rotate(var(--rot, 0deg)); opacity: 0; }
+  10%  { opacity: 0.18; }
+  85%  { opacity: 0.14; }
+  100% { transform: translateY(-180px) rotate(var(--rot, 0deg)); opacity: 0; }
+}
+.float-audit-word {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(11px, 1.4vw, 18px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--spark-red);
+  pointer-events: none;
+  user-select: none;
+  animation: floatUp var(--dur, 7s) var(--delay, 0s) infinite ease-in-out;
+  text-shadow: 0 0 12px var(--spark-red-glow);
+  z-index: 0;
+}
+
+/* Chrome intro badge (replaces gold "Introducing" pill) */
+.badge-chrome-intro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0A0A0A;
+  background: linear-gradient(135deg, #F0F0F0 0%, #D8D8D8 50%, #A8A8A8 100%);
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 0.4rem 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    inset 0 -1px 0 rgba(0,0,0,0.2),
+    0 4px 12px rgba(0,0,0,0.5),
+    0 1px 3px rgba(0,0,0,0.4);
+  transform: perspective(200px) rotateX(2deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.badge-chrome-intro:hover {
+  transform: perspective(200px) rotateX(0deg) scale(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 6px 20px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.15);
+}
 
 /* Section header pill */
 .section-header {

@@ -28,13 +28,7 @@ export default function Nav({ dark = true }) {
             widths this absolute-centered placement collides with the nav
             links (Specs/Pricing/Audit/Login), which don't collapse behind a
             hamburger menu -- see the mobile version below instead. */}
-        <Link
-          to="/"
-          className="hidden md:block absolute left-1/2 top-2 -translate-x-1/2 z-10"
-          data-testid="nav-sparkprep-logo"
-        >
-          <SparkPrepLogo height={140} />
-        </Link>
+        {/* Nav center logo removed — hero has the single logo */}
         <div className="flex items-center gap-5 text-sm">
           {user?.beta_active && (
             <Link to="/beta/feedback" className="font-mono-spec text-[10px] tracking-widest uppercase text-black bg-[#D4AF37] px-2.5 py-1.5 hover:brightness-110 btn-industrial" data-testid="nav-beta-badge">
@@ -46,8 +40,8 @@ export default function Nav({ dark = true }) {
               Admin
             </Link>
           )}
-          <Link to="/audit" className="font-mono-spec text-[10px] tracking-widest uppercase text-white bg-[#FF6A00] px-2.5 py-1.5 hover:brightness-110 btn-industrial" data-testid="nav-audit">
-            99¢ Audit
+          <Link to="/audit" className="font-mono-spec text-[10px] tracking-widest uppercase text-black px-2.5 py-1.5 hover:brightness-110 btn-industrial" style={{ background: "#FFE033" }} data-testid="nav-audit">
+            Free Audit
           </Link>
           <Link to="/specs" className={linkCls} data-testid="nav-specs">Specs</Link>
           <Link to="/pricing" className={linkCls} data-testid="nav-pricing">Pricing</Link>
@@ -75,9 +69,7 @@ export default function Nav({ dark = true }) {
             of them. Without this, SparkPrep's own logo was either invisible
             under 768px (the original bug) or overlapping nav text (the
             first attempt at fixing it). */}
-        <Link to="/" className="md:hidden w-full flex justify-center pt-1" data-testid="nav-sparkprep-logo-mobile">
-          <SparkPrepLogo height={64} />
-        </Link>
+        {/* Mobile nav center logo removed */}
       </div>
     </nav>
   );

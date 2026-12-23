@@ -94,7 +94,7 @@
       var icon = it.kind === "note" ? "NOTE" : ext(it.name);
       var sub = (it.kind === "note" ? "Note" : size(it.size)) + " · " + when(it.updated) + (query ? " · " + esc(folderOf(it.folder).name) : "");
       var check = isBookFile(it) && folderOf(it.folder).book
-        ? '<a class="check" href="/audit?utm_source=file-manager" data-track="File manager: check this file">Check free</a>' : "";
+        ? '<a class="check" href="/audit" data-track="File manager: check this file">Check free</a>' : "";
       return '<li data-id="' + esc(it.id) + '"><span class="fm-ico" data-thumb="' + esc(it.id) + '">' + esc(icon) + '</span>' +
         '<span class="fm-meta"><button type="button" class="fm-name" data-a="open">' + esc(it.name) + '</button><span class="fm-sub">' + sub + "</span></span>" +
         '<span class="fm-acts">' + check +

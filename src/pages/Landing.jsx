@@ -159,7 +159,7 @@ export default function Landing() {
               <Link to="/register" className="btn-gold rounded-xl px-5 py-3 font-display font-black italic uppercase tracking-wide inline-flex items-center gap-2" data-testid="hero-story-cta">
                 <Zap className="w-5 h-5" strokeWidth={3} /> Start my book
               </Link>
-              <Link to="/audit?utm_source=home-story" className="self-center text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white" data-testid="hero-story-audit">{freeAudit ? "Check my book free" : "Get my book audit"}</Link>
+              <Link to="/audit" className="self-center text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white" data-testid="hero-story-audit">{freeAudit ? "Check my book free" : "Get my book audit"}</Link>
             </div>
           </article>
 
@@ -202,7 +202,7 @@ export default function Landing() {
               <p className="mt-2 text-neutral-300 leading-relaxed">
                 A book file audit is the first step of the SparkPrep A.P.P.S. It checks your cover and inside pages against the printer's rules before you upload. It finds problems like missing bleed, the wrong size or spine width, blurry pictures, screen colors and missing fonts, shows where each one is, and names the Amazon KDP or IngramSpark rule it breaks.
               </p>
-              <Link to="/audit?utm_source=home-audit-box" className="mt-3 inline-flex items-center gap-2 text-[#F0F0F0] font-semibold hover:text-white" data-testid="audit-box-cta">{freeAudit ? "Check my book free" : "Get my book audit"} <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/audit" className="mt-3 inline-flex items-center gap-2 text-[#F0F0F0] font-semibold hover:text-white" data-testid="audit-box-cta">{freeAudit ? "Check my book free" : "Get my book audit"} <ArrowRight className="w-4 h-4" /></Link>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-6 text-xs font-mono-spec tracking-widest text-neutral-500 uppercase">
@@ -368,7 +368,7 @@ export default function Landing() {
           </div>
           {/* In-flow buttons (2026-11-24, Trey): every section ends with the next step it talks about. */}
           <div className="mt-10 flex flex-wrap items-center gap-4" data-testid="checks-ctas">
-            <Link to="/audit?utm_source=home-checks" className="btn-gold px-7 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial inline-flex items-center gap-2" data-testid="checks-cta-audit"><Search className="w-4 h-4" /> {freeAudit ? "Check my book for these, free" : "Check my book for these"}</Link>
+            <Link to="/audit" className="btn-gold px-7 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial inline-flex items-center gap-2" data-testid="checks-cta-audit"><Search className="w-4 h-4" /> {freeAudit ? "Check my book for these, free" : "Check my book for these"}</Link>
             <Link to="/register" className="px-7 py-4 border border-[#D8D8D8] text-[#F0F0F0] font-mono-spec text-xs tracking-widest uppercase hover:bg-[#D8D8D8]/10 inline-flex items-center gap-2" data-testid="checks-cta-book">Fix them all with the A.P.P.S. <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
@@ -411,7 +411,7 @@ export default function Landing() {
             ))}
           </div>
           <p className="mt-8 text-neutral-200" data-testid="faq-cta">
-            Still not sure? <Link to="/audit?utm_source=home-faq" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">{freeAudit ? "Check your book free" : "Get a book audit"}</Link> and see what SparkPrep finds, or <a href="/automated-publishing-production-system/" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">read what an A.P.P.S. does</a>.
+            Still not sure? <Link to="/audit" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">{freeAudit ? "Check your book free" : "Get a book audit"}</Link> and see what SparkPrep finds, or <a href="/automated-publishing-production-system/" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">read what an A.P.P.S. does</a>.
           </p>
         </div>
       </section>
@@ -497,6 +497,8 @@ export default function Landing() {
           <a href="/free-manuscript-checklist/" className="hover:text-white">Free manuscript checklist</a>
           <a href="/free-indie-author-templates/" className="hover:text-white">Free author templates</a>
           <a href="/about/" className="hover:text-white">About SparkPrep</a>
+          <a href="/author-file-manager/" className="hover:text-white">Author file manager</a>
+          <a href="/partners/" className="hover:text-white">Partners</a>
           <a href="/privacy/" className="hover:text-white">Privacy</a>
         </nav>
         <nav aria-label="More free help" className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2 normal-case tracking-normal text-neutral-500">

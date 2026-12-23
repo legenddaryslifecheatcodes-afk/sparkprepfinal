@@ -1,3 +1,12 @@
+/login /app 200
+/login/ /login 301
+/reset-password /app 200
+/reset-password/ /reset-password 301
+/dashboard /app 200
+/dashboard/ /dashboard 301
+/account /app 200
+/account/ /account 301
+/studio /app 200
 /free-spine-calculator /book-spine-width-calculator/ 301
 /free-spine-calculator/ /book-spine-width-calculator/ 301
 /free-isbn-margin-checker /book-margin-calculator/ 301
@@ -13,3 +22,10 @@
 /check/ /free-check/ 302
 /fix-my-file /pricing 301
 /fix-my-file/ /pricing 301
+/audit/:id/preview /app 200
+/audit/:id/report /app 200
+/editor/:id /app 200
+/studio/* /app 200
+/admin/* /app 200
+/beta/* /app 200
+/payment/* /app 200

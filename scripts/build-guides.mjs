@@ -241,7 +241,10 @@ function article(g, all) {
         : []),
     ],
   };
-  const related = all.filter((o) => o.slug !== g.slug && o.category === g.category).slice(0, 4);
+  // Take the next 4 in the category (wrapping round), so every guide gets links, not only the newest 4.
+  const same = all.filter((o) => o.category === g.category);
+  const at = same.findIndex((o) => o.slug === g.slug);
+  const related = [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 4);
   const more = related.length ? related : all.filter((o) => o.slug !== g.slug).slice(0, 4);
   const diy = (g.diy || []).map((d) => `
   <h3>${esc(d.app)}</h3>

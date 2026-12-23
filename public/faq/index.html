@@ -39,12 +39,12 @@
 <body>
 <header class="site">
   <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
-  <nav><a href="/audit?utm_source=faq-nav">Free check</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
+  <nav><a href="/audit">Free check</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
 </header>
 <main>
   <div class="eyebrow">Help · Questions from first-time authors</div>
   <h1>Questions &amp; help</h1>
-  <p class="lead">New to publishing a book? Here are plain answers to what people ask us most. Still stuck? <a href="mailto:support@legenddary.com?subject=Help%20with%20SparkPrep" data-track="FAQ: contact support (top)">Email support</a> and a real person will help.</p>
+  <p class="lead">New to publishing a book? Here are plain answers to what people ask us most. Still stuck? <!--email_off--><a href="mailto:support@legenddary.com?subject=Help%20with%20SparkPrep" data-track="FAQ: contact support (top)">Email support</a><!--/email_off--> and a real person will help.</p>
 
   <h2>The basics</h2>
   <details class="q" open><summary>What does Legenddary SparkPrep do?</summary>
@@ -58,7 +58,7 @@
 
   <h2>What's free and what it costs</h2>
   <details class="q" open><summary>Is the free book check really free?</summary>
-    <p>Yes. Through December 31 the book check is free: no card and no account, just your email. You get 2 free checks per email, so you can try the practice file and still check your own book. It looks at your whole cover and the first page of your inside pages. <a href="/audit?utm_source=faq" data-track="FAQ: free check">Check my book free</a>.</p></details>
+    <p>Yes. Through December 31 the book check is free: no card and no account, just your email. You get 2 free checks per email, so you can try the practice file and still check your own book. It looks at your whole cover and the first page of your inside pages. <a href="/audit" data-track="FAQ: free check">Check my book free</a>.</p></details>
   <details class="q"><summary>What does it cost to fix my book?</summary>
     <p>One book costs <strong data-price="book">$74.99</strong>, or <strong data-price="member_book">$49.99</strong> if you have the <span data-price="membership">$9.99</span> a month membership. "One book" means the cover, the inside pages or both, for the same price. It includes fixing, a second check of every fix, a check of every page, and print-ready downloads. <a href="/pricing">See today's prices</a>.</p></details>
   <details class="q"><summary>What's free without paying anything?</summary>
@@ -81,10 +81,10 @@
   <div class="help" id="support">
     <h2 style="margin-top:0">Need help? Contact support</h2>
     <p>If something isn't working, a button does nothing, or you're not sure what to do next, email us. Tell us what you were doing and what you saw (a screenshot helps), and we'll get back to you.</p>
-    <p><a class="btn" href="mailto:support@legenddary.com?subject=Help%20with%20SparkPrep" data-track="FAQ: contact support">Email support@legenddary.com</a></p>
+    <p><!--email_off--><a class="btn" href="mailto:support@legenddary.com?subject=Help%20with%20SparkPrep" data-track="FAQ: contact support">Email support@legenddary.com</a><!--/email_off--></p>
   </div>
 </main>
-<footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/faq/">Help &amp; FAQ</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a><a href="mailto:support@legenddary.com">Support</a></footer>
+<footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/faq/">Help &amp; FAQ</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a><!--email_off--><a href="mailto:support@legenddary.com">Support</a><!--/email_off--></footer>
 <script>
 /* Keep the prices on this page the same as the ones the site charges (GET /api/pricing). */
 fetch("https://107-173-86-88.sslip.io/api/pricing").then(function (r) { return r.json(); }).then(function (p) {

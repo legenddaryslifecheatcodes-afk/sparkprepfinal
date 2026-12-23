@@ -29,7 +29,7 @@
  "cta": {
   "text": "Upload your cover, pick IngramSpark, and Legenddary SparkPrep checks spine width, bleed, ink, the safe area and more against IngramSpark's own numbers. Free through Dec 31.",
   "button": "Check my cover for IngramSpark",
-  "href": "/audit?utm_source=guide-ingramspark-rejects-covers"
+  "href": "/audit"
  },
  "updated": "2026-11-26"
 }

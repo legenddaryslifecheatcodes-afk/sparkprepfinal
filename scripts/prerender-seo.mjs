@@ -11,7 +11,7 @@ const BUILD = new URL("../build/", import.meta.url);
 const PAGES = JSON.parse(readFileSync(new URL("../src/lib/seoPages.json", import.meta.url), "utf8"));
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const link = (href, text) => `<li><a style="color:#f1d27a" href="${href}">${esc(text)}</a></li>`;
+const link = (href, text) => `<li><a style="color:#EDEDED" href="${href}">${esc(text)}</a></li>`;
 
 const studioApp = (name, category, description, features) => ({
   "@type": "SoftwareApplication",
@@ -73,9 +73,36 @@ const EXTRA = {
       breadcrumb("Interior Studio", "/interior-studio"),
     ],
   },
-  "/specs": { h1: "Print specs library: KDP, IngramSpark, Barnes & Noble and Lulu", schema: [breadcrumb("Print Specs Library", "/specs")] },
-  "/audit": { h1: "Print Failure Audit: find why your book file will be rejected", schema: [breadcrumb("Print Failure Audit", "/audit")] },
-  "/pricing": { h1: "SparkPrep pricing", schema: [breadcrumb("Pricing", "/pricing")] },
+  "/specs": {
+    h1: "Print specs library: KDP, IngramSpark, Barnes & Noble and Lulu",
+    text: [
+      "Each printer has its own rules, and a file that passes at one can be sent back by another. This library shows each printer's own numbers side by side.",
+      "For every trim size you can see the bleed, the safe margin, the spine width at 200 pages, the barcode area, the page range and the PDF type the printer wants. Pick a size to open it in the editor.",
+    ],
+    schema: [breadcrumb("Print Specs Library", "/specs")] },
+  "/audit": {
+    h1: "Print Failure Audit: find why your book file will be rejected",
+    text: [
+      "Pick your printer and book size, then upload your cover or your inside pages. PDF, JPG, PNG, TIFF and WebP files work, up to 50 MB.",
+      "The check looks at page size, bleed, margins, spine width, picture sharpness (DPI), ink and color, fonts and the barcode area. It shows what is wrong, where it is, and which printer rule it breaks.",
+      "The standard check covers your whole cover, or page 1 of your inside pages. The Advanced Audit checks every page. The audit only finds problems. Fixing them is part of getting your book made print-ready.",
+      "Book files are erased 7 days after upload.",
+    ],
+    schema: [breadcrumb("Print Failure Audit", "/audit")] },
+  "/pricing": {
+    h1: "SparkPrep pricing",
+    text: [
+      "One price covers one book: the cover, the inside pages, or both. You can start with a book check, and what you pay for an audit is credited toward your book.",
+      "Members pay less per book. The membership fee does not include a book, and there is nothing to install.",
+      "Every book includes a full check of every page, automatic fixes that are checked a second time, and 7 days of unlimited downloads of your print-ready files. Today's prices load on this page.",
+    ],
+    schema: [breadcrumb("Pricing", "/pricing")],
+  },
+  "/register": {
+    h1: "Create your free Legenddary SparkPrep account",
+    text: ["An account keeps your books, covers and inside pages in one place. Making an account is free. You only pay when you want a book fixed and exported."],
+    schema: [breadcrumb("Create account", "/register")],
+  },
 };
 
 const NAV = [
@@ -85,6 +112,12 @@ const NAV = [
   link("/kdp-cover-calculator/", "KDP cover size calculator"),
   link("/book-spine-width-calculator/", "Book spine width calculator"),
   link("/specs", "Print specs library"),
+  link("/pricing", "Pricing"),
+  link("/tools/", "All free tools for authors"),
+  link("/guides/", "Guides: fix a rejected book"),
+  link("/guides/what-is-preflight-first-time-authors/", "What is preflight? For first-time authors"),
+  link("/answers/", "Self-publishing questions answered"),
+  link("/faq/", "Questions and help"),
 ].join("\n            ");
 
 const template = readFileSync(new URL("index.html", BUILD), "utf8");
@@ -120,9 +153,10 @@ for (const [path, page] of Object.entries(PAGES)) {
   const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": extra.schema })}</script>`;
   html = html.replace("</head>", `${ld}</head>`);
   const features = extra.features ? `<ul>${extra.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
-  const body = `<div id="root"><main style="max-width:760px;margin:0 auto;padding:40px 20px;color:#f2efe6;background:#0a0a0a;font-family:Segoe UI,system-ui,Arial,sans-serif;line-height:1.6">
+  const body = `<div id="root"><main style="max-width:760px;margin:0 auto;padding:40px 20px;color:#f2f2f2;background:#000;font-family:Segoe UI,system-ui,Arial,sans-serif;line-height:1.6">
           <h1>${esc(extra.h1)}</h1>
           <p>${esc(page.description)}</p>
+          ${(extra.text || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}
           ${features}
           <h2>More from SparkPrep</h2>
           <ul>
@@ -135,4 +169,16 @@ for (const [path, page] of Object.entries(PAGES)) {
   writeFileSync(new URL(`${path.slice(1)}.html`, BUILD), html);
   written += 1;
 }
+// app.html = the plain app shell for private screens (login, editor, results, payment...). public/_redirects
+// serves it for those addresses. Unknown addresses get 404.html with a real "not found" status (2026-12-23).
+let shell = template
+  .replace(/\s*<!-- Homepage-only structured data[\s\S]*?-->/, "")
+  .replace(/\s*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, "")
+  .replace(/\s*<link rel="canonical"[^>]*>/, "")
+  .replace(/<title>[^<]*<\/title>/, "<title>Legenddary SparkPrep</title>")
+  .replace(/<div id="root">[\s\S]*?<\/main>\s*<\/div>/, '<div id="root"></div>');
+shell = /<meta name="robots"[^>]*>/.test(shell)
+  ? shell.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
+  : shell.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>');
+writeFileSync(new URL("app.html", BUILD), shell);
 console.log(`prerender-seo: wrote ${written} page(s)`);

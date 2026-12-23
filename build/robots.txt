@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sparkprep.legenddary.com/sitemap.xml
+
+# AI search engine context
+# See https://sparkprep.legenddary.com/llms.txt

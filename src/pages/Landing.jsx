@@ -76,7 +76,7 @@ export default function Landing() {
             <img src="/brand/sparkprep-logo-platinum-clear.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[220px] sm:h-[280px] md:h-[340px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
           </a>
 
-          <Link to="/audit" className="mt-6 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 shadow-[0_0_36px_rgba(255,224,51,0.45)] hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
+          <Link to="/audit" className="mt-6 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 audit-glow cursor-pointer hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
             {freeAudit ? "Free Book Audit" : "Book Audit"}
           </Link>
 

@@ -285,3 +285,13 @@ input[type=range].spark-range::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .float-audit-word { animation: none; }
 }
+
+/* Pulsing yellow glow on the homepage Free Book Audit button. */
+@keyframes auditGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(255,224,51,0.55), 0 0 44px rgba(255,224,51,0.3); }
+  50% { box-shadow: 0 0 34px rgba(255,224,51,1), 0 0 100px rgba(255,224,51,0.7); }
+}
+.audit-glow { animation: auditGlow 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .audit-glow { animation: none; box-shadow: 0 0 30px rgba(255,224,51,0.8), 0 0 80px rgba(255,224,51,0.5); }
+}

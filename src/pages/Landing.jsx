@@ -127,7 +127,7 @@ export default function Landing() {
                 ) : null}
               </p>
             ) : null}
-            <Link to="/register" className="mt-6 btn-gold w-full justify-center rounded-xl px-6 py-5 md:py-6 font-display font-black italic text-xl md:text-3xl tracking-wide uppercase flex items-center gap-3 btn-industrial shadow-[0_0_30px_rgba(216,216,216,0.5)]" data-testid="hero-cta-primary" data-next-step="Start here">
+            <Link to="/register" className="mt-6 btn-gold w-full justify-center rounded-xl px-6 py-5 md:py-6 font-display font-black italic text-xl md:text-3xl tracking-wide uppercase flex items-center gap-3 btn-industrial shadow-[0_0_30px_rgba(216,216,216,0.5)]" data-testid="hero-cta-primary" data-next-step="Go straight to repairs">
               <Zap className="w-7 h-7" strokeWidth={3} /> Start my book <ArrowRight className="w-7 h-7" strokeWidth={3} />
             </Link>
             <p className="mt-4 text-base md:text-lg text-white">
@@ -444,7 +444,7 @@ export default function Landing() {
               hero above. Repeating both choices again here just re-opens a decision
               someone visiting this far down the page has usually already made. */}
           <div className="mt-10 flex justify-center">
-            <Link to="/register" className="btn-gold px-8 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="footer-cta" data-next-step="Start here">
+            <Link to="/register" className="btn-gold px-8 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="footer-cta" data-next-step="Go straight to repairs">
               Get Started — It's Free
             </Link>
           </div>

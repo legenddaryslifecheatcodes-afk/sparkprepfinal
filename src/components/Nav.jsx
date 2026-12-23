@@ -127,7 +127,7 @@ export default function Nav({ dark = true, heroLogo = false }) {
             <>
               <Link to="/login" className={linkCls} data-testid="nav-login">Log In</Link>
               <Link to="/register" className="px-4 py-2 btn-platinum font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="nav-signup">
-                Start Free
+                Go straight to repairs
               </Link>
             </>
           )}

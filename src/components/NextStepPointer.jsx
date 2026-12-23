@@ -360,10 +360,10 @@ export default function NextStepPointer() {
             <>
               <span className="sp-next-badge"><span ref={iconRef} className="sp-next-icon"><ArrowRight className="w-4 h-4" /></span></span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono-spec text-[9px] tracking-[0.2em] uppercase text-[#D8D8D8]/80">{info.busy ? "Working on it" : "Next step"}</span>
-                <span className="block font-display font-bold text-[15px] leading-tight text-white">{info.busy ? "Hang tight…" : info.head}</span>
-                {info.label && <span className="block text-[11px] text-neutral-400 truncate">{info.label}</span>}
-                <span ref={offRef} className="block text-[10px] text-[#F0F0F0] empty:hidden" />
+                <span className="block font-mono-spec text-[9px] tracking-[0.2em] uppercase text-[#FFE033]">{info.busy ? "Working on it" : "Next step"}</span>
+                <span className="block font-display font-bold text-[15px] leading-tight text-[#FFE033]">{info.busy ? "Hang tight…" : info.head}</span>
+                {info.label && <span className="block text-[11px] text-[#FFE033] truncate">{info.label}</span>}
+                <span ref={offRef} className="block text-[10px] text-[#FFE033] empty:hidden" />
               </span>
               <span className="flex flex-col gap-1 self-start" data-no-drag>
                 <button type="button" onClick={(e) => { e.stopPropagation(); setSmall(true); }} className="sp-next-mini" aria-label="Shrink the guide" title="Shrink"><X className="w-3 h-3" /></button>

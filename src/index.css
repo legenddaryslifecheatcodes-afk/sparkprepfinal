@@ -259,23 +259,29 @@ input[type=range].spark-range::-moz-range-thumb {
 .platinum .btn-gold-outline { color: #D8D8D8; border-color: #D8D8D8; }
 .platinum .btn-gold-outline:hover { background: rgba(216,216,216,0.1); }
 .btn-platinum:hover { filter: brightness(1.06); }
-@keyframes floatUp {
-  0% { transform: translateY(0) rotate(var(--rot)); opacity: 0; }
-  10% { opacity: 0.45; }
-  85% { opacity: 0.35; }
-  100% { transform: translateY(-180px) rotate(var(--rot)); opacity: 0; }
+@keyframes floatAround {
+  0% { transform: translate(0, 0) rotate(var(--rot)); }
+  33% { transform: translate(var(--dx), calc(var(--dy) * -0.6)) rotate(calc(var(--rot) * -1)); }
+  66% { transform: translate(calc(var(--dx) * -0.7), var(--dy)) rotate(calc(var(--rot) * 0.5)); }
+  100% { transform: translate(0, 0) rotate(var(--rot)); }
 }
 .float-audit-word {
   position: absolute;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
-  font-size: clamp(11px, 1.4vw, 18px);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: #FF1A1A;
+  opacity: 0.6;
   pointer-events: none;
   user-select: none;
-  animation: floatUp var(--dur) var(--delay) infinite ease-in-out backwards;
+  animation: floatAround var(--dur) var(--delay) infinite ease-in-out;
+}
+@media (max-width: 767px) {
+  .float-audit-word { opacity: 0.45; font-size: 12px !important; letter-spacing: 0.1em; }
+  .float-audit-word:nth-of-type(3n) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .float-audit-word { animation: none; opacity: 0.35; }
+  .float-audit-word { animation: none; }
 }

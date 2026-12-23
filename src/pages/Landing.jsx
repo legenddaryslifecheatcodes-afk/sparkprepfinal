@@ -8,7 +8,46 @@ import { usePricing, money, isBookModel, specialNote } from "@/lib/pricing";
 import { HOME_FAQ, FirstBookArticle } from "@/components/FirstBookArticle";
 import HomePriceBlock, { HeroPriceStrip } from "@/components/HomePriceBlock";
 import HowSparkPrepWorks from "@/components/HowSparkPrepWorks";
-import FreeCheckBanner from "@/components/FreeCheckBanner";
+
+// Red words drifting behind the hero: text, left %, top px, drift x/y px, tilt, seconds per drift, start offset, font px.
+const FLOATING_WORDS = [
+  ["Free Audit", 0, 40, -147, 58, 7, 9, -4, 15],
+  ["Ends Dec. 31", 75, 75, -144, -124, -13, 11, -7, 22],
+  ["Free Audit", 31, 158, 76, -55, -14, 15, -10, 17],
+  ["Ends Dec. 31", 53, 203, 96, -66, 9, 12, -13, 23],
+  ["Free Audit", 84, 243, -95, -66, -10, 15, 0, 15],
+  ["Ends Dec. 31", 17, 310, -105, 64, -4, 12, -15, 14],
+  ["Free Audit", 64, 376, 92, 101, 6, 14, -6, 15],
+  ["Ends Dec. 31", 40, 423, 61, -64, -14, 18, -11, 15],
+  ["Ends Dec. 31", 6, 488, 133, -54, 0, 12, -10, 21],
+  ["Free Audit", 78, 530, -84, -121, -11, 12, -6, 19],
+  ["Ends Dec. 31", 26, 594, 57, 118, 11, 17, -8, 19],
+  ["Free Audit", 57, 682, -64, 57, 11, 18, -15, 14],
+  ["Ends Dec. 31", 88, 731, 94, -41, -11, 15, -9, 21],
+  ["Free Audit", 12, 759, -65, -118, 14, 12, -6, 18],
+  ["Ends Dec. 31", 62, 850, 121, 69, 2, 12, -14, 18],
+  ["Free Audit", 43, 892, -97, -106, 11, 14, -6, 18],
+  ["Free Audit", 6, 967, -55, -94, -8, 11, -7, 20],
+  ["Ends Dec. 31", 76, 1000, 141, 109, 4, 12, -8, 14],
+  ["Free Audit", 24, 1075, 83, -95, 12, 14, -6, 20],
+  ["Ends Dec. 31", 50, 1130, 140, -70, -8, 14, -11, 18],
+  ["Free Audit", 89, 1187, -58, -119, 8, 16, -15, 21],
+  ["Ends Dec. 31", 14, 1341, 54, -101, -10, 13, -15, 14],
+  ["Free Audit", 60, 1497, 84, 78, 14, 12, -9, 20],
+  ["Ends Dec. 31", 39, 1645, -130, 52, 7, 18, -6, 14],
+  ["Ends Dec. 31", 5, 1814, 89, 106, 13, 13, -9, 20],
+  ["Free Audit", 78, 1943, -148, 46, 12, 18, -7, 17],
+  ["Ends Dec. 31", 24, 2106, 84, -110, -13, 14, -7, 21],
+  ["Free Audit", 56, 2239, -89, 45, -1, 12, -17, 21],
+  ["Ends Dec. 31", 86, 2384, -113, 96, -6, 16, -15, 24],
+  ["Free Audit", 10, 2551, -71, -99, 13, 14, -1, 23],
+  ["Ends Dec. 31", 66, 2700, 75, 68, -13, 16, -1, 20],
+  ["Free Audit", 43, 2855, -144, 94, -7, 17, -8, 15],
+  ["Free Audit", 7, 2983, -124, 130, 13, 12, -4, 24],
+  ["Ends Dec. 31", 78, 3159, -85, 83, -1, 14, -8, 23],
+  ["Free Audit", 31, 3306, 58, -123, -7, 13, -5, 15],
+  ["Ends Dec. 31", 51, 3449, 135, 95, -8, 10, -16, 15],
+];
 
 export default function Landing() {
   const pricing = usePricing();
@@ -18,7 +57,6 @@ export default function Landing() {
   const freeAudit = pricing ? !!pricing.free_audit?.active : true;
   return (
     <div className="marketing platinum min-h-screen">
-      <FreeCheckBanner pricing={pricing} />
       <Nav dark heroLogo />
 
       {/* Hero (2026-11-21, Trey's A.P.P.S. directive + his mockup): centered, big glowing A.P.P.S. first (what
@@ -26,15 +64,10 @@ export default function Landing() {
           contrast on purpose. The commercial moved to the section below. Test ids, links and the
           data-next-step marker are unchanged, so tracking and the "Click to fix" pointer still work. */}
       <section className="relative overflow-hidden" data-testid="hero">
-        <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[568px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
+        <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[640px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
 
-        {freeAudit && [
-          ["7%", "26%", "-8deg", "9s", "0s", "FREE AUDIT"],
-          ["80%", "58%", "5deg", "11s", "2.5s", "ENDS DEC 31"],
-          ["4%", "72%", "-4deg", "8s", "5s", "FREE AUDIT"],
-          ["84%", "18%", "9deg", "13s", "1s", "ENDS DEC 31"],
-        ].map(([left, top, rot, dur, delay, word]) => (
-          <span key={left} aria-hidden="true" className="float-audit-word hidden md:block" style={{ left, top, "--rot": rot, "--dur": dur, "--delay": delay }}>{word}</span>
+        {freeAudit && FLOATING_WORDS.map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
+          <span key={`${left}-${top}`} aria-hidden="true" className="float-audit-word" style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
         ))}
 
         <div className="relative max-w-5xl mx-auto px-5 pt-12 md:pt-16 pb-16 text-center">
@@ -43,9 +76,9 @@ export default function Landing() {
             <img src="/brand/sparkprep-logo-platinum-clear.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[220px] sm:h-[280px] md:h-[340px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
           </a>
 
-          <span className="mt-4 inline-block font-display font-black text-xs md:text-sm tracking-[0.4em] uppercase text-black rounded-full px-7 py-2 shadow-[0_0_24px_rgba(216,216,216,0.55)]" style={{ background: "linear-gradient(180deg, #F0F0F0, #D8D8D8 60%, #9A9A9A)" }} data-testid="hero-tag">
-            Introducing
-          </span>
+          <Link to="/audit" className="mt-6 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 shadow-[0_0_36px_rgba(255,224,51,0.45)] hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
+            {freeAudit ? "Free Book Audit" : "Book Audit"}
+          </Link>
 
           <h1 className="mt-4" data-testid="hero-title">
             <span className="block mb-3 font-display font-black italic text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">

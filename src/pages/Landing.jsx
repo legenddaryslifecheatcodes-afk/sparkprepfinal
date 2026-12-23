@@ -64,7 +64,7 @@ export default function Landing() {
           contrast on purpose. The commercial moved to the section below. Test ids, links and the
           data-next-step marker are unchanged, so tracking and the "Click to fix" pointer still work. */}
       <section className="relative overflow-hidden" data-testid="hero">
-        <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[640px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
+        <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[688px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
 
         {freeAudit && FLOATING_WORDS.map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
           <span key={`${left}-${top}`} aria-hidden="true" className="float-audit-word" style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
@@ -73,14 +73,18 @@ export default function Landing() {
         <div className="relative max-w-5xl mx-auto px-5 pt-12 md:pt-16 pb-16 text-center">
           {/* The brand leads (Trey: nothing should outshine the brand it represents). */}
           <a href="/" className="block w-fit mx-auto" data-testid="hero-brand-logo">
-            <img src="/brand/sparkprep-logo-platinum-clear.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[220px] sm:h-[280px] md:h-[340px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
+            <img src="/brand/sparkprep-logo-platinum-hero.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[204px] sm:h-[260px] md:h-[316px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
           </a>
 
-          <Link to="/audit" className="mt-6 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 audit-glow cursor-pointer hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
+          {/* The motto is real text (not part of the logo picture) and sits in front of the button's glow. */}
+          <p className="relative z-10 mt-4 font-display font-bold uppercase text-white whitespace-nowrap text-[clamp(11px,3.6vw,14px)] sm:text-2xl md:text-[32px] leading-tight" style={{ letterSpacing: "0.1em", textShadow: "0 0 3px #000, 0 2px 6px #000, 0 0 14px #000" }} data-testid="hero-tagline">
+            The Evolution of Self Publishing
+          </p>
+          <Link to="/audit" className="mt-9 md:mt-12 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 audit-glow cursor-pointer hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
             {freeAudit ? "Free Book Audit" : "Book Audit"}
           </Link>
 
-          <h1 className="mt-4" data-testid="hero-title">
+          <h1 className="relative z-10 mt-4" data-testid="hero-title">
             <span className="block mb-3 font-display font-black italic text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
               {freeAudit ? "Free " : ""}KDP &amp; IngramSpark Book Check
             </span>

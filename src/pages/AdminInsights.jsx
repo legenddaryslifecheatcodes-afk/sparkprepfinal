@@ -13,7 +13,7 @@ const RANGES = [
   { days: 30, label: "30 days" },
   { days: 90, label: "90 days" },
 ];
-const GOLD = "#D4AF37";
+const GOLD = "#D8D8D8";
 
 function timeAgo(iso) {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
@@ -73,7 +73,7 @@ function Section({ icon: Icon, title, hint, children, tone }) {
   return (
     <div className={`mt-6 marketing-surface p-5 ${tone === "bad" ? "border border-red-900/60" : ""}`}>
       <h2 className="font-display font-black text-lg tracking-tight flex items-center gap-2">
-        {Icon && <Icon className={`w-4 h-4 ${tone === "bad" ? "text-red-400" : tone === "good" ? "text-emerald-400" : "text-[#D4AF37]"}`} />}
+        {Icon && <Icon className={`w-4 h-4 ${tone === "bad" ? "text-red-400" : tone === "good" ? "text-emerald-400" : "text-[#D8D8D8]"}`} />}
         {title}
       </h2>
       {hint && <p className="text-xs text-neutral-500 mt-1">{hint}</p>}
@@ -216,7 +216,7 @@ export default function AdminInsights() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Admin · Insights ]</span>
+            <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Admin · Insights ]</span>
             <h1 className="font-display font-black text-3xl sm:text-4xl tracking-tighter mt-1">How far people get</h1>
           </div>
           <Link to="/admin/traffic" className="text-xs font-mono-spec uppercase tracking-widest text-neutral-400 underline">Visitor counts</Link>
@@ -227,7 +227,7 @@ export default function AdminInsights() {
             <button
               key={r.days}
               onClick={() => setDays(r.days)}
-              className={`px-3 py-2 text-xs font-mono-spec uppercase tracking-widest border ${days === r.days ? "border-[#D4AF37] text-[#D4AF37]" : "border-neutral-700 text-neutral-400"}`}
+              className={`px-3 py-2 text-xs font-mono-spec uppercase tracking-widest border ${days === r.days ? "border-[#D8D8D8] text-[#D8D8D8]" : "border-neutral-700 text-neutral-400"}`}
             >
               {r.label}
             </button>
@@ -246,7 +246,7 @@ export default function AdminInsights() {
         {data && (
           <>
             {data.headlines.length > 0 && (
-              <div className="mt-6 marketing-surface p-5 border border-[#D4AF37]/40">
+              <div className="mt-6 marketing-surface p-5 border border-[#D8D8D8]/40">
                 <h2 className="font-display font-black text-lg tracking-tight">What stands out</h2>
                 <ul className="mt-2 space-y-1.5 text-sm text-neutral-200 list-disc pl-5">
                   {data.headlines.map((h, i) => <li key={i}>{h}</li>)}
@@ -255,7 +255,7 @@ export default function AdminInsights() {
             )}
 
             <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3">
-              <Stat label="Visitors" value={t.visitors} hint="People, once a day" accent="text-[#D4AF37]" />
+              <Stat label="Visitors" value={t.visitors} hint="People, once a day" accent="text-[#D8D8D8]" />
               <Stat label="On the site now" value={t.live_now} hint="Last 5 minutes" accent="text-emerald-400" />
               <Stat label="Took a step" value={t.took_a_step} hint="Uploaded, signed up, used AI or more" />
               <Stat label="Hit trouble" value={t.hit_trouble} hint={`${t.trouble_events} problem${t.trouble_events === 1 ? "" : "s"} seen`} accent={t.hit_trouble ? "text-red-400" : ""} />

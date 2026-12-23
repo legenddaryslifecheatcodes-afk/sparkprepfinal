@@ -180,7 +180,7 @@ export default function AuditLanding() {
             </p>
             {/* A.P.P.S. framing (2026-11-21, Trey): the audit is the entry point into the system. */}
             <p className="mt-4 text-sm text-neutral-300 max-w-xl" data-testid="audit-apps-line">
-              This audit is your first step into the SparkPrep <a href="/automated-publishing-production-system/" className="text-[#D4AF37] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>. When you're ready, the same system fixes what it finds.
+              This audit is your first step into the SparkPrep <a href="/automated-publishing-production-system/" className="text-[#D8D8D8] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>. When you're ready, the same system fixes what it finds.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 text-xs font-mono-spec tracking-widest text-neutral-500 uppercase">
               <span className="border border-neutral-700 px-2 py-1">✓ Every problem found</span>
@@ -197,10 +197,10 @@ export default function AuditLanding() {
               )}
             </div>
             {wantsAdvanced && pricing?.advanced_audit && (
-              <div className="mt-6 max-w-xl border border-[#D4AF37] bg-[#D4AF37]/10 px-4 py-3 text-sm text-neutral-200 leading-relaxed" data-testid="audit-advanced-intent">
+              <div className="mt-6 max-w-xl border border-[#D8D8D8] bg-[#D8D8D8]/10 px-4 py-3 text-sm text-neutral-200 leading-relaxed" data-testid="audit-advanced-intent">
                 <div className="font-display font-bold text-base text-white">Every-page Advanced Audit{advancedPrice ? `: ${advancedPrice}` : ""}</div>
                 {fileType === "interior" ? (
-                  <span>Upload your inside pages (interior PDF) below. Once it's read, tap <b>Advanced Audit</b> to check every page, up to {pricing.advanced_audit.max_pages}. You only pay after your file is uploaded.{first10Active() && <> <b className="text-[#D4AF37]">First 10 authors get it free</b> with code <b className="font-mono-spec text-white">{FIRST10_CODE}</b> at checkout, in return for an honest review.</>}</span>
+                  <span>Upload your inside pages (interior PDF) below. Once it's read, tap <b>Advanced Audit</b> to check every page, up to {pricing.advanced_audit.max_pages}. You only pay after your file is uploaded.{first10Active() && <> <b className="text-[#D8D8D8]">First 10 authors get it free</b> with code <b className="font-mono-spec text-white">{FIRST10_CODE}</b> at checkout, in return for an honest review.</>}</span>
                 ) : (
                   <span>The every-page audit is for inside pages. Switch "What are you uploading?" to <b>Inside pages</b>, or keep Cover for a cover check.</span>
                 )}

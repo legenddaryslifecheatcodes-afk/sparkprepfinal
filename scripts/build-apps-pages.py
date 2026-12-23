@@ -93,11 +93,11 @@ HEAD = '''<!doctype html>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 <style>
-  .def {{ border-left: 3px solid #d4af37; background: rgba(212,175,55,.07); padding: 18px 20px; margin: 18px 0; }}
+  .def {{ border-left: 3px solid #D8D8D8; background: rgba(216,216,216,.07); padding: 18px 20px; margin: 18px 0; }}
   .def p {{ margin: 0 0 12px; }}
   .def p:last-child {{ margin: 0; }}
-  .pos {{ text-align: center; padding: 26px 16px; margin: 26px 0; border: 1px solid rgba(212,175,55,.35); }}
-  .pos .k {{ letter-spacing: .22em; font-size: 13px; color: #d4af37; text-transform: uppercase; }}
+  .pos {{ text-align: center; padding: 26px 16px; margin: 26px 0; border: 1px solid rgba(216,216,216,.35); }}
+  .pos .k {{ letter-spacing: .22em; font-size: 13px; color: #D8D8D8; text-transform: uppercase; }}
   .pos .h {{ font-size: 26px; font-weight: 800; margin: 8px 0; }}
   .pos p {{ margin: 6px 0; }}
   .byline {{ font-size: 14px; opacity: .8; margin: -6px 0 18px; }}
@@ -106,7 +106,7 @@ HEAD = '''<!doctype html>
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/"><img src="/brand/sparkprep-logo-480.png" alt="Legenddary's SparkPrep logo" width="84" height="56"></a>
+  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
   <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
 </header>
 <main>

@@ -119,7 +119,7 @@ def build(p):
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/"><img src="/brand/sparkprep-logo-480.png" alt="{e(BRAND)} logo" width="84" height="56"></a>
+  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="{e(BRAND)} logo" width="60" height="56"></a>
   <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
 </header>
 <main>

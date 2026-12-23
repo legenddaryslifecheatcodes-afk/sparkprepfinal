@@ -35,18 +35,18 @@ export default function SeasonCountdown() {
   ];
 
   return (
-    <div className="marketing-surface border-[#FF6A00]/40 bg-gradient-to-br from-[#FF6A00]/[0.08] via-transparent to-[#D4AF37]/[0.06] p-6" data-testid="season-countdown">
+    <div className="marketing-surface border-[#FFE033]/40 bg-gradient-to-br from-[#FFE033]/[0.08] via-transparent to-[#D8D8D8]/[0.06] p-6" data-testid="season-countdown">
       <div className="flex items-center gap-2">
-        <Flame className="w-4 h-4 text-[#FF6A00]" />
-        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#FF6A00]">99-Day Audit Season · Pre-Launch</span>
+        <Flame className="w-4 h-4 text-[#FFE033]" />
+        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#FFE033]">99-Day Audit Season · Pre-Launch</span>
       </div>
       <h3 className="font-display font-black text-2xl md:text-3xl tracking-tighter mt-3 text-white">
         Launches Sept 23. The last 99 days of 2026{pricing ? ` for ${money(pricing.audit.price_cents)} audits` : ""}.
       </h3>
       <div className="mt-6 grid grid-cols-4 gap-2 md:gap-3" data-testid="countdown-cells">
         {cells.map((c, i) => (
-          <div key={c.label} className="bg-black border border-[#FF6A00]/30 p-3 md:p-5 text-center relative overflow-hidden" data-testid={`countdown-${c.label.toLowerCase()}`}>
-            <div className="font-display font-black text-3xl md:text-5xl tracking-tighter tabular-nums" style={{ background: "linear-gradient(180deg, #E5C158, #D4AF37 55%, #B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+          <div key={c.label} className="bg-black border border-[#FFE033]/30 p-3 md:p-5 text-center relative overflow-hidden" data-testid={`countdown-${c.label.toLowerCase()}`}>
+            <div className="font-display font-black text-3xl md:text-5xl tracking-tighter tabular-nums" style={{ background: "linear-gradient(180deg, #FFFFFF, #D8D8D8 55%, #9A9A9A)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
               {String(c.value).padStart(2, "0")}
             </div>
             <div className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 mt-1">{c.label}</div>

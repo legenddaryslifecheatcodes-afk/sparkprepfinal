@@ -15,7 +15,7 @@ export default function AiCreditsNote({ pool, blocked, message, next }) {
 
   if (!data.signed_in) {
     return (
-      <div className={`text-xs p-2.5 ${blocked === "login" ? "pill-warn" : "border border-[#D4AF37]/50 bg-[#D4AF37]/10 text-neutral-700"}`} data-testid={`ai-credits-signup-${pool}`}>
+      <div className={`text-xs p-2.5 ${blocked === "login" ? "pill-warn" : "border border-[#525252]/50 bg-[#525252]/10 text-neutral-700"}`} data-testid={`ai-credits-signup-${pool}`}>
         {blocked === "login" ? "To use the AI helpers, you need a free account. " : ""}
         <strong>Sign up free</strong> and get {offer.free_welcome || 50} free AI credits for the {where}, plus {offer.free_monthly || 10} more
         every month. <Link to={`/register${nextQ}`} className="underline font-semibold">Sign up free</Link> or{" "}

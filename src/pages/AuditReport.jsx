@@ -21,8 +21,8 @@ function Book10Offer({ pricing }) {
   const pad = (n) => String(n).padStart(2, "0");
   const book = pricing?.book;
   return (
-    <div className="mt-5 border border-dashed border-[#E5C158] bg-black/40 p-4 md:p-5" data-testid="book10-offer">
-      <div className="font-display font-black text-2xl md:text-3xl text-[#E5C158] tracking-tight">$10 off your book. 72 hours only.</div>
+    <div className="mt-5 border border-dashed border-[#FFFFFF] bg-black/40 p-4 md:p-5" data-testid="book10-offer">
+      <div className="font-display font-black text-2xl md:text-3xl text-[#FFFFFF] tracking-tight">$10 off your book. 72 hours only.</div>
       <p className="text-neutral-200 mt-2">
         Type <span className="font-mono-spec text-white bg-white/10 px-2 py-0.5 border border-white/30" data-testid="book10-code">{BOOK10_CODE}</span> in the promotion code box at checkout.
         {book && <> One book becomes {money(book.price_cents - BOOK10_OFF_CENTS)}, or {money(book.member_price_cents - BOOK10_OFF_CENTS)} with the membership.</>}
@@ -146,7 +146,7 @@ export default function AuditReport() {
 
         {/* The one big next step, right after the results (Holiday Free Audit, Nov 2026). */}
         {findings.length > 0 && (
-          <div className="mt-6 border-2 border-[#D4AF37] bg-[#D4AF37]/10 p-6 md:p-8 text-center" data-testid="fix-all-now">
+          <div className="mt-6 border-2 border-[#D8D8D8] bg-[#D8D8D8]/10 p-6 md:p-8 text-center" data-testid="fix-all-now">
             <div className="font-display font-black text-3xl md:text-4xl tracking-tighter text-white">
               Fix all of this now.
             </div>

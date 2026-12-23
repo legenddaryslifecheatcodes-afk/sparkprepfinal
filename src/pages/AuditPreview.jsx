@@ -78,7 +78,7 @@ export default function AuditPreview() {
   // Came from a "Check every page" link (?plan=advanced): show the Advanced Audit offer first, not last.
   const advancedFirst = params.get("plan") === "advanced" && isInterior && !!pricing?.advanced_audit;
   const advancedOffer = isInterior && pricing?.advanced_audit ? (
-    <div className={`mt-5 border p-4 ${advancedFirst ? "border-[#D4AF37] bg-[#D4AF37]/10" : "border-neutral-700"}`} data-testid="advanced-audit-offer">
+    <div className={`mt-5 border p-4 ${advancedFirst ? "border-[#D8D8D8] bg-[#D8D8D8]/10" : "border-neutral-700"}`} data-testid="advanced-audit-offer">
       <div className="font-display font-bold text-white">Advanced Audit — every page</div>
       <p className="text-sm text-neutral-400 mt-1">The same audit on every page of your interior (up to {pricing.advanced_audit.max_pages}), not just page 1.</p>
       <button
@@ -90,7 +90,7 @@ export default function AuditPreview() {
         {checkingOut === "advanced" ? "Redirecting…" : `Advanced Audit — ${money(pricing.advanced_audit.price_cents)}`}
       </button>
       {first10Active() && (
-        <p className="mt-2 text-center text-xs text-[#D4AF37]" data-testid="first10-note">
+        <p className="mt-2 text-center text-xs text-[#D8D8D8]" data-testid="first10-note">
           First 10 authors: type code <span className="font-mono-spec font-bold text-white">{FIRST10_CODE}</span> at checkout and it's free. We just ask for an honest review afterward.
         </p>
       )}
@@ -135,7 +135,7 @@ export default function AuditPreview() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-2 w-full bg-black border border-neutral-600 focus:border-[#D4AF37] outline-none px-4 py-3 text-white text-base"
+                      className="mt-2 w-full bg-black border border-neutral-600 focus:border-[#D8D8D8] outline-none px-4 py-3 text-white text-base"
                       data-testid="free-audit-email"
                     />
                   </label>

@@ -94,16 +94,16 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId, on
 
   return (
     <section
-      className="border-2 border-dashed border-[#D4A857] bg-[#FFFBF0]"
+      className="border-2 border-dashed border-[#525252] bg-[#FFFBF0]"
       data-testid="advanced-interior-check"
     >
-      <div className="p-5 border-b-2 border-dashed border-[#D4A857]/60 flex items-start justify-between flex-wrap gap-3">
+      <div className="p-5 border-b-2 border-dashed border-[#525252]/60 flex items-start justify-between flex-wrap gap-3">
         <div className="flex items-start gap-3">
-          <FileSearch className="w-5 h-5 text-[#B8933E] shrink-0 mt-0.5" />
+          <FileSearch className="w-5 h-5 text-[#525252] shrink-0 mt-0.5" />
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-display font-black text-lg tracking-tight">{bookModel || status?.included_with_book ? "SparkPrep Standard Check" : "Advanced Interior Check"}</h3>
-              <span className="font-mono-spec text-[9px] tracking-widest uppercase bg-[#D4A857] text-black px-1.5 py-0.5">
+              <span className="font-mono-spec text-[9px] tracking-widest uppercase bg-[#525252] text-black px-1.5 py-0.5">
                 {bookModel || status?.included_with_book ? "Included with your book" : "Add-on — not part of your plan"}
               </span>
             </div>
@@ -151,7 +151,7 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId, on
                 <button
                   onClick={runCheck}
                   disabled={runsLeft === 0}
-                  className="px-6 py-3 bg-[#D4A857] text-black font-mono-spec text-xs tracking-widest uppercase hover:brightness-105 btn-industrial disabled:opacity-50"
+                  className="px-6 py-3 bg-[#525252] text-black font-mono-spec text-xs tracking-widest uppercase hover:brightness-105 btn-industrial disabled:opacity-50"
                   data-testid="interior-check-run-btn"
                 >
                   {bookModel ? "Run Standard Check" : "Run Advanced Check"}
@@ -188,7 +188,7 @@ export default function AdvancedInteriorCheckCard({ project, user, projectId, on
               <button
                 onClick={purchase}
                 disabled={purchasing}
-                className="px-6 py-3 bg-[#D4A857] text-black font-mono-spec text-xs tracking-widest uppercase hover:brightness-105 btn-industrial disabled:opacity-50"
+                className="px-6 py-3 bg-[#525252] text-black font-mono-spec text-xs tracking-widest uppercase hover:brightness-105 btn-industrial disabled:opacity-50"
                 data-testid="interior-check-purchase-btn"
               >
                 {purchasing ? "Redirecting…" : `Unlock Advanced Check — $${price.toFixed(2)}`}
@@ -224,7 +224,7 @@ function RunResults({ lastRun, isStale, runsLeft, maxRuns, onRun }) {
       </div>
 
       {fc.total_pages > 0 && (
-        <div className="mt-1.5 inline-flex items-center gap-1.5 border border-[#D4A857]/50 bg-[#D4A857]/10 px-2.5 py-1" data-testid="pages-checked-proof">
+        <div className="mt-1.5 inline-flex items-center gap-1.5 border border-[#525252]/50 bg-[#525252]/10 px-2.5 py-1" data-testid="pages-checked-proof">
           <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#8A6D24] font-bold">
             {fc.pages_checked} of {fc.total_pages} pages checked · run {lastRun.run_number} of {maxRuns}
           </span>
@@ -251,7 +251,7 @@ function RunResults({ lastRun, isStale, runsLeft, maxRuns, onRun }) {
             {unresolved.map((f, i) => {
               const pages = pagesOf(f);
               return (
-                <li key={i} className="text-sm border border-[#D4A857]/40 bg-white px-3 py-2">
+                <li key={i} className="text-sm border border-[#525252]/40 bg-white px-3 py-2">
                   <div>
                     <span className={`font-mono-spec text-[9px] tracking-widest uppercase mr-2 ${f.severity === "fail" ? "text-red-700" : "text-amber-700"}`}>
                       {f.severity}
@@ -283,7 +283,7 @@ function RunResults({ lastRun, isStale, runsLeft, maxRuns, onRun }) {
         {runsLeft > 0 && (
           <button
             onClick={onRun}
-            className="px-4 py-2 border border-[#D4A857] text-[#8A6D24] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#D4A857]/10 btn-industrial flex items-center gap-1.5"
+            className="px-4 py-2 border border-[#525252] text-[#8A6D24] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#525252]/10 btn-industrial flex items-center gap-1.5"
             data-testid="interior-check-rerun-btn"
           >
             <RotateCcw className="w-3 h-3" /> Run again

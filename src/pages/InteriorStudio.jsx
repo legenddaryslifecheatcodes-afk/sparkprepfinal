@@ -328,20 +328,20 @@ export default function InteriorStudio() {
         .interior-doc p { margin: 0 0 0.6em; }
         .interior-doc h1 { font-family: var(--book-head, Georgia, serif); font-size: 1.7em; text-align: center; margin: 1.6em 0 0.8em; line-height: 1.2; }
         .interior-doc h1:first-child { margin-top: 0.4em; }
-        .interior-doc h1::before { content: "Chapter title"; display: block; font: 600 9px/1 ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; color: #FF6A00; margin-bottom: 6px; }
+        .interior-doc h1::before { content: "Chapter title"; display: block; font: 600 9px/1 ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; color: #525252; margin-bottom: 6px; }
         .interior-doc h2 { font-family: var(--book-head, Georgia, serif); font-size: 1.2em; font-weight: 700; margin: 1.2em 0 0.4em; }
         .interior-doc blockquote { margin: 0.8em 2em; font-size: 0.95em; color: #333; border-left: 2px solid #ddd; padding-left: 1em; }
         .interior-doc ul { list-style: disc; padding-left: 1.6em; margin: 0 0 0.6em; }
         .interior-doc ol { list-style: decimal; padding-left: 1.6em; margin: 0 0 0.6em; }
         .interior-doc hr { border: 0; margin: 1.2em 0; text-align: center; height: auto; }
         .interior-doc hr::after { content: "*   *   *"; white-space: pre; color: #888; letter-spacing: .2em; }
-        .interior-doc hr.ProseMirror-selectednode::after, .interior-doc .is-page-break.ProseMirror-selectednode { outline: 2px solid #FF6A00; }
+        .interior-doc hr.ProseMirror-selectednode::after, .interior-doc .is-page-break.ProseMirror-selectednode { outline: 2px solid #525252; }
         .interior-doc .is-page-break { margin: 1.4em 0; border-top: 2px dashed #bbb; text-align: center; font: 600 9px/1 ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; color: #999; padding-top: 4px; }
         .interior-doc .wh-mark { cursor: pointer; text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
         .interior-doc .wh-fix { text-decoration-color: #D92D20; }
         .interior-doc .wh-word { text-decoration-color: #2563EB; }
         ${wh.active ? `.interior-doc [data-wh="${wh.active}"] { background: #FFE2C7; }` : ""}
-        .interior-doc .book-image.is-selected img { outline: 2px solid #FF6A00; outline-offset: 2px; }
+        .interior-doc .book-image.is-selected img { outline: 2px solid #525252; outline-offset: 2px; }
         .interior-doc p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: #aaa; float: left; height: 0; pointer-events: none; }
       `}</style>
 
@@ -363,7 +363,7 @@ export default function InteriorStudio() {
       {/* Small screens: switch between writing and the printed pages */}
       <div className="lg:hidden shrink-0 grid grid-cols-2 border-b border-neutral-200 bg-white">
         {[["write", "Write", PenLine], ["pages", "Pages", Eye]].map(([k, l, I]) => (
-          <button key={k} onClick={() => setMobileView(k)} className={`py-2 text-xs font-mono-spec uppercase tracking-widest flex items-center justify-center gap-1.5 ${mobileView === k ? "border-b-2 border-[#FF6A00] text-black" : "text-neutral-500"}`} data-testid={`interior-mobile-${k}`}><I className="w-4 h-4" /> {l}</button>
+          <button key={k} onClick={() => setMobileView(k)} className={`py-2 text-xs font-mono-spec uppercase tracking-widest flex items-center justify-center gap-1.5 ${mobileView === k ? "border-b-2 border-[#525252] text-black" : "text-neutral-500"}`} data-testid={`interior-mobile-${k}`}><I className="w-4 h-4" /> {l}</button>
         ))}
       </div>
 
@@ -372,7 +372,7 @@ export default function InteriorStudio() {
         <aside className="hidden xl:flex w-[300px] shrink-0 border-r border-neutral-200 bg-white min-h-0">
           <nav className="flex flex-col shrink-0 border-r border-neutral-200 bg-[#FAFAF8]">
             {TABS.map(([k, label, I]) => (
-              <button key={k} onClick={() => setTab(k)} className={`w-[64px] h-[60px] flex flex-col items-center justify-center gap-1 text-[9px] font-mono-spec uppercase tracking-wide ${(tab || "details") === k ? "bg-white text-black border-l-2 border-[#FF6A00]" : "text-neutral-500 hover:text-black"}`} data-testid={`interior-tab-${k}`}>
+              <button key={k} onClick={() => setTab(k)} className={`w-[64px] h-[60px] flex flex-col items-center justify-center gap-1 text-[9px] font-mono-spec uppercase tracking-wide ${(tab || "details") === k ? "bg-white text-black border-l-2 border-[#525252]" : "text-neutral-500 hover:text-black"}`} data-testid={`interior-tab-${k}`}>
                 <I className="w-5 h-5" />{label}
               </button>
             ))}

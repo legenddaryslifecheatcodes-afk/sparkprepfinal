@@ -7,14 +7,14 @@
 
 /* Legenddary's SparkPrep — Brand Tokens */
 :root {
-  /* Primary — matte black + real gold */
+  /* Primary — black + platinum. The "gold" names are kept, the values are platinum since 2026-12-23. */
   --ink-black: #0A0A0A;
   --matte-black: #0A0A0A;
-  --brand-gold: #D4AF37;
-  --brand-gold-deep: #B8933E;
-  --brand-gold-hi: #E5C158;
-  /* Secondary pop (used sparingly — 99¢ audit + season campaign) */
-  --spark-orange: #FF6A00;
+  --brand-gold: #D8D8D8;
+  --brand-gold-deep: #9A9A9A;
+  --brand-gold-hi: #FFFFFF;
+  /* Was orange; platinum since 2026-12-23 */
+  --spark-orange: #D8D8D8;
   /* Paper / surfaces */
   --paper-white: #F7F7F5;
   --slate-gray: #3A3F47;
@@ -147,10 +147,10 @@
 }
 .btn-industrial:active { transform: translateY(1px); }
 
-/* Bright Spark button (Orange — reserved for 99¢ Audit / Season campaign) */
+/* Main buy button */
 .btn-spark {
-  background: var(--spark-orange);
-  color: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #D8D8D8 50%, #9A9A9A 100%);
+  color: #0A0A0A;
   font-weight: 700;
   letter-spacing: 0.05em;
   transition: filter 0.2s ease, transform 0.15s ease;
@@ -159,7 +159,7 @@
 .btn-spark:active { transform: translateY(1px); }
 .btn-spark:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* Gold button — CORE brand primary (matte black + real gold) */
+/* Core brand button (platinum) */
 .btn-gold {
   background: linear-gradient(180deg, var(--brand-gold-hi) 0%, var(--brand-gold) 55%, var(--brand-gold-deep) 100%);
   color: var(--matte-black);
@@ -180,7 +180,7 @@
   border: 1.5px solid var(--brand-gold);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.btn-gold-outline:hover { background: rgba(212,175,55,0.1); }
+.btn-gold-outline:hover { background: rgba(216,216,216,0.1); }
 
 /* Section header pill */
 .section-header {
@@ -221,7 +221,7 @@ input[type=range].spark-range::-webkit-slider-thumb {
   appearance: none;
   width: 14px;
   height: 14px;
-  background: var(--brand-gold);
+  background: #525252;
   cursor: pointer;
   border-radius: 999px;
   box-shadow: 0 0 0 2px #fff;
@@ -229,17 +229,17 @@ input[type=range].spark-range::-webkit-slider-thumb {
 input[type=range].spark-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
-  background: var(--brand-gold);
+  background: #525252;
   cursor: pointer;
   border-radius: 999px;
   border: 2px solid #fff;
 }
 
-/* A rescan/recheck button that still needs attention pulses gold instead of sitting still --
+/* A rescan/recheck button that still needs attention pulses instead of sitting still --
    see Editor.jsx's rescanBtnClass. */
 @keyframes sp-rescan-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
-  50% { box-shadow: 0 0 0 6px rgba(212, 175, 55, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(120, 120, 120, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(120, 120, 120, 0); }
 }
 .sp-rescan-pulse { animation: sp-rescan-pulse 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {

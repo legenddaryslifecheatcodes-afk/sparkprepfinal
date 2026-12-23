@@ -83,7 +83,7 @@ export default function ManuscriptComposerDialog({ open, onOpenChange, defaultPr
             <button
               key={t.key}
               onClick={() => setForm({ ...form, template: t.key })}
-              className={`text-left p-4 border ${form.template === t.key ? "border-[#D4AF37] bg-[#D4AF37]/5" : "border-neutral-200 hover:border-black"} transition-colors`}
+              className={`text-left p-4 border ${form.template === t.key ? "border-[#525252] bg-[#525252]/5" : "border-neutral-200 hover:border-black"} transition-colors`}
               data-testid={`composer-template-${t.key}`}
             >
               <div className="font-display font-bold text-lg tracking-tight">{t.label}</div>
@@ -108,7 +108,7 @@ export default function ManuscriptComposerDialog({ open, onOpenChange, defaultPr
             <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">
               Manuscript source · Use <span className="font-bold text-black">"# Chapter Title"</span> for chapter breaks, <span className="font-bold text-black">"***"</span> on its own line for a scene/section break
             </Label>
-            <button onClick={() => setForm({ ...form, source_text: SAMPLE_SOURCE })} className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] hover:underline" data-testid="composer-sample">Load sample</button>
+            <button onClick={() => setForm({ ...form, source_text: SAMPLE_SOURCE })} className="font-mono-spec text-[10px] tracking-widest uppercase text-[#525252] hover:underline" data-testid="composer-sample">Load sample</button>
           </div>
           <Textarea rows={12} value={form.source_text} onChange={(e) => setForm({ ...form, source_text: e.target.value })} className="font-mono text-xs" data-testid="composer-text" />
         </div>
@@ -123,7 +123,7 @@ export default function ManuscriptComposerDialog({ open, onOpenChange, defaultPr
         </button>
 
         {result && (
-          <div className="mt-6 border border-[#D4AF37] bg-[#D4AF37]/5 p-4" data-testid="composer-result">
+          <div className="mt-6 border border-[#525252] bg-[#525252]/5 p-4" data-testid="composer-result">
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-600">Composed</div>
             <div className="font-display font-black text-2xl tracking-tighter mt-1">{result.page_count} pages · {result.template_label}</div>
             <div className="text-xs text-neutral-600 mt-1">Trim {result.trim?.[0]}"×{result.trim?.[1]}" · {result.platform.toUpperCase()} margins</div>

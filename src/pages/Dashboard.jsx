@@ -109,7 +109,7 @@ export default function Dashboard() {
         </div>
 
         {user?.is_admin && (
-          <div className="mt-8 bg-white border-2 border-[#D4AF37] p-5 flex flex-wrap items-center justify-between gap-4" data-testid="admin-second-brain">
+          <div className="mt-8 bg-white border-2 border-[#525252] p-5 flex flex-wrap items-center justify-between gap-4" data-testid="admin-second-brain">
             <div>
               <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">[ Owner tools ]</span>
               <h2 className="font-display font-black text-xl tracking-tight mt-1">Second Brain owner page</h2>
@@ -139,7 +139,7 @@ export default function Dashboard() {
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Books this month</div>
             <div className="font-display font-black text-2xl mt-2 tracking-tight">{booksUsed} <span className="text-neutral-400 font-normal">/ {bookLimit || "—"}</span></div>
             <div className="mt-3 h-1 bg-neutral-100">
-              <div className="h-full bg-[#D4AF37]" style={{ width: `${bookLimit > 0 ? Math.min(100, (booksUsed / bookLimit) * 100) : 0}%` }} />
+              <div className="h-full bg-[#525252]" style={{ width: `${bookLimit > 0 ? Math.min(100, (booksUsed / bookLimit) * 100) : 0}%` }} />
             </div>
             {bookLimit === 0 && <div className="mt-2 font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500">Upgrade to print books</div>}
           </div>
@@ -147,7 +147,7 @@ export default function Dashboard() {
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Exports this month</div>
             <div className="font-display font-black text-2xl mt-2 tracking-tight">{used} <span className="text-neutral-400 font-normal">/ {limit}</span></div>
             <div className="mt-3 h-1 bg-neutral-100">
-              <div className="h-full bg-[#D4AF37]" style={{ width: `${Math.min(100, (used/limit)*100)}%` }} />
+              <div className="h-full bg-[#525252]" style={{ width: `${Math.min(100, (used/limit)*100)}%` }} />
             </div>
           </div>
           <div className="bg-white border border-neutral-200 p-6" data-testid="stat-projects">
@@ -168,7 +168,7 @@ export default function Dashboard() {
             ["/interior-studio", NotebookPen, "Write the inside pages", "Interior Studio: type or bring in Word, pick a book style, watch the printed pages build."],
           ].map(([to, I, title, text]) => (
             <Link key={to} to={to} className="bg-white border border-neutral-200 hover:border-black p-5 flex items-start gap-4 transition-colors">
-              <I className="w-6 h-6 text-[#D4AF37] shrink-0 mt-0.5" />
+              <I className="w-6 h-6 text-[#525252] shrink-0 mt-0.5" />
               <span>
                 <span className="block font-display font-bold text-lg tracking-tight">{title}</span>
                 <span className="block text-sm text-neutral-600 mt-0.5">{text}</span>

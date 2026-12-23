@@ -67,7 +67,7 @@ export default function SuggestedFixDialog({ open, onOpenChange, projectId, slot
       <DialogContent className="max-w-4xl" data-testid="suggested-fix-dialog">
         <DialogHeader>
           <DialogTitle className="font-display font-black text-2xl tracking-tighter flex items-center gap-2">
-            <Wand2 className="w-5 h-5 text-[#D4AF37]" /> {TITLES[issueId] || "Suggested fix"}
+            <Wand2 className="w-5 h-5 text-[#525252]" /> {TITLES[issueId] || "Suggested fix"}
           </DialogTitle>
           <DialogDescription className="text-xs text-neutral-400">
             SparkPrep's best try. You decide: keep it, or upload your own fix. Either way, we check your cover again.
@@ -95,7 +95,7 @@ export default function SuggestedFixDialog({ open, onOpenChange, projectId, slot
             <div className="grid sm:grid-cols-2 gap-3">
               {[["Before", before], ["After", after]].map(([label, src]) => (
                 <figure key={label} className="border border-neutral-800 bg-black/40 p-2">
-                  <figcaption className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37] mb-1">{label}</figcaption>
+                  <figcaption className="font-mono-spec text-[10px] tracking-widest uppercase text-[#525252] mb-1">{label}</figcaption>
                   {src ? <img src={src} alt={`${label} the fix`} className="w-full h-auto" />
                     : <div className="h-40 flex items-center justify-center text-neutral-600"><Loader2 className="w-4 h-4 animate-spin" /></div>}
                 </figure>

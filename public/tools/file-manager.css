@@ -29,7 +29,7 @@
 .fm-acts button, .fm-acts a { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 5px 9px;
   font-size: 13px; cursor: pointer; text-decoration: none; }
 .fm-acts button:hover, .fm-acts a:hover { border-color: var(--gold); color: var(--gold-soft); }
-.fm-acts a.check { border-color: #5a4a14; color: var(--gold-soft); }
+.fm-acts a.check { border-color: #4a4a4a; color: var(--gold-soft); }
 .fm-acts select { background: #0f0f0f; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 5px; font-size: 13px; max-width: 120px; }
 .fm-empty { color: var(--muted); padding: 14px 6px; }
 .fm-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }

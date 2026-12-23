@@ -80,9 +80,9 @@ export default function BookPassBar({ projectId, bookRequiredAt, onStarted, cred
 
   if (book.available_books > 0) {
     return (
-      <div className="border border-[#D4AF37]/60 bg-[#D4AF37]/10 px-4 py-3 flex items-center justify-between gap-3 flex-wrap" data-testid="book-ready">
+      <div className="border border-[#D8D8D8]/60 bg-[#D8D8D8]/10 px-4 py-3 flex items-center justify-between gap-3 flex-wrap" data-testid="book-ready">
         <div className="flex items-start gap-3">
-          <BookOpen className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+          <BookOpen className="w-4 h-4 text-[#D8D8D8] shrink-0 mt-0.5" />
           <div className="text-sm text-neutral-200">
             <span className="font-bold text-white">You have {book.available_books} book{book.available_books === 1 ? "" : "s"} ready.</span>{" "}
             Start this one to unlock {book.window_days} days of unlimited exports and the SparkPrep Standard Check of every page.

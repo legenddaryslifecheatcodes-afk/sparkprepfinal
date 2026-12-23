@@ -121,12 +121,12 @@ export default function SpecLibrary() {
             const busy = loadingKey === cacheKey;
             return (
               <div key={cacheKey} className="marketing-surface p-5 flex flex-col" data-testid={`spec-card-${cacheKey}`}>
-                <span className="inline-block bg-[#D4A857] text-black font-mono-spec text-[9px] tracking-widest uppercase px-1.5 py-0.5 w-fit">{plat.name}</span>
+                <span className="inline-block bg-[#D8D8D8] text-black font-mono-spec text-[9px] tracking-widest uppercase px-1.5 py-0.5 w-fit">{plat.name}</span>
                 <h3 className="font-display font-black text-xl tracking-tight mt-3 text-white">{trim.label}</h3>
                 <p className="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">{trim.category} · Paperback</p>
 
                 <div className="mt-4 border border-neutral-800 h-20 flex items-center justify-center bg-black/30">
-                  <div className="border border-dashed border-[#D4A857]/60 relative" style={{ width: `${(trim.w / (trim.w + trim.h)) * 100}px`, height: "48px" }}>
+                  <div className="border border-dashed border-[#D8D8D8]/60 relative" style={{ width: `${(trim.w / (trim.w + trim.h)) * 100}px`, height: "48px" }}>
                     <div className="absolute inset-1 border border-[#007BFF]/50" />
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export default function SpecLibrary() {
                 <button
                   onClick={() => loadSpec(platKey, trimKey)}
                   disabled={busy}
-                  className="mt-5 flex items-center justify-between border-t border-neutral-800 pt-3 text-xs text-white hover:text-[#D4A857] transition-colors disabled:opacity-50"
+                  className="mt-5 flex items-center justify-between border-t border-neutral-800 pt-3 text-xs text-white hover:text-[#D8D8D8] transition-colors disabled:opacity-50"
                   data-testid={`spec-load-${cacheKey}`}
                 >
                   {busy ? "Loading…" : "Load this spec"} <ArrowRight className="w-3.5 h-3.5" />

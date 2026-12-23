@@ -93,11 +93,11 @@ export default function BetaFeedback() {
       <div className="relative overflow-hidden">
         <BrandWatermark variant="dark" position="hero-right" scale={0.5} maxPx={620} opacity={0.18} />
         <div className="relative max-w-4xl mx-auto px-6 py-16">
-          <span className="inline-flex items-center gap-2 font-mono-spec text-[10px] tracking-[0.24em] uppercase text-[#D4AF37] border border-[#D4AF37]/40 bg-[#D4AF37]/5 px-2.5 py-1">
+          <span className="inline-flex items-center gap-2 font-mono-spec text-[10px] tracking-[0.24em] uppercase text-[#D8D8D8] border border-[#D8D8D8]/40 bg-[#D8D8D8]/5 px-2.5 py-1">
             <Star className="w-3 h-3" /> Beta Sign-Off · {user?.beta_pass_code || "Beta Access"}
           </span>
           <h1 className="font-display font-black text-5xl md:text-6xl tracking-tighter mt-6 leading-[0.95]" data-testid="feedback-title">
-            Tell us <span style={{ background: "linear-gradient(180deg,#E5C158,#D4AF37 55%,#B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>everything</span>.
+            Tell us <span style={{ background: "linear-gradient(180deg,#FFFFFF,#D8D8D8 55%,#B8933E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>everything</span>.
           </h1>
           <p className="mt-4 text-neutral-400 max-w-xl leading-relaxed">
             Go feature by feature. Mark what worked, what broke, and what confused you. Then leave a critical review, and — if you want — a public review we can share with future buyers.
@@ -110,7 +110,7 @@ export default function BetaFeedback() {
         <div className="marketing-surface p-8" data-testid="checklist-panel">
           <div className="flex items-baseline justify-between flex-wrap gap-2">
             <div>
-              <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Section 1 · Feature checklist ]</span>
+              <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Section 1 · Feature checklist ]</span>
               <h2 className="font-display font-black text-2xl tracking-tight mt-1">What worked. What didn't.</h2>
             </div>
             <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">{checklist.filter(x => x.status !== "not_tested").length} / {checklist.length} tested</span>
@@ -156,14 +156,14 @@ export default function BetaFeedback() {
 
         {/* Critical review */}
         <div className="mt-6 marketing-surface p-8" data-testid="critical-panel">
-          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Section 2 · Critical review & suggestions ]</span>
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Section 2 · Critical review & suggestions ]</span>
           <h2 className="font-display font-black text-2xl tracking-tight mt-1">Founders read every word.</h2>
           <p className="text-neutral-500 text-sm mt-2">Brutal honesty preferred. Confusing flows, missing features, workflow gaps, aesthetic misses — say it all.</p>
           <textarea
             value={critical}
             onChange={(e) => setCritical(e.target.value)}
             placeholder="What frustrated you? What was missing? What would you change?"
-            className="mt-4 w-full bg-black/60 border border-neutral-800 focus:border-[#D4AF37] px-4 py-3 text-sm text-neutral-100 outline-none min-h-[160px] resize-y"
+            className="mt-4 w-full bg-black/60 border border-neutral-800 focus:border-[#D8D8D8] px-4 py-3 text-sm text-neutral-100 outline-none min-h-[160px] resize-y"
             data-testid="critical-review"
             required
           />
@@ -171,14 +171,14 @@ export default function BetaFeedback() {
 
         {/* Public review */}
         <div className="mt-6 marketing-surface p-8" data-testid="public-panel">
-          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Section 3 · Public review (optional) ]</span>
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Section 3 · Public review (optional) ]</span>
           <h2 className="font-display font-black text-2xl tracking-tight mt-1">A quote we can share.</h2>
           <p className="text-neutral-500 text-sm mt-2">Only shown publicly if you agree below. Skip if you'd rather stay private.</p>
           <textarea
             value={publicReview}
             onChange={(e) => setPublicReview(e.target.value)}
             placeholder="e.g. Legenddary took my print-ready PDF from 'reject' to 'approved' in ten minutes."
-            className="mt-4 w-full bg-black/60 border border-neutral-800 focus:border-[#D4AF37] px-4 py-3 text-sm text-neutral-100 outline-none min-h-[100px] resize-y"
+            className="mt-4 w-full bg-black/60 border border-neutral-800 focus:border-[#D8D8D8] px-4 py-3 text-sm text-neutral-100 outline-none min-h-[100px] resize-y"
             data-testid="public-review"
           />
           <label className="mt-4 flex items-center gap-2 text-sm text-neutral-300 cursor-pointer select-none">

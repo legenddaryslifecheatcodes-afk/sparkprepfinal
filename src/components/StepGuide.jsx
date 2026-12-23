@@ -40,12 +40,12 @@ export default function StepGuide({ steps, current, now, rescan }) {
               <span
                 className={`flex items-center gap-2 px-2.5 py-1.5 border font-mono-spec text-[10px] tracking-widest uppercase ${
                   s.done ? "border-emerald-700 text-emerald-300 bg-emerald-950/30"
-                  : isNow ? "border-[#D4AF37] text-black bg-[#D4AF37] sp-step-glow"
+                  : isNow ? "border-[#D8D8D8] text-black bg-[#D8D8D8] sp-step-glow"
                   : "border-neutral-800 text-neutral-600"}`}
                 aria-current={isNow ? "step" : undefined}
               >
                 <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold ${
-                  s.done ? "bg-emerald-500 text-black" : isNow ? "bg-black text-[#D4AF37]" : "bg-neutral-800 text-neutral-500"}`}>
+                  s.done ? "bg-emerald-500 text-black" : isNow ? "bg-black text-[#D8D8D8]" : "bg-neutral-800 text-neutral-500"}`}>
                   {s.done ? <Check className="w-3 h-3" /> : i + 1}
                 </span>
                 {s.label}
@@ -67,7 +67,7 @@ export default function StepGuide({ steps, current, now, rescan }) {
       {now && (
         <div className="mt-4 flex items-center justify-between gap-4 flex-wrap" data-testid="step-now">
           <div className="min-w-0 flex-1">
-            <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">What to do now</div>
+            <div className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">What to do now</div>
             <div className="font-display font-bold text-lg text-white mt-0.5 leading-tight">{now.title}</div>
             {now.detail && <div className="text-xs text-neutral-400 mt-1 leading-relaxed max-w-2xl">{now.detail}</div>}
           </div>
@@ -104,9 +104,9 @@ const NEXT_STEP_HEAD = { details: "Click to start", upload: "Click to upload", f
 export const STEP_GLOW_CLASS = "sp-section-glow";
 
 const CSS = `
-@keyframes sp-step-glow{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.0),0 0 10px rgba(212,175,55,.35)}50%{box-shadow:0 0 0 3px rgba(212,175,55,.25),0 0 22px rgba(212,175,55,.6)}}
+@keyframes sp-step-glow{0%,100%{box-shadow:0 0 0 0 rgba(216,216,216,.0),0 0 10px rgba(216,216,216,.35)}50%{box-shadow:0 0 0 3px rgba(216,216,216,.25),0 0 22px rgba(216,216,216,.6)}}
 .sp-step-glow{animation:sp-step-glow 1.8s ease-in-out infinite}
-@keyframes sp-section-glow{0%,100%{box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}50%{box-shadow:inset 0 0 0 2px rgba(212,175,55,.9)}}
+@keyframes sp-section-glow{0%,100%{box-shadow:inset 0 0 0 1px rgba(216,216,216,.45)}50%{box-shadow:inset 0 0 0 2px rgba(216,216,216,.9)}}
 .sp-section-glow{animation:sp-section-glow 1.8s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.sp-step-glow,.sp-section-glow{animation:none!important;box-shadow:0 0 0 2px rgba(212,175,55,.7)}}
+@media (prefers-reduced-motion: reduce){.sp-step-glow,.sp-section-glow{animation:none!important;box-shadow:0 0 0 2px rgba(216,216,216,.7)}}
 `;

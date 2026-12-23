@@ -86,10 +86,10 @@ function AuditCard({ pricing, bookModel }) {
   const dollars = Math.floor(price / 100);
   const cents = String(price % 100).padStart(2, "0");
   return (
-    <div className="mt-12 bg-gradient-to-r from-[#FF6A00] to-[#FF8B3D] p-[1px]" data-testid="audit-hero">
+    <div className="mt-12 bg-[#FFE033] p-[1px]" data-testid="audit-hero">
       <div className="bg-[#0D0D0D] p-8 grid md:grid-cols-3 gap-6 items-center">
         <div className="md:col-span-2">
-          <div className="inline-flex items-center gap-2 bg-[#FF6A00] text-white px-2 py-1 font-mono-spec text-[10px] tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 bg-[#FFE033] text-black px-2 py-1 font-mono-spec text-[10px] tracking-widest uppercase">
             <Flame className="w-3 h-3" /> {pricing.free_audit?.active ? "Holiday Gift · First Audit Free" : "No Signup Required"}
           </div>
           <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-4">{money(price)} Print Failure Audit.</h2>
@@ -122,7 +122,7 @@ function AuditCard({ pricing, bookModel }) {
         <div className="text-right">
           <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">One-time</div>
           <div className="font-display font-black text-6xl tracking-tighter">${dollars}<span className="text-neutral-500">.{cents}</span></div>
-          <a href="/audit" className="mt-4 inline-block bg-white text-[#FF6A00] px-6 py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-100 btn-industrial" data-testid="audit-cta">
+          <a href="/audit" className="mt-4 inline-block bg-black text-[#FFE033] px-6 py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-800 btn-industrial" data-testid="audit-cta">
             Run An Audit
           </a>
         </div>
@@ -179,12 +179,12 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
         </div>
 
         {membership && (
-          <div className="marketing-surface p-8 flex flex-col border-[#FF6A00]/50 ring-1 ring-[#FF6A00]/30 relative" data-testid="plan-membership">
-            <div className="absolute top-0 right-0 bg-[#FF6A00] text-white font-mono-spec text-[10px] tracking-widest uppercase px-2 py-1">Best value</div>
+          <div className="marketing-surface p-8 flex flex-col border-[#D8D8D8]/50 ring-1 ring-[#D8D8D8]/30 relative" data-testid="plan-membership">
+            <div className="absolute top-0 right-0 bg-[#D8D8D8] text-black font-mono-spec text-[10px] tracking-widest uppercase px-2 py-1">Best value</div>
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5" /> For more than one book</div>
             <h3 className="font-display font-black text-3xl mt-2 tracking-tight">SparkPrep Membership</h3>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="font-display font-black text-5xl text-[#FF6A00]">{money(membership.price_cents)}</span>
+              <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(membership.price_cents)}</span>
               <span className="text-neutral-500 text-xs">/month</span>
             </div>
             <p className="text-sm text-neutral-300 mt-3">
@@ -216,12 +216,12 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
         )}
 
         {main && (
-          <div className="marketing-surface p-8 flex flex-col border-[#FF6A00]/50 ring-1 ring-[#FF6A00]/30 relative" data-testid="plan-book_1">
-            <div className="absolute top-0 right-0 bg-[#FF6A00] text-white font-mono-spec text-[10px] tracking-widest uppercase px-2 py-1">Best value</div>
+          <div className="marketing-surface p-8 flex flex-col border-[#D8D8D8]/50 ring-1 ring-[#D8D8D8]/30 relative" data-testid="plan-book_1">
+            <div className="absolute top-0 right-0 bg-[#D8D8D8] text-black font-mono-spec text-[10px] tracking-widest uppercase px-2 py-1">Best value</div>
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5" /> {main.audience}</div>
             <h3 className="font-display font-black text-3xl mt-2 tracking-tight">{main.name}</h3>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="font-display font-black text-5xl text-[#FF6A00]">{money(main.price_cents)}</span>
+              <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(main.price_cents)}</span>
               <span className="text-neutral-500 text-xs">/month</span>
             </div>
             {credit > 0 && <div className="text-xs text-emerald-300 mt-1">First month {money(main.price_cents - credit)} with your audit credit</div>}

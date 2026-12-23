@@ -218,7 +218,7 @@ function Files({ b, meta, canEdit, reload, id }) {
         {meta.folders.map((f) => {
           const n = b.files.filter((x) => x.folder === f.key).length;
           return (
-            <button key={f.key} onClick={() => setFolder(f.key)} className={`text-left px-4 py-3 rounded-xl whitespace-nowrap flex justify-between gap-4 ${folder === f.key ? "bg-[rgba(212,175,55,0.12)] text-[var(--st-ivory)]" : "st-muted hover:text-[var(--st-ivory)]"}`}>
+            <button key={f.key} onClick={() => setFolder(f.key)} className={`text-left px-4 py-3 rounded-xl whitespace-nowrap flex justify-between gap-4 ${folder === f.key ? "bg-[rgba(216,216,216,0.12)] text-[var(--st-ivory)]" : "st-muted hover:text-[var(--st-ivory)]"}`}>
               <span>{f.label}</span><span className="st-faint">{n}</span>
             </button>
           );
@@ -385,7 +385,7 @@ function Notes({ b, canEdit, reload, id }) {
         <Link to="/studio/templates" className="block text-center text-sm text-[var(--st-gold)] py-2">Start from a template →</Link>
         <ul className="mt-1 max-h-[420px] overflow-y-auto">
           {b.notes.map((n) => (
-            <li key={n.id}><button onClick={() => setCurrent(n.id)} className={`w-full text-left px-4 py-3 rounded-xl ${current === n.id ? "bg-[rgba(212,175,55,0.12)]" : "hover:bg-[rgba(255,255,255,0.03)]"}`}>
+            <li key={n.id}><button onClick={() => setCurrent(n.id)} className={`w-full text-left px-4 py-3 rounded-xl ${current === n.id ? "bg-[rgba(216,216,216,0.12)]" : "hover:bg-[rgba(255,255,255,0.03)]"}`}>
               <div className="truncate">{n.title}</div><div className="st-faint text-xs mt-0.5">{fmtDay(n.updated_at)}</div></button></li>
           ))}
           {b.notes.length === 0 && <li className="st-muted text-sm text-center py-6">No notes yet.</li>}

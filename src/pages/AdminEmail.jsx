@@ -36,7 +36,7 @@ export default function AdminEmail() {
     <div className="marketing min-h-screen">
       <Nav dark />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
-        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Admin · Email ]</span>
+        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Admin · Email ]</span>
         <h1 className="font-display font-black text-3xl sm:text-4xl tracking-tighter mt-1">Password reset emails</h1>
         <p className="mt-3 text-sm text-neutral-400">
           Forgot-password links go out with Resend's free plan. Paste your Resend API key here to turn them on.

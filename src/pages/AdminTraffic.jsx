@@ -63,7 +63,7 @@ function BarList({ title, rows, empty, format = (k) => k }) {
                 <span className="font-mono-spec text-neutral-300 shrink-0">{n}</span>
               </div>
               <div className="h-1.5 bg-neutral-800 mt-1">
-                <div className="h-1.5 bg-[#D4AF37]" style={{ width: `${(n / max) * 100}%` }} />
+                <div className="h-1.5 bg-[#D8D8D8]" style={{ width: `${(n / max) * 100}%` }} />
               </div>
             </li>
           ))}
@@ -103,11 +103,11 @@ export default function AdminTraffic() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Admin · Traffic ]</span>
+            <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Admin · Traffic ]</span>
             <h1 className="font-display font-black text-3xl sm:text-4xl tracking-tighter mt-1">Who came to the site</h1>
           </div>
           <span className="flex gap-4">
-            <Link to="/admin/insights" className="text-xs font-mono-spec uppercase tracking-widest text-[#D4AF37] underline">How far people get</Link>
+            <Link to="/admin/insights" className="text-xs font-mono-spec uppercase tracking-widest text-[#D8D8D8] underline">How far people get</Link>
             <Link to="/admin/beta" className="text-xs font-mono-spec uppercase tracking-widest text-neutral-400 underline">Other admin tools</Link>
           </span>
         </div>
@@ -117,7 +117,7 @@ export default function AdminTraffic() {
             <button
               key={r.days}
               onClick={() => setDays(r.days)}
-              className={`px-3 py-2 text-xs font-mono-spec uppercase tracking-widest border ${days === r.days ? "border-[#D4AF37] text-[#D4AF37]" : "border-neutral-700 text-neutral-400"}`}
+              className={`px-3 py-2 text-xs font-mono-spec uppercase tracking-widest border ${days === r.days ? "border-[#D8D8D8] text-[#D8D8D8]" : "border-neutral-700 text-neutral-400"}`}
             >
               {r.label}
             </button>
@@ -133,12 +133,12 @@ export default function AdminTraffic() {
         {data && (
           <>
             <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
-              <Stat label="Real visitors" value={t.visitors} hint="People, counted once a day" accent="text-[#D4AF37]" />
+              <Stat label="Real visitors" value={t.visitors} hint="People, counted once a day" accent="text-[#D8D8D8]" />
               <Stat label="Pages they read" value={t.page_views} />
               <Stat label="On the site now" value={t.live_now} hint="Last 5 minutes" accent="text-emerald-400" />
               <Stat label="Bot visits" value={t.bot_views} hint="Google, AI and other robots" />
               <Stat label="New accounts" value={t.signups} />
-              <Stat label="Free audits claimed" value={t.free_audits_claimed} accent="text-[#D4AF37]" />
+              <Stat label="Free audits claimed" value={t.free_audits_claimed} accent="text-[#D8D8D8]" />
               <Stat label="Emails collected" value={t.emails_collected} />
               <Stat label="Pages per visitor" value={t.visitors ? (t.page_views / t.visitors).toFixed(1) : "0"} />
             </div>
@@ -150,7 +150,7 @@ export default function AdminTraffic() {
                   {data.by_day.map((d) => (
                     <div key={d.day} className="flex-1 flex flex-col items-center justify-end h-full" title={`${d.day}: ${d.visitors} visitors, ${d.views} pages, ${d.bots} bot visits`}>
                       <div className="text-[9px] text-neutral-400 mb-1">{data.by_day.length <= 14 ? d.visitors : ""}</div>
-                      <div className="w-full bg-[#D4AF37]" style={{ height: `${(d.visitors / maxDay) * 100}%`, minHeight: d.visitors ? 3 : 1 }} />
+                      <div className="w-full bg-[#D8D8D8]" style={{ height: `${(d.visitors / maxDay) * 100}%`, minHeight: d.visitors ? 3 : 1 }} />
                     </div>
                   ))}
                 </div>

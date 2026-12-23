@@ -1,23 +1,23 @@
 /* Shared look for SparkPrep's free SEO tool pages (plain HTML, readable by search engines without JavaScript). */
 :root {
-  --bg: #0a0a0a; --panel: #141414; --card: #1b1b1b; --line: #2b2b2b;
-  --text: #f2efe6; --muted: #a8a294; --gold: #d4af37; --gold-soft: #f1d27a; --red: #e0574f; --green: #4cc38a;
+  --bg: #000000; --panel: #141414; --card: #1b1b1b; --line: #2b2b2b;
+  --text: #f2f2f2; --muted: #a6a6a6; --gold: #D8D8D8; --gold-soft: #EDEDED; --red: #e0574f; --green: #4cc38a;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
 a { color: var(--gold-soft); }
 header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px;
-  border-bottom: 1px solid var(--line); background: #0d0d0d; position: sticky; top: 0; z-index: 5; }
+  border-bottom: 1px solid var(--line); background: #000; position: sticky; top: 0; z-index: 5; }
 header.site a.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
 header.site img { height: 56px; width: auto; }
 header.site nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
 header.site nav a:hover { color: var(--gold); }
-main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+main { overflow-wrap: break-word; max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
 h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 8px 0 12px; }
 h2 { font-size: 24px; margin: 38px 0 10px; color: var(--gold-soft); }
 h3 { font-size: 19px; margin: 24px 0 6px; }
-p.lead { font-size: 19px; color: #ddd8cb; }
+p.lead { font-size: 19px; color: #dadada; }
 .eyebrow { color: var(--gold); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 18px 0; }
 .tool label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 15px; }
@@ -39,7 +39,7 @@ table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px;
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
 th { color: var(--gold-soft); font-weight: 600; }
 .table-wrap { overflow-x: auto; }
-.cta { background: linear-gradient(135deg, #1d1806, #141414); border: 1px solid #5a4a14; border-radius: 16px; padding: 22px; margin: 36px 0; }
+.cta { background: linear-gradient(135deg,#1c1c1c,#0a0a0a); border: 1px solid #4a4a4a; border-radius: 16px; padding: 22px; margin: 36px 0; }
 .cta h2 { margin-top: 0; }
 ul.links li { margin: 6px 0; }
 blockquote { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--red); background: #1a1111; border-radius: 0 10px 10px 0;
@@ -48,12 +48,12 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
 footer.site a { color: var(--muted); margin: 0 8px; }
 @media (max-width: 560px) { header.site nav a { margin-left: 10px; font-size: 14px; } header.site nav a.hide-sm { display: none; } }
 /* "Next step" box that sits right under a free tool's result (2026-10-31) */
-.next-step { margin-top: 16px; padding: 16px; border-radius: 12px; border: 1px solid #5a4a14;
-  background: linear-gradient(135deg, #1d1806, #141414); }
+.next-step { margin-top: 16px; padding: 16px; border-radius: 12px; border: 1px solid #4a4a4a;
+  background: linear-gradient(135deg,#1c1c1c,#0a0a0a); }
 .next-step p { margin: 0 0 4px; }
 .next-step .btn { margin-top: 10px; }
 .next-step.pulse { animation: sp-pulse 1.4s ease-out 1; }
-@keyframes sp-pulse { 0% { box-shadow: 0 0 0 0 rgba(212,175,55,.55); } 100% { box-shadow: 0 0 0 16px rgba(212,175,55,0); } }
+@keyframes sp-pulse { 0% { box-shadow: 0 0 0 0 rgba(216,216,216,.55); } 100% { box-shadow: 0 0 0 16px rgba(216,216,216,0); } }
 @media (prefers-reduced-motion: reduce) { .next-step.pulse { animation: none; } }
 /* Free checklist page */
 .checklist { list-style: none; padding: 0; margin: 8px 0; }
@@ -78,7 +78,7 @@ footer.site a { color: var(--muted); margin: 0 8px; }
 /* PDF DPI checker results (2026-11-09) */
 .pdf-out tr.bad td { color: #ffd2cf; } .pdf-out tr.soft td { color: #ffe9a8; } .pdf-out tr.good td { color: #cff3df; }
 /* DPI checker answer box + free vs paid offers (2026-11-21) */
-.card.answer { border-color: #5a4a14; }
+.card.answer { border-color: #4a4a4a; }
 ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
 .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 8px; }
 .offer { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
@@ -91,7 +91,7 @@ ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
 #check-pdf, #full-audit, #too-small, #other-ways { scroll-margin-top: 96px; }
 .first10 { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--gold); border-radius: 10px; color: var(--gold-soft); font-size: 15px; }
 
-/* Trust panels (Trey, 2026-11-28): deep navy behind help, FAQ, guarantee and founder story. Gold stays for buttons and accents. */
-.trust { background: linear-gradient(160deg, #123061, #0A1A36); border: 1px solid #2A4A7A; border-left: 4px solid var(--gold); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+/* Trust panels: black and platinum since 2026-12-23. */
+.trust { background: linear-gradient(160deg, #1a1a1a, #080808); border: 1px solid #3a3a3a; border-left: 4px solid var(--gold); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
 .trust h2 { margin-top: 4px; }
 .trust p:last-child { margin-bottom: 0; }

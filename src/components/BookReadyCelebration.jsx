@@ -22,15 +22,15 @@ export default function BookReadyCelebration({ title = "your book", onExport, on
       <Confetti big />
       <div className="relative w-full max-w-lg text-center">
         <div className="relative mx-auto w-28 h-28 flex items-center justify-center">
-          <div className={`absolute inset-0 rounded-full border-2 border-[#D4AF37]/40 ${phase === "live" ? "sp-ring-pulse" : ""}`} />
-          <div className={`absolute inset-3 rounded-full border-2 border-[#D4AF37]/60 ${phase === "live" ? "sp-ring-pulse" : ""}`} style={{ animationDelay: "0.3s" }} />
-          <div className={`w-16 h-16 rounded-full bg-[#D4AF37] flex items-center justify-center ${phase === "charging" ? "sp-charge" : "sp-engine-live"}`}>
+          <div className={`absolute inset-0 rounded-full border-2 border-[#D8D8D8]/40 ${phase === "live" ? "sp-ring-pulse" : ""}`} />
+          <div className={`absolute inset-3 rounded-full border-2 border-[#D8D8D8]/60 ${phase === "live" ? "sp-ring-pulse" : ""}`} style={{ animationDelay: "0.3s" }} />
+          <div className={`w-16 h-16 rounded-full bg-[#D8D8D8] flex items-center justify-center ${phase === "charging" ? "sp-charge" : "sp-engine-live"}`}>
             <Zap className="w-8 h-8 text-black" fill="black" />
           </div>
         </div>
 
         <div className={`mt-8 ${phase === "live" ? "sp-pop" : "opacity-0"}`}>
-          <div className="font-mono-spec text-[10px] tracking-[0.3em] uppercase text-[#D4AF37] flex items-center justify-center gap-2">
+          <div className="font-mono-spec text-[10px] tracking-[0.3em] uppercase text-[#D8D8D8] flex items-center justify-center gap-2">
             <PartyPopper className="w-3.5 h-3.5" /> Print engine at full power
           </div>
           <h1 className="font-display font-black text-3xl sm:text-4xl text-white mt-3 leading-tight">
@@ -39,7 +39,7 @@ export default function BookReadyCelebration({ title = "your book", onExport, on
           <p className="text-neutral-400 mt-3 text-sm max-w-sm mx-auto leading-relaxed">
             Every check passed — cover, interior, whatever this book needed. Nothing left to fix.
             Export now: SparkPrep checks every page of your final files and, when everything is clear,
-            stamps them <span className="text-[#D4AF37]">SparkPrep Certified</span>.
+            stamps them <span className="text-[#D8D8D8]">SparkPrep Certified</span>.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function BookReadyCelebration({ title = "your book", onExport, on
 function Confetti({ big }) {
   const n = big ? 70 : 40;
   const bits = Array.from({ length: n }, (_, i) => i);
-  const colors = ["#10B981", "#D4AF37", "#FF6A00", "#007BFF", "#FAFAFA", "#E5C158"];
+  const colors = ["#10B981", "#D8D8D8", "#FF6A00", "#007BFF", "#FAFAFA", "#FFFFFF"];
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden z-[1]" aria-hidden="true">
       {bits.map((i) => (
@@ -78,7 +78,7 @@ function Confetti({ big }) {
 const CSS = `
 @keyframes sp-charge{0%,100%{transform:scale(0.9);opacity:.6}50%{transform:scale(1);opacity:1}}
 @keyframes sp-ring-pulse{0%{transform:scale(0.85);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-@keyframes sp-engine-live{0%{box-shadow:0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 40px rgba(212,175,55,.7)}100%{box-shadow:0 0 18px rgba(212,175,55,.5)}}
+@keyframes sp-engine-live{0%{box-shadow:0 0 0 rgba(216,216,216,0)}50%{box-shadow:0 0 40px rgba(216,216,216,.7)}100%{box-shadow:0 0 18px rgba(216,216,216,.5)}}
 @keyframes sp-pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes sp-book-fall{0%{transform:translateY(-8vh) rotate(0deg);opacity:1}100%{transform:translateY(108vh) rotate(720deg);opacity:.9}}
 .sp-charge{animation:sp-charge .9s ease-in-out infinite}

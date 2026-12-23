@@ -39,7 +39,7 @@ export default function SeasonBanner({ variant = "bar" }) {
 
   if (variant === "chip") {
     return (
-      <Link to="/audit" onClick={onAuditClick} className="inline-flex items-center gap-2 border border-[#FF6A00] bg-[#FF6A00]/10 text-[#FF6A00] px-3 py-1.5 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#FF6A00]/20 transition-colors" data-testid="season-chip">
+      <Link to="/audit" onClick={onAuditClick} className="inline-flex items-center gap-2 border border-[#FFE033] bg-[#FFE033]/10 text-[#FFE033] px-3 py-1.5 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#FFE033]/20 transition-colors" data-testid="season-chip">
         <Flame className="w-3 h-3" />
         {isActive
           ? <><span>99-Day Audit Season · </span><span>{season.days_remaining}d left</span></>
@@ -49,7 +49,7 @@ export default function SeasonBanner({ variant = "bar" }) {
   }
 
   return (
-    <div className="bg-[#FF6A00] text-white" data-testid="season-banner">
+    <div className="bg-[#FFE033] text-black" data-testid="season-banner">
       <div className="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
           <Flame className="w-4 h-4 shrink-0" />
@@ -67,7 +67,7 @@ export default function SeasonBanner({ variant = "bar" }) {
             )}
           </div>
         </div>
-        <Link to="/audit" onClick={onAuditClick} className="font-mono-spec text-[10px] tracking-widest uppercase bg-white text-[#FF6A00] px-3 py-1 hover:bg-neutral-100 transition-colors btn-industrial whitespace-nowrap" data-testid="season-cta">
+        <Link to="/audit" onClick={onAuditClick} className="font-mono-spec text-[10px] tracking-widest uppercase bg-black text-[#FFE033] px-3 py-1 hover:bg-neutral-800 transition-colors btn-industrial whitespace-nowrap" data-testid="season-cta">
           {isActive ? (freeAudit ? "Free Audit →" : "Run Audit →") : "Preview Now →"}
         </Link>
       </div>

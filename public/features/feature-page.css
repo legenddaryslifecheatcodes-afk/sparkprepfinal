@@ -15,11 +15,11 @@
   details.transcript summary{cursor:pointer;color:var(--gold-soft);font-weight:700}
   ol.how{padding-left:22px}
   ol.how li{margin:10px 0}
-  .asst{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#1d1806,#141414);border:1px solid #5a4a14;border-radius:16px;padding:18px;margin:20px 0}
+  .asst{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#1c1c1c,#0a0a0a);border:1px solid #4a4a4a;border-radius:16px;padding:18px;margin:20px 0}
   .asst img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex-shrink:0;background:#000}
   .asst .bubble{margin:10px 0 12px;background:#0f0f0f;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6}
   .asst .ctl{display:flex;gap:8px;flex-wrap:wrap}
-  .asst .speaking img{box-shadow:0 0 0 4px rgba(212,175,55,.45)}
+  .asst .speaking img{box-shadow:0 0 0 4px rgba(216,216,216,.45)}
   .asst-off{font-size:14px;color:var(--muted)}
   .asst-off button{font:inherit;background:none;border:0;color:var(--gold-soft);text-decoration:underline;cursor:pointer;padding:0}
   @media (max-width:560px){.asst{flex-direction:column;align-items:center;text-align:left}.asst img{width:84px;height:84px}}

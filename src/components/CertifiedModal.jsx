@@ -26,7 +26,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
             <div className={`sp-seal mx-auto ${live ? "sp-seal-in" : "opacity-0"}`} data-testid="certified-seal">
               <div className="sp-seal-inner">
                 <div className="font-display font-black text-sm tracking-[0.25em] text-black/80">SPARKPREP</div>
-                <div className="font-display font-black text-3xl text-[#8a6a17] leading-none mt-1">CERTIFIED</div>
+                <div className="font-display font-black text-3xl text-[#3a3a3a] leading-none mt-1">CERTIFIED</div>
                 <div className="font-mono-spec text-[8px] tracking-[0.3em] text-black/70 mt-2">PUBLISHER PREFLIGHT</div>
               </div>
             </div>
@@ -36,7 +36,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
               <span className="text-white"> The SparkPrep Certified Complete Publisher Preflight Report</span>.
             </p>
             {result.certificate_id && (
-              <div className="mt-3 font-mono-spec text-[11px] tracking-widest text-[#D4AF37]" data-testid="certificate-id">
+              <div className="mt-3 font-mono-spec text-[11px] tracking-widest text-[#D8D8D8]" data-testid="certificate-id">
                 Certificate {result.certificate_id}
               </div>
             )}
@@ -52,7 +52,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
             </ul>
             <p className="text-neutral-400 mt-4 text-sm max-w-md mx-auto leading-relaxed">
               Your SparkPrep Preflight Report (below) shows how to fix each one, step by step.
-              Fix them, export again, and your book earns <span className="text-[#D4AF37]">SparkPrep Certified</span>.
+              Fix them, export again, and your book earns <span className="text-[#D8D8D8]">SparkPrep Certified</span>.
             </p>
           </>
         )}
@@ -88,8 +88,8 @@ export const SEVEN_DAY_NOTICE = "SparkPrep keeps your book files for 7 days afte
 
 function SevenDayNotice() {
   return (
-    <div className="mt-5 max-w-md mx-auto border border-[#D4AF37]/40 bg-[#D4AF37]/5 p-3 text-left text-xs text-neutral-300 leading-relaxed" data-testid="seven-day-notice">
-      <span className="font-bold text-[#D4AF37]">Save your files now.</span> {SEVEN_DAY_NOTICE}
+    <div className="mt-5 max-w-md mx-auto border border-[#D8D8D8]/40 bg-[#D8D8D8]/5 p-3 text-left text-xs text-neutral-300 leading-relaxed" data-testid="seven-day-notice">
+      <span className="font-bold text-[#D8D8D8]">Save your files now.</span> {SEVEN_DAY_NOTICE}
     </div>
   );
 }
@@ -114,7 +114,7 @@ function FileList({ files, onDownloadFile, onDownloadZip, zipBusy, onClose }) {
           const st = state[f.kind];
           return (
             <li key={f.kind} className="border border-neutral-800 bg-black/40 p-3 flex items-center gap-3" data-testid={`download-file-${f.kind}`}>
-              <div className="w-6 h-6 shrink-0 rounded-full bg-neutral-800 text-[#D4AF37] font-mono-spec text-[11px] flex items-center justify-center">
+              <div className="w-6 h-6 shrink-0 rounded-full bg-neutral-800 text-[#D8D8D8] font-mono-spec text-[11px] flex items-center justify-center">
                 {st === "done" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : i + 1}
               </div>
               <div className="min-w-0 flex-1">
@@ -146,7 +146,7 @@ function FileList({ files, onDownloadFile, onDownloadZip, zipBusy, onClose }) {
 }
 
 const CSS = `
-.sp-seal{width:176px;height:176px;border-radius:9999px;padding:8px;background:conic-gradient(from 0deg,#b8912f,#f1d78a,#b8912f,#e8c96b,#b8912f);box-shadow:0 0 50px rgba(212,175,55,.45)}
+.sp-seal{width:176px;height:176px;border-radius:9999px;padding:8px;background:conic-gradient(from 0deg,#8a8a8a,#ffffff,#8a8a8a,#e6e6e6,#8a8a8a);box-shadow:0 0 50px rgba(216,216,216,.45)}
 .sp-seal-inner{width:100%;height:100%;border-radius:9999px;background:#fbf6e8;border:2px solid #b8912f;display:flex;flex-direction:column;align-items:center;justify-content:center}
 @keyframes sp-seal-in{0%{transform:scale(.4) rotate(-25deg);opacity:0}70%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 .sp-seal-in{animation:sp-seal-in .7s cubic-bezier(.2,.9,.3,1.2) both}

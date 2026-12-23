@@ -6,7 +6,7 @@ import { Copy, Plus, ShieldOff, Star, Users, KeyRound, ChevronRight, ChevronDown
 
 const STATUS_COLOR = {
   unredeemed: "text-emerald-400 border-emerald-500/30 bg-emerald-500/5",
-  active: "text-[#D4AF37] border-[#D4AF37]/40 bg-[#D4AF37]/5",
+  active: "text-[#D8D8D8] border-[#D8D8D8]/40 bg-[#D8D8D8]/5",
   consumed: "text-neutral-400 border-neutral-700 bg-neutral-800/40",
   revoked: "text-red-400 border-red-500/40 bg-red-500/5",
 };
@@ -73,7 +73,7 @@ export default function AdminBeta() {
     <div className="marketing min-h-screen">
       <Nav dark />
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Admin · Beta program ]</span>
+        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Admin · Beta program ]</span>
         <h1 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-2" data-testid="admin-title">Beta command center.</h1>
 
         <a href="/admin/traffic" className="mt-6 inline-block btn-gold px-5 py-2.5 font-mono-spec text-xs tracking-widest uppercase" data-testid="admin-traffic-link">See site traffic</a>
@@ -86,7 +86,7 @@ export default function AdminBeta() {
           {[
             { label: "Total passes", val: stats.total, icon: KeyRound },
             { label: "Unredeemed", val: stats.unredeemed, icon: null, accent: "text-emerald-400" },
-            { label: "Active testers", val: stats.active, icon: null, accent: "text-[#D4AF37]" },
+            { label: "Active testers", val: stats.active, icon: null, accent: "text-[#D8D8D8]" },
             { label: "Consumed", val: stats.consumed, icon: null },
             { label: "Revoked", val: stats.revoked, icon: null, accent: "text-red-400" },
             { label: "Feedback rec'd", val: stats.feedback, icon: Star, accent: "text-white" },
@@ -99,10 +99,10 @@ export default function AdminBeta() {
         </div>
 
         {/* Generate */}
-        <div className="mt-10 marketing-surface p-6 border-[#D4AF37]/30" data-testid="generate-panel">
+        <div className="mt-10 marketing-surface p-6 border-[#D8D8D8]/30" data-testid="generate-panel">
           <div className="flex items-baseline justify-between flex-wrap gap-2">
             <div>
-              <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Generate more passes ]</span>
+              <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Generate more passes ]</span>
               <h2 className="font-display font-black text-2xl tracking-tight mt-1">Mint new beta codes.</h2>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function AdminBeta() {
               <input
                 type="number" min="1" max="200" value={genCount}
                 onChange={(e) => setGenCount(e.target.value)}
-                className="mt-1 w-full bg-black border border-neutral-800 focus:border-[#D4AF37] px-3 py-2 text-sm text-white outline-none"
+                className="mt-1 w-full bg-black border border-neutral-800 focus:border-[#D8D8D8] px-3 py-2 text-sm text-white outline-none"
                 data-testid="gen-count"
               />
             </div>
@@ -121,7 +121,7 @@ export default function AdminBeta() {
               <input
                 value={genNote} onChange={(e) => setGenNote(e.target.value)}
                 placeholder="e.g. Facebook group cohort, Twitter DMs, Reddit r/selfpublish"
-                className="mt-1 w-full bg-black border border-neutral-800 focus:border-[#D4AF37] px-3 py-2 text-sm text-white outline-none"
+                className="mt-1 w-full bg-black border border-neutral-800 focus:border-[#D8D8D8] px-3 py-2 text-sm text-white outline-none"
                 data-testid="gen-note"
               />
             </div>
@@ -133,7 +133,7 @@ export default function AdminBeta() {
 
         {/* Passes table */}
         <div className="mt-10">
-          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ All beta passes ]</span>
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ All beta passes ]</span>
           <h2 className="font-display font-black text-2xl tracking-tight mt-1">Passes · {passes.length}</h2>
           {loading ? <p className="mt-4 font-mono-spec text-xs text-neutral-500">Loading…</p> : (
             <div className="mt-4 overflow-x-auto">
@@ -179,7 +179,7 @@ export default function AdminBeta() {
 
         {/* Feedback list */}
         <div className="mt-14">
-          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Tester sign-offs ]</span>
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Tester sign-offs ]</span>
           <h2 className="font-display font-black text-2xl tracking-tight mt-1">Feedback · {feedback.length}</h2>
           {feedback.length === 0 ? (
             <p className="mt-4 font-mono-spec text-xs text-neutral-500">No submissions yet.</p>
@@ -214,7 +214,7 @@ export default function AdminBeta() {
                         </div>
                         {fb.public_review && (
                           <div>
-                            <span className="font-mono-spec text-[9px] tracking-widest uppercase text-[#D4AF37]">Public review</span>
+                            <span className="font-mono-spec text-[9px] tracking-widest uppercase text-[#D8D8D8]">Public review</span>
                             <p className="mt-1 text-sm text-neutral-200 whitespace-pre-wrap">{fb.public_review}</p>
                           </div>
                         )}
@@ -275,7 +275,7 @@ function Backups() {
 
   return (
     <div className="mt-12" data-testid="backups">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Keep SparkPrep safe ]</span>
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Keep SparkPrep safe ]</span>
       <h2 className="font-display font-black text-2xl tracking-tight mt-1">Backups</h2>
       <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
         Every customer account, book project and payment record. SparkPrep saves a backup every night and keeps the last 7.
@@ -294,7 +294,7 @@ function Backups() {
           {list.map((b) => (
             <div key={b.name} className="flex items-center justify-between text-xs text-neutral-400 max-w-xl">
               <span>Nightly · {new Date(b.created_at).toLocaleString()} · {Math.max(1, Math.round(b.bytes / 1024))} KB</span>
-              <button onClick={() => save(`/admin/backups/${b.name}`, b.name)} disabled={!!busy} className="text-[#D4AF37] underline disabled:opacity-50">
+              <button onClick={() => save(`/admin/backups/${b.name}`, b.name)} disabled={!!busy} className="text-[#D8D8D8] underline disabled:opacity-50">
                 Download
               </button>
             </div>
@@ -325,7 +325,7 @@ function UnsolvedCases() {
 
   return (
     <div className="mt-12" data-testid="unsolved-cases">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Goal: nothing SparkPrep can't fix ]</span>
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Goal: nothing SparkPrep can't fix ]</span>
       <h2 className="font-display font-black text-2xl tracking-tight mt-1">Unsolved cases</h2>
       <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
         Every issue SparkPrep couldn't fix on its own — from Repair Bay or at export — with the book's specs and what went
@@ -399,7 +399,7 @@ function BookFlags() {
   const open = (flags || []).filter((f) => !f.reviewed);
   return (
     <div className="mt-12" data-testid="book-flags">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Same-book check ]</span>
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Same-book check ]</span>
       <h2 className="font-display font-black text-2xl tracking-tight mt-1">Flagged books</h2>
       <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
         One book pass covers one book and its revisions. <span className="text-red-300">Blocked</span> means the files looked like a
@@ -429,7 +429,7 @@ function BookFlags() {
               <button
                 onClick={() => allow(f.project_id)}
                 disabled={busy === f.project_id}
-                className="px-3 py-1.5 border border-[#D4AF37] text-[#D4AF37] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#D4AF37]/10 disabled:opacity-50"
+                className="px-3 py-1.5 border border-[#D8D8D8] text-[#D8D8D8] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#D8D8D8]/10 disabled:opacity-50"
               >
                 Same book — allow
               </button>
@@ -464,12 +464,12 @@ function EmailList() {
   };
 
   return (
-    <div className="mt-8 marketing-surface p-6 border-[#D4AF37]/30" data-testid="email-list-panel">
+    <div className="mt-8 marketing-surface p-6 border-[#D8D8D8]/30" data-testid="email-list-panel">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Email list ]</span>
+          <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Email list ]</span>
           <h2 className="font-display font-black text-2xl tracking-tight mt-1 flex items-center gap-2">
-            <Mail className="w-5 h-5 text-[#D4AF37]" /> {info ? info.count : "…"} emails
+            <Mail className="w-5 h-5 text-[#D8D8D8]" /> {info ? info.count : "…"} emails
           </h2>
           <p className="text-sm text-neutral-400 mt-1">
             {info ? `${info.from_free_tools} from the free tools, the rest from accounts.` : "Loading…"}
@@ -508,11 +508,11 @@ function LockedTitleFix() {
     finally { setBusy(false); }
   };
 
-  const field = "mt-1 w-full bg-black border border-neutral-800 focus:border-[#D4AF37] px-3 py-2 text-sm text-white outline-none";
+  const field = "mt-1 w-full bg-black border border-neutral-800 focus:border-[#D8D8D8] px-3 py-2 text-sm text-white outline-none";
   return (
     <div className="mt-4 marketing-surface p-6" data-testid="locked-title-panel">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D4AF37]">[ Locked titles ]</span>
-      <h2 className="font-display font-black text-2xl tracking-tight mt-1 flex items-center gap-2"><Lock className="w-5 h-5 text-[#D4AF37]" /> Correct a locked title</h2>
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Locked titles ]</span>
+      <h2 className="font-display font-black text-2xl tracking-tight mt-1 flex items-center gap-2"><Lock className="w-5 h-5 text-[#D8D8D8]" /> Correct a locked title</h2>
       <p className="text-sm text-neutral-400 mt-1">For a real typo only. Paste the customer's book link, then the correct title and author name.</p>
       <div className="mt-4 grid md:grid-cols-[1.4fr_1fr_1fr_auto] gap-3 items-end">
         <input value={form.project_id} onChange={(e) => setForm({ ...form, project_id: e.target.value })} placeholder="Book link (…/editor/…)" className={field} data-testid="locked-title-book" />

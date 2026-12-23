@@ -226,7 +226,7 @@ export default function RepairBay({ projectId, slot, fileLabel = "your file", on
         {/* header */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-800">
           <div className="flex items-center gap-2 font-mono-spec text-[10px] tracking-[0.25em] uppercase text-neutral-400">
-            <ShieldCheck className="w-4 h-4 text-[#D4AF37]" /> SparkPrep Repair Bay
+            <ShieldCheck className="w-4 h-4 text-[#D8D8D8]" /> SparkPrep Repair Bay
             <span className="text-neutral-600 normal-case tracking-normal">· {fileLabel}</span>
           </div>
           {finished && <button onClick={onClose} className="text-neutral-400 hover:text-white text-xs font-mono-spec uppercase tracking-widest" data-testid="repair-close">Close ✕</button>}
@@ -240,7 +240,7 @@ export default function RepairBay({ projectId, slot, fileLabel = "your file", on
             const active = st === "running";
             return (
               <div key={a.n} className={`bg-[#0D0D0D] px-3 py-2.5 flex items-center gap-2 ${active ? "bg-neutral-900" : ""}`} data-testid={`agent-${a.n}`} data-state={st || "idle"}>
-                <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${st === "done" ? "bg-emerald-500/20 text-emerald-400" : st === "failed" ? "bg-red-500/20 text-red-400" : active ? "bg-[#D4AF37]/20 text-[#D4AF37]" : st === "exited" ? "bg-neutral-700 text-neutral-300" : "bg-neutral-900 text-neutral-600"}`}>
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${st === "done" ? "bg-emerald-500/20 text-emerald-400" : st === "failed" ? "bg-red-500/20 text-red-400" : active ? "bg-[#D8D8D8]/20 text-[#D8D8D8]" : st === "exited" ? "bg-neutral-700 text-neutral-300" : "bg-neutral-900 text-neutral-600"}`}>
                   {active ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : st === "done" ? <CheckCircle2 className="w-3.5 h-3.5" /> : st === "failed" ? <XCircle className="w-3.5 h-3.5" /> : <Icon className="w-3.5 h-3.5" />}
                 </span>
                 <div className="min-w-0">
@@ -297,8 +297,8 @@ export default function RepairBay({ projectId, slot, fileLabel = "your file", on
           )}
 
           {aiNote && aiNote.summary && (
-            <div className="text-[11px] text-neutral-400 border-l-2 border-[#D4AF37] pl-3" data-testid="repair-ai-note">
-              <span className="font-mono-spec text-[9px] tracking-widest uppercase text-[#D4AF37]">Supervisor's note</span><br />{aiNote.summary}
+            <div className="text-[11px] text-neutral-400 border-l-2 border-[#D8D8D8] pl-3" data-testid="repair-ai-note">
+              <span className="font-mono-spec text-[9px] tracking-widest uppercase text-[#D8D8D8]">Supervisor's note</span><br />{aiNote.summary}
               {aiNote.concerns?.length > 0 && <div className="text-amber-300 mt-1">Flagged: {aiNote.concerns.join("; ")}</div>}
             </div>
           )}
@@ -310,8 +310,8 @@ export default function RepairBay({ projectId, slot, fileLabel = "your file", on
             </button>
             {showLog && (
               <div className="mt-2 max-h-48 overflow-y-auto bg-black border border-neutral-800 p-2 font-mono-spec text-[10px] leading-relaxed text-neutral-400" data-testid="repair-log">
-                {log.map((l) => <div key={l.seq}><span className="text-neutral-600">{String(l.t).padStart(5, " ")}s</span> <span className="text-[#D4AF37]">[{l.agent ? `A${l.agent}` : "SYS"}]</span> {l.message}</div>)}
-                {criteria.filter((c) => c.agent === 4).length > 0 && <div className="text-[#D4AF37] mt-1">— supervisor audit —</div>}
+                {log.map((l) => <div key={l.seq}><span className="text-neutral-600">{String(l.t).padStart(5, " ")}s</span> <span className="text-[#D8D8D8]">[{l.agent ? `A${l.agent}` : "SYS"}]</span> {l.message}</div>)}
+                {criteria.filter((c) => c.agent === 4).length > 0 && <div className="text-[#D8D8D8] mt-1">— supervisor audit —</div>}
                 {criteria.filter((c) => c.agent === 4).map((c, i) => <div key={i} className={c.passed ? "text-emerald-400" : "text-red-400"}>{c.passed ? "✓" : "✗"} {c.label} <span className="text-neutral-500">— {c.evidence}</span></div>)}
               </div>
             )}
@@ -409,7 +409,7 @@ function Confirmed({ data, onClose, healthBefore }) {
 
 function Confetti() {
   const bits = Array.from({ length: 46 }, (_, i) => i);
-  const colors = ["#10B981", "#D4AF37", "#FF6A00", "#007BFF", "#FAFAFA", "#E5C158"];
+  const colors = ["#10B981", "#D8D8D8", "#FF6A00", "#007BFF", "#FAFAFA", "#FFFFFF"];
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden z-[90]" aria-hidden="true" data-testid="repair-confetti">
       {bits.map((i) => (

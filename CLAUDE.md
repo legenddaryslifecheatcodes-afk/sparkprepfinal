@@ -71,6 +71,8 @@ Facts here were true when written. Before acting on a status line (deployed / br
 
 **Free ebook check and fix (2026-12-24, Trey: "our greatest selling point"):** public page `/ebook-check` (`pages/EbookCheck.jsx`), backend `ebook_check.py` (`POST /api/ebook/check` and `/fix`, no account, nothing saved). Runs the official EPUBCheck (`epubcheck` pip package + Java in the Dockerfile) before AND after the repairs, one ebook at a time. Rules: never change a word, never touch a book that already passes, never guess at what only the author knows (title, author, language, missing pictures), never promise a store will accept it. EPUB only (no MOBI/PDF/Word), 50 MB.
 
+**AI key box (2026-12-24, Trey):** owner-only page `/admin/ai-key` (`pages/AdminAiKey.jsx`, backend `ai_key.py`): one box, the key is tested and then saved in the server's data folder. It runs the chat, blurb writer, writing help, cover designer and Auto-Fix review. Never send Trey to a terminal for this.
+
 **The Founders' Wall (2026-12-24, Trey):** public page `/founders` (`pages/FoundersWall.jsx`, `founders-wall.css`): 100 stones, one per founding member in join order. A name shows only if its owner chose it, and they can change or remove it; the day they first joined (US Eastern) is carved under it and never changes; the owner's login sees a Remove button on each named stone. The stone stays theirs if they leave. API: `/api/studio/wall`. Never add made-up names.
 
 ### Frontend map (this repo)

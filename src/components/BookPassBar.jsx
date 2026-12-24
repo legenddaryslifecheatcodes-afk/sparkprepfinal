@@ -18,7 +18,7 @@ function remaining(sec) {
   return `${m}m left`;
 }
 
-// Book-pass model only: each book gets a 7-day window of unlimited exports, started here.
+// Book-pass model only: each book gets a 14-day window of unlimited exports, started here.
 // Hidden when the server isn't on the book model (the endpoint 404s).
 // creditAuditId: this project's paid "See My Results" audit, credited toward the book at checkout.
 // title/author: the book's title and author name, shown in the lock warning before Start.

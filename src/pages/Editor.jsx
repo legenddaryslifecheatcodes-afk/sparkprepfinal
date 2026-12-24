@@ -1038,7 +1038,7 @@ export default function Editor() {
           {project.files_erased_at ? (
             <div className="mb-3 border border-neutral-700 bg-neutral-900 px-4 py-3 text-sm text-neutral-200" data-testid="files-erased-banner">
               <span className="font-bold text-white">This book's files were erased.</span>{" "}
-              SparkPrep keeps book files for 7 days after upload, then erases them for good. Your book details are still here,
+              SparkPrep keeps book files for 7 days after upload, or until a paid book's 14 days are up, then erases them for good. Your book details are still here,
               so upload your files again to keep going.
             </div>
           ) : project.files_kept_until ? (

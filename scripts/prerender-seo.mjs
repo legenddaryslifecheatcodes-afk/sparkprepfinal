@@ -86,7 +86,7 @@ const EXTRA = {
       "Pick your printer and book size, then upload your cover or your inside pages. PDF, JPG, PNG, TIFF and WebP files work, up to 50 MB.",
       "The check looks at page size, bleed, margins, spine width, picture sharpness (DPI), ink and color, fonts and the barcode area. It shows what is wrong, where it is, and which printer rule it breaks.",
       "The standard check covers your whole cover, or page 1 of your inside pages. The Advanced Audit checks every page. The audit only finds problems. Fixing them is part of getting your book made print-ready.",
-      "Book files are erased 7 days after upload.",
+      "Free check files are erased 7 days after upload.",
     ],
     schema: [breadcrumb("Print Failure Audit", "/audit")] },
   "/pricing": {
@@ -94,7 +94,7 @@ const EXTRA = {
     text: [
       "One price covers one book: the cover, the inside pages, or both. You can start with a book check, and what you pay for an audit is credited toward your book.",
       "Members pay less per book. The membership fee does not include a book, and there is nothing to install.",
-      "Every book includes a full check of every page, automatic fixes that are checked a second time, and 7 days of unlimited downloads of your print-ready files. Today's prices load on this page.",
+      "Every book includes a full check of every page, automatic fixes that are checked a second time, and 14 days of unlimited downloads of your print-ready files. Today's prices load on this page.",
     ],
     schema: [breadcrumb("Pricing", "/pricing")],
   },

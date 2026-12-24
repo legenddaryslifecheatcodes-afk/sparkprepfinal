@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import Nav from "@/components/Nav";
-import { RefreshCw, AlertTriangle, TrendingUp, LogOut, Footprints, UserPlus } from "lucide-react";
+import AdminPaidBooks from "@/components/AdminPaidBooks";
+import { RefreshCw, AlertTriangle, TrendingUp, LogOut, Footprints, UserPlus, BookOpen } from "lucide-react";
 
 // The owner's Insights page (2026-11-27, Trey: "I need that to be on the site itself ... if something's broken we
 // can fix it, if something is working we want to know that too"). How far visitors get, where they stop, the
@@ -264,6 +265,11 @@ export default function AdminInsights() {
 
             <Section icon={Footprints} title="Step by step: how far people get" hint="Each person counted once a day for every step they really did. Some skip the free check and sign up straight away.">
               <Funnel rows={data.funnel} biggest={data.biggest_drop} />
+            </Section>
+
+            <Section icon={BookOpen} title="Paid books" tone="good"
+              hint="Every book an author paid for and started. Printer sent one back? Press Reset to start its days over, free. Only you can see or do this.">
+              <AdminPaidBooks />
             </Section>
 
             <Section icon={UserPlus} title="New sign-ups" tone="good"

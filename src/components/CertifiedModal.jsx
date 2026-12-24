@@ -84,7 +84,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
 }
 
 /** Owner, 2026-11-27: files are kept 7 days only -- said plainly on the delivery screen, where it's seen. */
-export const SEVEN_DAY_NOTICE = "SparkPrep keeps your book files for 7 days after you upload them. After that they are erased for good and can't be brought back, so save your files now. SparkPrep isn't responsible for files that weren't saved in time. In special cases, if you tell us before the 7 days are up, we may keep a file longer, at SparkPrep's choice.";
+export const SEVEN_DAY_NOTICE = "SparkPrep keeps your book files for 7 days after you upload them. A paid book's files are kept until its 14 days are up. After that they are erased for good and can't be brought back, so save your files now. SparkPrep isn't responsible for files that weren't saved in time. In special cases, if you tell us before your time is up, we may keep a file longer, at SparkPrep's choice.";
 
 function SevenDayNotice() {
   return (

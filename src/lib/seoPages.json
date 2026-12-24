@@ -26,5 +26,9 @@
   "/register": {
     "title": "Create Your Free SparkPrep Account | Legenddary's SparkPrep",
     "description": "Create a free SparkPrep account to check your book cover and interior files against KDP and IngramSpark print rules."
+  },
+  "/founders": {
+    "title": "The Founders' Wall: SparkPrep's First 100 Members",
+    "description": "The first 100 members of Legenddary SparkPrep, carved in stone in the order they joined. See the wall and claim one of the open stones."
   }
 }

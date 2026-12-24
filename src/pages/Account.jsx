@@ -199,7 +199,7 @@ export default function Account() {
             </div>
             <div className="mt-4 font-mono-spec text-[10px] tracking-widest uppercase text-neutral-400">
               {books?.subscription
-                ? `Status: ${books.subscription.status || "active"} · ${books.is_member ? `books ${money(books.book_price_cents)} each${books.founding_discount ? " · 20% off for life" : ""}` : "new book each month"}`
+                ? `Status: ${books.subscription.status || "active"} · ${books.is_member ? `books ${money(books.book_price_cents)} each${books.founder?.stone ? " · 20% off for life" : books.founding_discount ? ` · founding discount, ${books.founder.months_paid} of ${books.founder.months_needed} months to keep it for life` : ""}` : "new book each month"}`
                 : pricing.membership
                   ? `${money(pricing.membership.price_cents)}/month · then every book is ${money(pricing.membership.book_price_cents)} instead of ${money(pricing.book.price_cents)}`
                   : `${money(pricing.plans.find((p) => p.id === "book_1")?.price_cents)}/month for 1 book every month`}

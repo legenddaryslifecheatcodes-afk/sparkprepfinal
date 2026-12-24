@@ -54,6 +54,13 @@ export default function StudioHome() {
           <JoinButton />
         </div>
       )}
+      {status.badge?.founding && status.badge.number && !status.badge.wall_name && (
+        <Link to="/founders" className="st-card p-5 mb-8 flex items-center justify-between gap-4" data-testid="studio-carve">
+          <span><span className="st-serif text-xl block">Stone No. {status.badge.number} is waiting for your name</span>
+            <span className="st-muted text-sm mt-1 block">You're one of the first 100. Carve your name into the Founders' Wall.</span></span>
+          <ArrowRight className="w-5 h-5 flex-none" />
+        </Link>
+      )}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="st-eyebrow">My Book Library</div>

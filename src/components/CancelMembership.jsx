@@ -12,6 +12,8 @@ export default function CancelMembership({ books, onChange }) {
   const [busy, setBusy] = useState(false);
   const days = books.library_grace_days;
   const ends = books.subscription?.cancel_at;
+  // Three months paid: cancelling now still runs to the end of the third one, so the discount stays for life.
+  const f = books.founder?.discount ? books.founder : null, kept = !!f?.stone_at, left = f ? f.months_needed - f.months_paid : 0;
 
   const send = async (path, msg) => {
     setBusy(true);
@@ -44,7 +46,9 @@ export default function CancelMembership({ books, onChange }) {
           <li>You keep everything until the end of the month you paid for.</li>
           <li>After that, you can still open and download your Author Studio books and files for {days} days. Nothing else in the members' area will be open.</li>
           <li>Then those books and files are erased for good.</li>
-          {books.founding_discount && <li data-testid="cancel-loses-founding"><strong>You lose your founding member discount for good,</strong> even if you join again later.</li>}
+          {f && (kept
+            ? <li data-testid="cancel-keeps-founding"><strong>Your founding member discount is yours for life.</strong> You keep it, and your stone on the wall.</li>
+            : <li data-testid="cancel-loses-founding"><strong>You lose your founding member discount for good,</strong> even if you join again later. {left === 1 ? "One more paid month" : `${left} more paid months`} and it's yours for life.</li>)}
         </ul>
         <div className="flex flex-wrap gap-3 mt-4">
           <button className={BTN} disabled={busy} onClick={() => send("/membership/cancel", "Your membership is cancelled.")} data-testid="membership-cancel-go">{busy ? "Cancelling…" : "Yes, cancel"}</button>

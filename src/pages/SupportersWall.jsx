@@ -75,7 +75,7 @@ export default function SupportersWall() {
   const cents = amount === "other" ? Math.round(Number(other) * 100) || 0 : amount ?? min;
   const contribute = async (e) => {
     e.preventDefault();
-    if (cents < min) { toast.error(`Founding Supporters give ${usd(min)} or more.`); return; }
+    if (cents < min) { toast.error(`Founding Supporter contributions start at ${usd(min)}.`); return; }
     setBusy(true);
     try {
       const { data } = await api.post("/supporters/contribute", { amount_cents: cents, name, origin_url: window.location.origin });
@@ -142,12 +142,12 @@ export default function SupportersWall() {
           {wall?.left > 0 && (
             <form className="sw-form" ref={form} onSubmit={contribute} data-testid="supporter-form">
               <h2 className="sw-roman text-2xl font-bold text-center">Founding Supporter Contribution</h2>
-              <p className="mt-2 text-center text-neutral-300">{usd(min)} or more, one time. Only the first {total} people get a place.</p>
+              <p className="mt-2 text-center text-neutral-300">One time. Only the first {total} people get a place.</p>
               <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Amount">
                 {presets.map((c) => <button key={c} type="button" className={`sw-amt ${amount !== "other" && cents === c ? "on" : ""}`} aria-pressed={amount !== "other" && cents === c} onClick={() => setAmount(c)}>{usd(c)}</button>)}
                 <button type="button" className={`sw-amt ${amount === "other" ? "on" : ""}`} aria-pressed={amount === "other"} onClick={() => setAmount("other")}>Other</button>
               </div>
-              {amount === "other" && <input className="mt-3" type="number" inputMode="decimal" min={min / 100} max={wall.max_cents / 100} step="1" value={other} onChange={(e) => setOther(e.target.value)} placeholder={`Amount in dollars (${min / 100} or more)`} aria-label="Amount in dollars" autoFocus data-testid="supporter-other" />}
+              {amount === "other" && <input className="mt-3" type="number" inputMode="decimal" min={min / 100} max={wall.max_cents / 100} step="1" value={other} onChange={(e) => setOther(e.target.value)} placeholder="Amount in dollars" aria-label="Amount in dollars" autoFocus data-testid="supporter-other" />}
               <label className="block mt-5 font-semibold" htmlFor="sw-name">Name for your nameplate</label>
               <input id="sw-name" className="mt-2" value={name} maxLength={32} onChange={(e) => setName(e.target.value)} placeholder="Your name, pen name or company" autoComplete="off" data-testid="supporter-name" />
               <p className="mt-2 text-sm text-neutral-400">Everyone who visits will see this name and the date. We never show the amount. Leave it blank to stay unnamed.</p>

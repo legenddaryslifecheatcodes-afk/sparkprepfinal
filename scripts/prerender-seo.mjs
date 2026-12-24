@@ -110,7 +110,7 @@ const EXTRA = {
     h1: "Founding Supporters",
     text: [
       "Thirty people who believed in Legenddary SparkPrep early enough to help build it. Each one gets a numbered platinum nameplate on this wall for life.",
-      "A Founding Supporter contribution is a one-time payment of $500 or more. SparkPrep is a business, not a charity, so it isn't tax-deductible, and it doesn't buy a share of the company.",
+      "A Founding Supporter contribution is a one-time payment. SparkPrep is a business, not a charity, so it isn't tax-deductible, and it doesn't buy a share of the company.",
     ],
     schema: [breadcrumb("Founding Supporters", "/supporters")],
   },

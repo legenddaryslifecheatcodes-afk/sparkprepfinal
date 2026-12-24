@@ -61,7 +61,9 @@ Facts here were true when written. Before acting on a status line (deployed / br
 
 **Member library rule (2026-12-24, Trey):** members' Author Studio books and files are kept as long as they are a member. When a membership ends they can open and download them for 30 more days (nothing else in the members' area), then the hourly job erases them after re-checking Stripe; any doubt keeps the files, and a failed card is not a cancellation. Members cancel or keep their membership themselves on `/account` (`components/CancelMembership.jsx`; backend `/api/membership/cancel` and `/keep`). The rule is written in `public/privacy/index.html` section 6: change both together.
 
-**Members' green (2026-12-24, Trey):** green outlines (`--st-green` in `pages/studio/studio.css`) mark the members' area as exclusive. Everything else there stays black + platinum, no gold or tan.
+**Members' look (2026-12-24, Trey):** the members' area is the elite version of the site: brushed black + platinum, with green (`--st-green` in `pages/studio/studio.css`) only as an accent (edge light, progress tips, icons). No gold or tan.
+
+**Member badges and entrance (2026-12-24, Trey):** every member gets a numbered badge in join order (backend `book_pass/badges.py`; a number is never reused); the first 100 are platinum Founding Members (`components/MemberBadge.jsx`). The first visit to `/studio` plays `components/MemberEntrance.jsx` once (press Enter, the badge explodes and rebuilds as the page); clicking the badge replays it. "Spots left" is the real count, never a made-up one.
 
 ### Frontend map (this repo)
 - `src/App.js` — routes: `/`, `/login`, `/register`, `/pricing`, `/specs`, `/audit`, `/audit/:id/preview|report`, `/dashboard`, `/editor/:id`, `/account`, `/payment/*`, `/beta/*`, `/admin/beta`.

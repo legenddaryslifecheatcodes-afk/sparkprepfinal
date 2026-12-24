@@ -5,31 +5,42 @@ import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import { usePricing, money } from "@/lib/pricing";
 import { studioCall, fmtBytes, fmtDay } from "@/lib/studio";
+import MemberBadge from "@/components/MemberBadge";
+import MemberEntrance from "@/components/MemberEntrance";
 import StudioLayout from "./StudioLayout";
 
 export default function StudioHome() {
   const [status, setStatus] = useState(null);
   const [books, setBooks] = useState(null);
   const [open, setOpen] = useState(false);
+  const [entrance, setEntrance] = useState(false);
   const nav = useNavigate();
 
   const load = async () => {
     try {
       const [{ data: s }, { data: b }] = await Promise.all([api.get("/studio/status"), api.get("/studio/books")]);
-      setStatus(s); setBooks(b.books);
+      setStatus(s); setBooks(b.books); setEntrance(!!s.badge && !s.badge.seen);
     } catch (e) {
       toast.error(fmtErr(e.response?.data?.detail));
       setStatus({ member: false }); setBooks([]);
     }
   };
   useEffect(() => { load(); }, []);
+  const entranceDone = () => {
+    setEntrance(false);
+    if (!status.badge.seen) {
+      setStatus({ ...status, badge: { ...status.badge, seen: true } });
+      api.post("/studio/welcome-seen").catch(() => {});       // worst case it plays once more next time
+    }
+  };
 
   if (!status) return <StudioLayout member={false}><div className="st-muted py-20 text-center">Opening your studio…</div></StudioLayout>;
   if (!status.member && !books?.length) return <StudioLayout member={false}><JoinInvite /></StudioLayout>;
 
   const used = status.storage?.used_bytes || 0, quota = status.storage?.quota_bytes || 1;
   return (
-    <StudioLayout>
+    <StudioLayout badge={status.badge} onBadge={() => setEntrance(true)}>
+      {entrance && <MemberEntrance badge={status.badge} onDone={entranceDone} />}
       {!status.member && (
         <div className="st-card p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between" data-testid="studio-lapsed">
           <div>
@@ -142,7 +153,7 @@ function NewBookDialog({ onClose, onMade }) {
   };
   return (
     <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" onClick={onClose}>
-      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="st-card w-full sm:max-w-lg p-6 sm:p-8 rounded-b-none sm:rounded-[18px]" style={{ background: "#111111" }}>
+      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="st-card w-full sm:max-w-lg p-6 sm:p-8 rounded-b-none sm:rounded-[18px]">
         <div className="flex justify-between items-start">
           <div><div className="st-eyebrow">New book</div><div className="st-serif text-2xl mt-2">Start a book folder</div></div>
           <button type="button" onClick={onClose} aria-label="Close" className="st-muted"><X className="w-5 h-5" /></button>
@@ -206,12 +217,20 @@ const PERKS = [
 function JoinInvite() {
   const pricing = usePricing();
   const bookPrice = pricing?.membership?.book_price_cents, fullPrice = pricing?.book?.price_cents;
+  const [founding, setFounding] = useState(null);
+  useEffect(() => { api.get("/studio/founding").then(({ data }) => setFounding(data)).catch(() => {}); }, []);
   return (
     <div data-testid="studio-invite">
       <section className="st-card p-7 sm:p-12 text-center relative overflow-hidden">
         <div className="st-eyebrow">Your author headquarters</div>
         <h2 className="st-serif text-3xl sm:text-5xl mt-4 leading-tight">Everything your book needs,<br className="hidden sm:block" /> <span className="st-gold-text">in one studio.</span></h2>
         <p className="st-muted mt-4 max-w-xl mx-auto">Keep every book organized from the first draft to launch day. Included with the Legenddary SparkPrep membership.</p>
+        {founding?.left > 0 && (
+          <div className="mt-8 flex flex-col items-center gap-3" data-testid="founding-offer">
+            <MemberBadge badge={{ number: founding.total - founding.left + 1, founding: true }} size={150} />
+            <p className="text-[15px]">The first {founding.total} members get a numbered platinum badge. <strong className="text-[var(--st-green)]">{founding.left} left.</strong></p>
+          </div>
+        )}
         <div className="mt-8"><JoinButton big /></div>
         {bookPrice != null && fullPrice != null && (
           <p className="st-faint text-sm mt-4">Members also pay {money(bookPrice)} per book instead of {money(fullPrice)}. Cancel any time.</p>

@@ -56,7 +56,7 @@ export default function StudioTemplates() {
       ))}
       {preview && (
         <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-6" onClick={() => setPreview(null)}>
-          <div className="st-card w-full sm:max-w-2xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto" style={{ background: "#111111" }} onClick={(e) => e.stopPropagation()}>
+          <div className="st-card w-full sm:max-w-2xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between"><div className="st-serif text-2xl">{preview.title}</div><button onClick={() => setPreview(null)} aria-label="Close" className="st-muted"><X className="w-5 h-5" /></button></div>
             <pre className="whitespace-pre-wrap text-[14px] leading-7 mt-5 text-[#d6d6d6] font-sans">{preview.body}</pre>
             <div className="flex gap-2 mt-6"><button className="st-btn" onClick={() => addToBook(preview)}><FilePlus2 className="w-4 h-4" /> Use in my book</button>

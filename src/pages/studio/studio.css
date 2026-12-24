@@ -1,5 +1,5 @@
-/* Legenddary SparkPrep Author Studio: the members' area. Premium black + platinum, with a green outline that marks it as
-   members only (owner, 2026-12-24). Scoped under .studio-root
+/* Legenddary SparkPrep Author Studio: the members' area. The elite version of the site's black + platinum: brushed panels,
+   platinum edges, and green only as an accent (edge light, progress tips, icons) (owner, 2026-12-24). Scoped under .studio-root
    so nothing here can change any other page. */
 .studio-root {
   --st-bg: #000000;
@@ -9,14 +9,16 @@
   --st-line-strong: rgba(216,216,216, 0.38);
   --st-green: #34d399;
   --st-green-line: rgba(52,211,153, 0.45);
+  --st-edge: linear-gradient(135deg, rgba(52,211,153,0.95) 0%, rgba(240,240,240,0.55) 14%, rgba(216,216,216,0.16) 38%, rgba(216,216,216,0.12) 66%, rgba(240,240,240,0.4) 90%, rgba(52,211,153,0.7) 100%);
   --st-gold: #d8d8d8;
   --st-gold-hi: #ffffff;
   --st-ivory: #f4f4f4;
   --st-muted: #a6a6a6;
   --st-faint: #7a7a7a;
   background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(216,216,216, 0.10), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(216,216,216, 0.05), transparent 60%),
+    radial-gradient(1000px 520px at 88% 4%, rgba(52,211,153, 0.09), transparent 62%),
+    radial-gradient(1200px 600px at 40% -12%, rgba(216,216,216, 0.13), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 88px),
     var(--st-bg);
   color: var(--st-ivory);
   min-height: 100vh;
@@ -26,9 +28,13 @@
   font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase;
   color: var(--st-gold);
 }
+.studio-root .st-eyebrow:not(.st-member-badge)::before {
+  content: ""; display: inline-block; width: 18px; height: 2px; margin-right: 10px; vertical-align: middle;
+  background: linear-gradient(90deg, var(--st-green), transparent);
+}
 .studio-root .st-member-badge {
-  color: var(--st-green); border: 1px solid var(--st-green); border-radius: 999px; padding: 7px 14px;
-  box-shadow: 0 0 18px -4px rgba(52,211,153, 0.6);
+  color: #f4f4f4; border: 1px solid transparent; border-radius: 999px; padding: 7px 15px;
+  background: linear-gradient(180deg, #202122, #0c0c0d) padding-box, linear-gradient(100deg, var(--st-green), #e9ebed 45%, #7d8083) border-box;
 }
 .studio-root .st-muted { color: var(--st-muted); }
 .studio-root .st-faint { color: var(--st-faint); }
@@ -37,12 +43,16 @@
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .studio-root .st-card {
-  background: linear-gradient(180deg, var(--st-panel-2), var(--st-panel));
-  border: 1px solid var(--st-green-line);
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0.055) 0%, transparent 26%, transparent 72%, rgba(255,255,255,0.03) 100%) padding-box,
+    linear-gradient(180deg, #1a1b1c, #0b0b0c) padding-box,
+    var(--st-edge) border-box;
+  border: 1px solid transparent;
   border-radius: 18px;
-  box-shadow: 0 0 22px -8px rgba(52,211,153, 0.35), 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.07) inset, 0 30px 70px -34px #000, -14px -14px 44px -34px rgba(52,211,153,0.6);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.studio-root a.st-card:hover, .studio-root button.st-card:hover { border-color: var(--st-green); box-shadow: 0 0 28px -6px rgba(52,211,153, 0.55); }
+.studio-root a.st-card:hover, .studio-root button.st-card:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 34px 70px -30px #000, 0 0 34px -10px rgba(52,211,153,0.55); }
 .studio-root .st-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--st-green), transparent); }
 .studio-root .st-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -69,15 +79,15 @@
 .studio-root .st-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
 .studio-root .st-bar > span {
   display: block; height: 100%; border-radius: 999px;
-  background: linear-gradient(90deg, #8a8a8a, var(--st-gold), var(--st-gold-hi));
-  box-shadow: 0 0 14px rgba(216,216,216, 0.45); transition: width .6s ease;
+  background: linear-gradient(90deg, #7d8083, #e6e8ea calc(100% - 26px), var(--st-green));
+  box-shadow: 0 0 14px rgba(52,211,153, 0.4); transition: width .6s ease;
 }
-.studio-root .st-bar.st-bar-ivory > span { background: linear-gradient(90deg, #6f6f6f, #d8d8d8); box-shadow: none; }
+.studio-root .st-bar.st-bar-ivory > span { background: linear-gradient(90deg, #5f6265, #c9cccf calc(100% - 26px), var(--st-green)); box-shadow: none; }
 .studio-root .st-tab {
   white-space: nowrap; padding: 9px 16px; border-radius: 999px; font-size: 13.5px; color: var(--st-muted);
   border: 1px solid transparent;
 }
-.studio-root .st-tab.st-tab-on { color: #111111; background: linear-gradient(180deg, #ffffff, #b8b8b8); border: 2px solid var(--st-green); padding: 8px 15px; }
+.studio-root .st-tab.st-tab-on { color: #111111; background: linear-gradient(180deg, #ffffff, #b8b8b8); box-shadow: inset 0 -3px 0 var(--st-green); }
 .studio-root .st-tab:not(.st-tab-on):hover { color: var(--st-ivory); border-color: var(--st-line); }
 .studio-root .st-check {
   width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--st-line-strong); flex: none;
@@ -87,7 +97,7 @@
 .studio-root .st-pill { font-size: 11px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--st-line); color: var(--st-muted); }
 .studio-root .st-pill-gold { color: var(--st-gold-hi); border-color: var(--st-line-strong); background: rgba(216,216,216, 0.08); }
 .studio-root .st-ring { --p: 0; width: 132px; height: 132px; border-radius: 50%;
-  background: conic-gradient(var(--st-gold) calc(var(--p) * 1%), rgba(255, 255, 255, 0.06) 0);
+  background: conic-gradient(#8d9195 0, #f2f3f4 calc(var(--p) * .8%), var(--st-green) calc(var(--p) * 1%), rgba(255, 255, 255, 0.06) 0);
   display: grid; place-items: center; }
 .studio-root .st-ring > div { width: 108px; height: 108px; border-radius: 50%; background: var(--st-panel); display: grid; place-items: center; }
 .studio-root .st-article p { color: #d6d6d6; line-height: 1.8; font-size: 17px; margin: 0 0 18px; }
@@ -97,3 +107,6 @@
 .studio-root .st-article li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 8px; height: 8px; transform: rotate(45deg); background: var(--st-gold); }
 .studio-root .st-scroll-x { overflow-x: auto; scrollbar-width: none; }
 .studio-root .st-scroll-x::-webkit-scrollbar { display: none; }
+.studio-root .st-member-badge svg, .studio-root .st-card > svg { color: var(--st-green); }
+.studio-root .st-btn:hover { box-shadow: 0 0 0 1px var(--st-green), 0 12px 34px -10px rgba(52,211,153, 0.75); }
+.studio-root .st-check[data-on="true"] { box-shadow: 0 0 0 1.5px var(--st-green); }

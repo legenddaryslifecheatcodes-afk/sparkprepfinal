@@ -73,12 +73,13 @@ export default function SupportersWall() {
 
   const min = wall?.min_cents, presets = min ? [min, min * 2, min * 5] : [];
   const cents = amount === "other" ? Math.round(Number(other) * 100) || 0 : amount ?? min;
+  const place = cents >= min;                             // smaller gifts are welcome, but only this much gets a nameplate
   const contribute = async (e) => {
     e.preventDefault();
-    if (cents < min) { toast.error(`Founding Supporter contributions start at ${usd(min)}.`); return; }
+    if (cents < wall.gift_min_cents) { toast.error("Please enter an amount."); return; }
     setBusy(true);
     try {
-      const { data } = await api.post("/supporters/contribute", { amount_cents: cents, name, origin_url: window.location.origin });
+      const { data } = await api.post("/supporters/contribute", { amount_cents: cents, name: place ? name : "", origin_url: window.location.origin });
       window.location.href = data.checkout_url;
     } catch (err) { toast.error(fmtErr(err.response?.data?.detail)); setBusy(false); }
   };
@@ -111,7 +112,7 @@ export default function SupportersWall() {
             <p className="max-w-xl mx-auto text-lg leading-relaxed text-neutral-200">Thirty people who believed in Legenddary SparkPrep early enough to help build it. Their names stay here for life.</p>
             {wall && <p className="mt-4 font-semibold text-emerald-300" data-testid="supporters-left">{wall.left > 0 ? `${wall.left} of ${total} places are open.` : `All ${total} places are taken. Thank you.`}</p>}
             {waiting && <p className="mt-6 text-neutral-200" role="status">{waiting === "slow" ? "Your payment is taking longer than usual to confirm. If you paid, your nameplate will appear here by itself." : "Confirming your payment…"}</p>}
-            {mine && <p className="mt-6 text-lg font-semibold" role="status" data-testid="supporter-thanks">Thank you. You are Founding Supporter No. {mine.number}.</p>}
+            {mine && <p className="mt-6 text-lg font-semibold" role="status" data-testid="supporter-thanks">{mine.number ? `Thank you. You are Founding Supporter No. ${mine.number}.` : "Thank you. Your contribution is truly appreciated."}</p>}
             {!mine && !waiting && wall?.left > 0 && <button type="button" onClick={toForm} className="btn-spark mt-7 px-8 py-4 font-semibold rounded" data-testid="supporter-start">Become a Founding Supporter</button>}
             {failed && !wall && <p className="mt-6 text-sm">The names couldn't load. Please refresh the page.</p>}
           </header>
@@ -147,11 +148,15 @@ export default function SupportersWall() {
                 {presets.map((c) => <button key={c} type="button" className={`sw-amt ${amount !== "other" && cents === c ? "on" : ""}`} aria-pressed={amount !== "other" && cents === c} onClick={() => setAmount(c)}>{usd(c)}</button>)}
                 <button type="button" className={`sw-amt ${amount === "other" ? "on" : ""}`} aria-pressed={amount === "other"} onClick={() => setAmount("other")}>Other</button>
               </div>
-              {amount === "other" && <input className="mt-3" type="number" inputMode="decimal" min={min / 100} max={wall.max_cents / 100} step="1" value={other} onChange={(e) => setOther(e.target.value)} placeholder="Amount in dollars" aria-label="Amount in dollars" autoFocus data-testid="supporter-other" />}
+              {amount === "other" && <input className="mt-3" type="number" inputMode="decimal" min={wall.gift_min_cents / 100} max={wall.max_cents / 100} step="1" value={other} onChange={(e) => setOther(e.target.value)} placeholder="Amount in dollars" aria-label="Amount in dollars" autoFocus aria-describedby="sw-other-note" data-testid="supporter-other" />}
+              {amount === "other" && <p id="sw-other-note" className="mt-3 text-sm leading-relaxed text-neutral-300" data-testid="supporter-other-note">All donations are accepted and appreciated. But to receive a place on this rare wall, with limited availability, where your name will be etched into history, the minimum supporting donation is {usd(min)}.</p>}
+              {(place || !cents) && <>
               <label className="block mt-5 font-semibold" htmlFor="sw-name">Name for your nameplate</label>
               <input id="sw-name" className="mt-2" value={name} maxLength={32} onChange={(e) => setName(e.target.value)} placeholder="Your name, pen name or company" autoComplete="off" data-testid="supporter-name" />
               <p className="mt-2 text-sm text-neutral-400">Everyone who visits will see this name and the date. We never show the amount. Leave it blank to stay unnamed.</p>
-              <button type="submit" disabled={busy} className="btn-spark w-full mt-6 py-4 font-semibold rounded disabled:opacity-50" data-testid="supporter-pay">{busy ? "Opening checkout…" : cents >= min ? `Contribute ${usd(cents)}` : "Contribute"}</button>
+              </>}
+              {!place && cents > 0 && <p className="mt-4 text-sm font-semibold" data-testid="supporter-no-place">{usd(cents)} is a gift without a place on the wall.</p>}
+              <button type="submit" disabled={busy} className="btn-spark w-full mt-6 py-4 font-semibold rounded disabled:opacity-50" data-testid="supporter-pay">{busy ? "Opening checkout…" : cents > 0 ? `Contribute ${usd(cents)}` : "Contribute"}</button>
               <p className="mt-4 text-sm text-neutral-400">Your money helps build and run SparkPrep. SparkPrep is a business, not a charity, so this isn't tax-deductible, and it doesn't buy a share of the company.</p>
             </form>
           )}

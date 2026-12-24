@@ -30,5 +30,9 @@
   "/founders": {
     "title": "The Founders' Wall: SparkPrep's First 100 Members",
     "description": "The first 100 members of Legenddary SparkPrep, carved in stone in the order they joined. See the wall and claim one of the open stones."
+  },
+  "/ebook-check": {
+    "title": "Free EPUB Checker and Fixer for Your Ebook | SparkPrep",
+    "description": "Upload your EPUB and see what's wrong in plain English. SparkPrep fixes what it safely can and gives you the repaired ebook. Free, with no sign-up."
   }
 }

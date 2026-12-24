@@ -98,6 +98,20 @@ const EXTRA = {
     ],
     schema: [breadcrumb("Pricing", "/pricing")],
   },
+  "/ebook-check": {
+    h1: "Free ebook check and fix",
+    text: [
+      "Upload your EPUB. SparkPrep finds what's broken, fixes what it safely can, and gives you the repaired file. No sign-up, no card.",
+      "It uses EPUBCheck, the official free checker the ebook industry uses, before and after the fixes. You get a plain list of what changed and anything only you can fix. Your words are never changed.",
+      "It repairs missing tables of contents, broken pages, special characters that stop a page from opening, links that go nowhere, file names that don't match, old formatting, and missing title, author or language details.",
+      "What is an EPUB file? It's the standard file for ebooks. Word, Google Docs and most book programs can save one. A PDF is for printing, so it's a different file.",
+      "Your ebook is not kept. It is erased as soon as the check is done.",
+    ],
+    schema: [
+      { "@type": "WebApplication", name: "SparkPrep Ebook Check and Fix", url: SITE + "/ebook-check", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      breadcrumb("Free ebook check and fix", "/ebook-check"),
+    ],
+  },
   "/founders": {
     h1: "The Founders' Wall",
     text: [
@@ -117,6 +131,7 @@ const NAV = [
   link("/cover-studio", "Cover Studio: free book cover maker"),
   link("/interior-studio", "Interior Studio: free book formatting tool"),
   link("/audit", "Print Failure Audit"),
+  link("/ebook-check", "Free ebook (EPUB) check and fix"),
   link("/kdp-cover-calculator/", "KDP cover size calculator"),
   link("/book-spine-width-calculator/", "Book spine width calculator"),
   link("/", "Legenddary SparkPrep home"),

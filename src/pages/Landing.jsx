@@ -479,6 +479,7 @@ export default function Landing() {
           <a href="/automated-publishing-production-system/" className="hover:text-white">What is an A.P.P.S.?</a>
           <a href="/apps-vs-traditional-publishing-software/" className="hover:text-white">A.P.P.S. vs traditional software</a>
           <Link to="/pricing" className="hover:text-white">Pricing</Link>
+          <Link to="/ebook-check" className="hover:text-white">Free Ebook Check</Link>
           <Link to="/founders" className="hover:text-white">The Founders' Wall</Link>
           <Link to="/specs" className="hover:text-white">Printer specs</Link>
           <a href="/evolution-of-self-publishing/" className="hover:text-white">The evolution of self-publishing</a>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Check, Download, FileCheck2, Loader2, Lock, TriangleAlert, Upload, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Download, FileCheck2, Loader2, Lock, TriangleAlert, Upload, Wrench } from "lucide-react";
 import { api, fmtErr } from "@/lib/api";
 import Nav from "@/components/Nav";
 
@@ -81,12 +81,17 @@ export default function EbookCheck() {
   return (
     <div className="min-h-screen bg-black text-white">
       <Nav />
-      <main className="max-w-4xl mx-auto px-5 sm:px-8 pt-16 md:pt-20 pb-24">
-        <h1 className="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1]" data-testid="ebook-title">
-          Free ebook check and fix
+      <main className="pb-24">
+        <div className="relative overflow-hidden border-b border-neutral-800 bg-[radial-gradient(ellipse_at_top,#2b2d30_0%,#0b0b0c_45%,#000_75%)]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-14 md:pt-20 pb-14 md:pb-20 text-center">
+        <h1 data-testid="ebook-title">
+          <span className="block text-base md:text-xl font-bold text-neutral-300">Free ebook check and fix</span>
+          <span className="block mt-3 font-display font-black text-[2.7rem] sm:text-6xl md:text-7xl tracking-tight leading-[0.98] bg-gradient-to-b from-white via-neutral-100 to-neutral-400 bg-clip-text text-transparent pb-2">
+            Fix your ebook.<br />Free. No strings.
+          </span>
         </h1>
-        <p className="mt-5 text-lg md:text-xl text-neutral-300 max-w-2xl leading-relaxed">
-          Upload your EPUB. We find what's broken, fix what we safely can, and give you the repaired file. No sign-up, no card.
+        <p className="mt-5 text-lg md:text-2xl text-neutral-200 max-w-2xl mx-auto leading-relaxed">
+          Upload your EPUB. We find what's broken, fix what we safely can, and hand you back the repaired file.
         </p>
 
         <input ref={picker} type="file" accept=".epub,application/epub+zip" className="hidden" data-testid="ebook-input"
@@ -95,7 +100,7 @@ export default function EbookCheck() {
           onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
           onDrop={(e) => { e.preventDefault(); setOver(false); choose(e.dataTransfer.files?.[0]); }}
           data-next-step={report || busy ? undefined : "Upload your ebook"} data-testid="ebook-upload"
-          className={`mt-10 w-full border-2 border-dashed px-6 py-12 text-center transition-colors ${over ? "border-white bg-white/10" : "border-neutral-600 hover:border-white hover:bg-white/5"}`}>
+          className={`mt-10 w-full max-w-3xl mx-auto block border-2 border-dashed bg-black/60 px-6 py-12 md:py-14 text-center transition-colors ${over ? "border-white bg-white/10" : "border-neutral-600 hover:border-white hover:bg-white/5"}`}>
           {busy === "check" ? (
             <span role="status">
               <Loader2 className="w-9 h-9 mx-auto animate-spin" />
@@ -110,11 +115,16 @@ export default function EbookCheck() {
             </>
           )}
         </button>
-        <p className="mt-3 flex items-start gap-2 text-sm text-neutral-400">
-          <Lock className="w-4 h-4 mt-0.5 shrink-0" /> We don't keep your ebook. It's erased as soon as the check is done.
-        </p>
-        {error && <p role="alert" className="mt-6 border border-red-500/60 bg-red-500/10 px-4 py-4 text-base text-red-100" data-testid="ebook-error">{error}</p>}
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-7 gap-y-3 text-base text-neutral-200">
+          {["No sign-up", "No card", "No email", "We never change your words"].map((t) => <li key={t} className="flex items-center gap-2"><Check className="w-4 h-4 shrink-0" /> {t}</li>)}
+          <li className="flex items-center gap-2"><Lock className="w-4 h-4 shrink-0" /> We don't keep your ebook</li>
+        </ul>
+        {error && <p role="alert" className="mt-6 max-w-3xl mx-auto text-left border border-red-500/60 bg-red-500/10 px-4 py-4 text-base text-red-100" data-testid="ebook-error">{error}</p>}
 
+        </div>
+        </div>
+
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
         {report && busy !== "check" && (
           <section ref={result} className="mt-12 scroll-mt-36" data-testid="ebook-report">
             <div className="border border-neutral-600 bg-gradient-to-b from-neutral-900 to-black p-6 md:p-9">
@@ -181,28 +191,74 @@ export default function EbookCheck() {
           </section>
         )}
 
-        <section className="mt-16 grid md:grid-cols-3 gap-8 border-t border-neutral-800 pt-12">
-          {[["1. Upload", "Pick your EPUB. That's the ebook file you send to Amazon, Apple, Kobo and other stores."],
-            ["2. We check and fix it", "We use EPUBCheck, the official free checker the ebook industry uses, before and after our fixes."],
-            ["3. Download it", "Get the repaired file, plus a plain list of what changed and anything only you can fix."]].map(([h, t]) => (
-            <div key={h}><h2 className="font-display font-bold text-xl">{h}</h2><p className="mt-2 text-neutral-300 leading-relaxed">{t}</p></div>
-          ))}
+        <section className="mt-16 md:mt-24" data-testid="ebook-proof">
+          <h2 className="font-display font-black text-4xl md:text-5xl leading-tight">From broken to passing.</h2>
+          <p className="mt-3 text-lg text-neutral-300 max-w-2xl">We broke an ebook on purpose, then ran it through this page. This is what came back.</p>
+          <div className="mt-8 grid md:grid-cols-[1fr_auto_1fr] gap-5 items-stretch">
+            <div className="border border-neutral-700 p-7">
+              <p className="text-neutral-400">Before</p>
+              <p className="mt-1 font-display font-black text-6xl md:text-7xl">12</p>
+              <p className="mt-1 text-xl">errors</p>
+              <ul className="mt-5 space-y-2 text-neutral-300">
+                <li>A page that wouldn't open</li><li>A link that went nowhere</li><li>No table of contents</li><li>No language set</li>
+              </ul>
+            </div>
+            <ArrowRight className="hidden md:block w-10 h-10 self-center text-neutral-400" />
+            <div className="border border-white bg-gradient-to-b from-white to-neutral-300 text-black p-7">
+              <p className="text-neutral-700">After</p>
+              <p className="mt-1 font-display font-black text-6xl md:text-7xl">0</p>
+              <p className="mt-1 text-xl">errors</p>
+              <ul className="mt-5 space-y-2 text-neutral-800">
+                <li>Every page opens</li><li>The link opens the right chapter</li><li>A contents page readers can tap</li><li>Language added</li>
+              </ul>
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-neutral-400">Errors counted by EPUBCheck, the official ebook checker, before and after. Some ebooks need things only you have, like a missing picture. We'll tell you exactly what.</p>
         </section>
 
-        <section className="mt-14 space-y-7 max-w-2xl">
+        <section className="mt-16 md:mt-24">
+          <h2 className="font-display font-black text-4xl md:text-5xl leading-tight">What we fix for you</h2>
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-800 border border-neutral-800">
+            {[["Pages that won't open", "Broken code can stop a whole chapter. We put it back together, word for word."],
+              ["A missing table of contents", "Readers expect to tap a chapter and go. We build it from your chapter titles."],
+              ["Links that go nowhere", "If the right chapter is there, we point the link at it."],
+              ["Files that don't match", "Wrong names and wrong labels inside the ebook, straightened out."],
+              ["Old formatting", "Styles stores no longer allow, rewritten to look the same."],
+              ["Missing book details", "No title, author or language? Type it in and we'll add it."]].map(([h, t]) => (
+              <div key={h} className="bg-black p-6"><h3 className="font-display font-bold text-xl">{h}</h3><p className="mt-2 text-neutral-300 leading-relaxed">{t}</p></div>
+            ))}
+          </div>
+          <button type="button" disabled={!!busy} onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); picker.current.click(); }} data-testid="ebook-upload-2"
+            className="btn-gold mt-9 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-5 font-display font-black text-xl"><Upload className="w-6 h-6" /> Check my ebook free</button>
+        </section>
+
+        <section className="mt-16 md:mt-24 border-t border-neutral-800 pt-12">
+          <h2 className="font-display font-black text-3xl md:text-4xl">Don't have an EPUB yet?</h2>
+          <p className="mt-3 text-lg text-neutral-300">It's the standard ebook file. Here's how to save one.</p>
+          <dl className="mt-7 grid md:grid-cols-3 gap-8">
+            {[["Google Docs", "Open your book. Click File, then Download, then EPUB Publication."],
+              ["Word", "Put your Word file in Google Drive, open it with Google Docs, then do the same thing."],
+              ["Apple Pages", "Open your book. Click File, then Export To, then EPUB."]].map(([h, t]) => (
+              <div key={h}><dt className="font-display font-bold text-xl">{h}</dt><dd className="mt-2 text-neutral-300 leading-relaxed">{t}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="mt-16 md:mt-24 space-y-7 max-w-2xl">
           <h2 className="font-display font-black text-3xl">Quick answers</h2>
-          <div><h3 className="font-bold text-lg">What is an EPUB file?</h3><p className="mt-1 text-neutral-300 leading-relaxed">It's the standard file for ebooks. Google Docs, Apple Pages, LibreOffice and most book programs can save one. Word can't on its own, but you can open your Word file in Google Docs and save it from there. A PDF is for printing, so it's a different file.</p></div>
+          <div><h3 className="font-bold text-lg">How do you check it?</h3><p className="mt-1 text-neutral-300 leading-relaxed">We use EPUBCheck, the official free checker the ebook industry uses. We run it before our fixes and again after, so you know it worked.</p></div>
           <div><h3 className="font-bold text-lg">Will stores accept my ebook if it passes?</h3><p className="mt-1 text-neutral-300 leading-relaxed">Passing means the file follows the ebook rules, which clears up the file errors stores send books back for. Each store still makes its own decision and looks at other things too, like your cover and what's in the book.</p></div>
-          <div><h3 className="font-bold text-lg">Is it really free?</h3><p className="mt-1 text-neutral-300 leading-relaxed">Yes. The check, the fix and the download are free, with no account.</p></div>
+          <div><h3 className="font-bold text-lg">Is it really free?</h3><p className="mt-1 text-neutral-300 leading-relaxed">Yes, all of it. The check, the fix and the download. No account, no card, no email, and nothing to buy afterward. We made it so more authors get to know SparkPrep.</p></div>
         </section>
 
         <section className="mt-16 border border-neutral-700 p-7 md:p-9 flex flex-col md:flex-row md:items-center gap-6 justify-between">
           <div>
-            <h2 className="font-display font-black text-2xl md:text-3xl flex items-center gap-3"><BookOpen className="w-7 h-7 shrink-0" /> Printing it too?</h2>
-            <p className="mt-2 text-neutral-300 max-w-lg">Printers have different rules than ebook stores. Check your cover and inside pages before you order a copy.</p>
+            <h2 className="font-display font-black text-2xl md:text-3xl flex items-center gap-3"><BookOpen className="w-7 h-7 shrink-0" /> Want it in print too?</h2>
+            <p className="mt-2 text-neutral-300 max-w-lg">Paperback or hardcover, printers have their own rules. When you're ready, we can check your cover and inside pages before you order a copy.</p>
           </div>
           <Link to="/audit" className="shrink-0 text-center bg-[#FFE033] text-black font-bold px-7 py-4 hover:brightness-110" data-testid="ebook-print-check">Check my print book</Link>
         </section>
+        </div>
       </main>
     </div>
   );

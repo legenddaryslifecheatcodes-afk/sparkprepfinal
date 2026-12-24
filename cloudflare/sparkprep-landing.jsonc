@@ -1,0 +1,11 @@
+{
+  // See cloudflare/README.md
+  "name": "sparkprep-landing",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../out/sparkprep-landing",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -26,3 +26,4 @@ yarn-error.log*
 .env
 .claude/
 .wrangler/
+out/

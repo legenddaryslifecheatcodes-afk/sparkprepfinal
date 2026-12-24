@@ -1,4 +1,0 @@
-# The website is hosted on Netlify. It is built and checked by GitHub Actions, which uploads the finished pages.
-# Page forwarding rules live in public/_redirects.
-[build]
-  publish = "build"

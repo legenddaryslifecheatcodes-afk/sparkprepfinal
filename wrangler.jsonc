@@ -5,6 +5,7 @@
   "name": "sparkprepfinal",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
+  "previews": {}, // lets every draft on GitHub get its own test address
   "build": { "command": "node scripts/finish-cloudflare-copy.mjs" },
   "assets": {
     "directory": "./build",

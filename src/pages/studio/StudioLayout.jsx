@@ -1,6 +1,7 @@
 import { NavLink, Link } from "react-router-dom";
 import { Crown, LibraryBig, LayoutTemplate, BookOpenText } from "lucide-react";
 import Nav from "@/components/Nav";
+import MemberBadge from "@/components/MemberBadge";
 import "./studio.css";
 
 const TABS = [
@@ -10,12 +11,18 @@ const TABS = [
 ];
 
 // The shell every Author Studio page sits in: the site nav, then the Studio's own premium header and tabs.
-export default function StudioLayout({ children, member = true }) {
+export default function StudioLayout({ children, member = true, badge = null, onBadge }) {
   return (
     <div className="studio-root">
       <Nav dark />
-      <header className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6">
-        <Link to="/studio" className="inline-flex items-center gap-2 st-eyebrow" data-testid="studio-home-link">
+      <header className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6 relative">
+        {badge && (
+          <button type="button" onClick={onBadge} title="Play my entrance again" aria-label="My member badge. Play my entrance again"
+                  className="absolute right-3 sm:right-6 top-6 sm:top-9 rounded-full hover:scale-105 transition-transform drop-shadow-[0_0_18px_rgba(52,211,153,0.4)]" data-testid="studio-badge">
+            <MemberBadge badge={badge} className="w-[76px] h-[76px] sm:w-[150px] sm:h-[150px]" />
+          </button>
+        )}
+        <Link to="/studio" className="inline-flex items-center gap-2 st-eyebrow st-member-badge" data-testid="studio-home-link">
           <Crown className="w-3.5 h-3.5" /> Members only
         </Link>
         <h1 className="st-serif text-[34px] sm:text-5xl font-semibold mt-3 leading-[1.05]">

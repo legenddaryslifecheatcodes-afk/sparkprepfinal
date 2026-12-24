@@ -79,7 +79,7 @@ function Article({ slug }) {
             if (blk.list) return <ul key={i}>{blk.list.map((li, j) => <li key={j}>{li}</li>)}</ul>;
             if (blk.tip) return (
               <div key={i} className="st-card p-5 my-7 flex gap-3" style={{ borderColor: "var(--st-line-strong)" }}>
-                <Lightbulb className="w-5 h-5 text-[var(--st-gold)] flex-none mt-0.5" /><div className="text-[15.5px] leading-relaxed text-[#e9e2d0]">{blk.tip}</div>
+                <Lightbulb className="w-5 h-5 text-[var(--st-gold)] flex-none mt-0.5" /><div className="text-[15.5px] leading-relaxed text-[#e4e4e4]">{blk.tip}</div>
               </div>
             );
             return <p key={i}>{blk.p}</p>;

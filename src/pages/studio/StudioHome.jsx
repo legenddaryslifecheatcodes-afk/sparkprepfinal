@@ -5,39 +5,61 @@ import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import { usePricing, money } from "@/lib/pricing";
 import { studioCall, fmtBytes, fmtDay } from "@/lib/studio";
+import FoundingOffer from "@/components/FoundingOffer";
+import MemberEntrance from "@/components/MemberEntrance";
 import StudioLayout from "./StudioLayout";
 
 export default function StudioHome() {
   const [status, setStatus] = useState(null);
   const [books, setBooks] = useState(null);
   const [open, setOpen] = useState(false);
+  const [entrance, setEntrance] = useState(false);
   const nav = useNavigate();
 
   const load = async () => {
     try {
       const [{ data: s }, { data: b }] = await Promise.all([api.get("/studio/status"), api.get("/studio/books")]);
-      setStatus(s); setBooks(b.books);
+      setStatus(s); setBooks(b.books); setEntrance(!!s.badge && !s.badge.seen);
     } catch (e) {
       toast.error(fmtErr(e.response?.data?.detail));
       setStatus({ member: false }); setBooks([]);
     }
   };
   useEffect(() => { load(); }, []);
+  const entranceDone = () => {
+    setEntrance(false);
+    if (!status.badge.seen) {
+      setStatus({ ...status, badge: { ...status.badge, seen: true } });
+      api.post("/studio/welcome-seen").catch(() => {});       // worst case it plays once more next time
+    }
+  };
 
   if (!status) return <StudioLayout member={false}><div className="st-muted py-20 text-center">Opening your studio…</div></StudioLayout>;
   if (!status.member && !books?.length) return <StudioLayout member={false}><JoinInvite /></StudioLayout>;
 
   const used = status.storage?.used_bytes || 0, quota = status.storage?.quota_bytes || 1;
   return (
-    <StudioLayout>
+    <StudioLayout badge={status.badge} onBadge={() => setEntrance(true)}>
+      {entrance && <MemberEntrance badge={status.badge} onDone={entranceDone} />}
       {!status.member && (
         <div className="st-card p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between" data-testid="studio-lapsed">
           <div>
             <div className="st-serif text-lg">Your membership has ended</div>
-            <p className="st-muted text-sm mt-1">Your books and files are safe. You can open and download them any time. Rejoin to keep working on them.</p>
+            <p className="st-muted text-sm mt-1" data-testid="studio-erase-date">
+              {status.erase_at
+                ? <>You can open and download your books and files until <strong className="text-[var(--st-ivory)]">{fmtDay(status.erase_at)}</strong>. After that they are erased for good. Rejoin before then to keep everything.</>
+                : "You can open and download your books and files. Rejoin to keep working on them."}
+            </p>
           </div>
           <JoinButton />
         </div>
+      )}
+      {status.badge?.founding && status.badge.number && !status.badge.wall_name && (
+        <Link to="/founders" className="st-card p-5 mb-8 flex items-center justify-between gap-4" data-testid="studio-carve">
+          <span><span className="st-serif text-xl block">Stone No. {status.badge.number} is waiting for your name</span>
+            <span className="st-muted text-sm mt-1 block">You're one of the first 100. Carve your name into the Founders' Wall.</span></span>
+          <ArrowRight className="w-5 h-5 flex-none" />
+        </Link>
       )}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -138,7 +160,7 @@ function NewBookDialog({ onClose, onMade }) {
   };
   return (
     <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" onClick={onClose}>
-      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="st-card w-full sm:max-w-lg p-6 sm:p-8 rounded-b-none sm:rounded-[18px]" style={{ background: "#14110d" }}>
+      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="st-card w-full sm:max-w-lg p-6 sm:p-8 rounded-b-none sm:rounded-[18px]">
         <div className="flex justify-between items-start">
           <div><div className="st-eyebrow">New book</div><div className="st-serif text-2xl mt-2">Start a book folder</div></div>
           <button type="button" onClick={onClose} aria-label="Close" className="st-muted"><X className="w-5 h-5" /></button>
@@ -170,7 +192,7 @@ function NewBookDialog({ onClose, onMade }) {
 function JoinButton({ big }) {
   const pricing = usePricing();
   const [busy, setBusy] = useState(false);
-  const price = pricing?.membership?.price_cents;
+  const price = pricing?.founding?.left > 0 ? pricing.founding.price_cents : pricing?.membership?.price_cents;
   const join = async () => {
     setBusy(true);
     try {
@@ -189,7 +211,7 @@ function JoinButton({ big }) {
 }
 
 const PERKS = [
-  [FolderOpen, "A folder for every book", "Drafts, covers, inside pages, research, publishing info and final versions, kept safe online."],
+  [FolderOpen, "A folder for every book", "Drafts, covers, inside pages, ideas, pictures, publishing info and final versions, kept as long as you are a member."],
   [History, "Version history", "Every upload is saved as its own version. Go back to an earlier draft any time."],
   [Target, "Word goals and streaks", "Daily and weekly goals, words written, chapters done and a writing streak."],
   [Gauge, "Two kinds of progress", "Writing progress and publishing progress, side by side, so you always know how close you are."],
@@ -202,14 +224,16 @@ const PERKS = [
 function JoinInvite() {
   const pricing = usePricing();
   const bookPrice = pricing?.membership?.book_price_cents, fullPrice = pricing?.book?.price_cents;
+  const founding = pricing?.founding?.left > 0 ? pricing.founding : null;
   return (
     <div data-testid="studio-invite">
       <section className="st-card p-7 sm:p-12 text-center relative overflow-hidden">
         <div className="st-eyebrow">Your author headquarters</div>
         <h2 className="st-serif text-3xl sm:text-5xl mt-4 leading-tight">Everything your book needs,<br className="hidden sm:block" /> <span className="st-gold-text">in one studio.</span></h2>
         <p className="st-muted mt-4 max-w-xl mx-auto">Keep every book organized from the first draft to launch day. Included with the Legenddary SparkPrep membership.</p>
+        {founding && <FoundingOffer founding={founding} big className="mt-8 max-w-xl mx-auto" />}
         <div className="mt-8"><JoinButton big /></div>
-        {bookPrice != null && fullPrice != null && (
+        {!founding && bookPrice != null && fullPrice != null && (
           <p className="st-faint text-sm mt-4">Members also pay {money(bookPrice)} per book instead of {money(fullPrice)}. Cancel any time.</p>
         )}
       </section>
@@ -222,7 +246,7 @@ function JoinInvite() {
           </div>
         ))}
       </section>
-      <p className="st-faint text-xs mt-6 flex items-center gap-2 justify-center"><Check className="w-3.5 h-3.5" /> If you ever leave, your files stay yours to download.</p>
+      <p className="st-faint text-xs mt-6 flex items-center gap-2 justify-center"><Check className="w-3.5 h-3.5" /> Your files are kept as long as you are a member. If you cancel, you have 30 days to download them.</p>
     </div>
   );
 }

@@ -33,6 +33,7 @@ const CoverStudio = lazy(() => import("@/pages/CoverStudio"));
 const InteriorStudio = lazy(() => import("@/pages/InteriorStudio"));
 // Legenddary SparkPrep Author Studio (members' workspace, 2026-11-25)
 const FoundersWall = lazy(() => import("@/pages/FoundersWall"));
+const SupportersWall = lazy(() => import("@/pages/SupportersWall"));
 const StudioHome = lazy(() => import("@/pages/studio/StudioHome"));
 const StudioBook = lazy(() => import("@/pages/studio/StudioBook"));
 const StudioTemplates = lazy(() => import("@/pages/studio/StudioTemplates"));
@@ -105,6 +106,7 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/founders" element={<Suspense fallback={<div className="min-h-screen bg-black" />}><FoundersWall /></Suspense>} />
+          <Route path="/supporters" element={<Suspense fallback={<div className="min-h-screen bg-black" />}><SupportersWall /></Suspense>} />
           <Route path="/specs" element={<SpecLibrary />} />
           <Route path="/cover-studio" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening Cover Studio…</div>}><CoverStudio /></Suspense>} />
           <Route path="/interior-studio" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening Interior Studio…</div>}><InteriorStudio /></Suspense>} />

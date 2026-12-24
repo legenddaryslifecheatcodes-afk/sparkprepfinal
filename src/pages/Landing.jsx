@@ -480,6 +480,7 @@ export default function Landing() {
           <a href="/apps-vs-traditional-publishing-software/" className="hover:text-white">A.P.P.S. vs traditional software</a>
           <Link to="/pricing" className="hover:text-white">Pricing</Link>
           <Link to="/founders" className="hover:text-white">The Founders' Wall</Link>
+          <Link to="/supporters" className="hover:text-white">Founding Supporters</Link>
           <Link to="/specs" className="hover:text-white">Printer specs</Link>
           <a href="/evolution-of-self-publishing/" className="hover:text-white">The evolution of self-publishing</a>
           <a href="/glossary/" className="hover:text-white">Glossary</a>

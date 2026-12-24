@@ -1,0 +1,70 @@
+/* Founding Supporters (owner, 2026-12-24): 30 mirror-polished platinum nameplates on black marble. Meant to feel a class above
+   the Founders' Wall. Scoped under .sw so nothing here can change any other page. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap');
+
+.sw { --plat: linear-gradient(135deg, #fdfdfd 0%, #b4b9be 18%, #f3f5f6 34%, #8f959b 52%, #eceef0 68%, #a6abb0 84%, #ffffff 100%); background: #000; color: #f4f4f4; min-height: 100vh; overflow-x: clip; }
+.sw-roman { font-family: 'Cinzel', 'Fraunces', Georgia, serif; }
+
+.sw-hall {
+  position: relative; max-width: 1240px; margin: 0 auto; padding: 66px 70px 76px;
+  background: radial-gradient(900px 620px at 50% 0, rgba(255,255,255,.17), transparent 70%), linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55)), #050505 url('./supporters-marble.webp') center top / 1100px;
+  border: 1px solid transparent; box-shadow: 0 0 0 1px #000, 0 0 90px -20px rgba(255,255,255,.35), 0 60px 120px -30px #000;
+}
+/* a double platinum frame with cut corners */
+.sw-hall::before, .sw-hall::after { content: ""; position: absolute; pointer-events: none; border: 2px solid; border-image: var(--plat) 1; }
+.sw-hall::before { inset: 14px; }
+.sw-hall::after { inset: 22px; border-width: 1px; opacity: .55; }
+
+.sw-head { text-align: center; position: relative; z-index: 1; }
+.sw-crest { display: block; margin: 0 auto 26px; filter: drop-shadow(0 0 26px rgba(255,255,255,.35)); }
+.sw-title { font-weight: 900; font-size: clamp(27px, 5.4vw, 68px); line-height: 1.06; letter-spacing: .05em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 8%, #c9cdd1 42%, #7f858b 58%, #f0f2f3 84%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 5px #000); }
+.sw-rule { display: flex; align-items: center; gap: 14px; justify-content: center; margin: 22px auto; max-width: 420px; }
+.sw-rule::before, .sw-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #e4e7ea); }
+.sw-rule::after { transform: scaleX(-1); }
+.sw-rule i { width: 9px; height: 9px; background: var(--plat); transform: rotate(45deg); box-shadow: 0 0 14px rgba(52,211,153,.9); }
+
+.sw-plates { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 54px; }
+.sw-plate { position: relative; min-height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 18px 26px; border-radius: 4px; scroll-margin: 40vh; overflow: hidden; }
+/* an open place: dark glass, waiting */
+.sw-plate.open { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(0,0,0,.45) 45%); box-shadow: 0 0 0 1px rgba(226,230,233,.32), 0 14px 26px -12px #000; backdrop-filter: blur(1.5px); }
+.sw-plate.open .sw-num { font-size: 30px; color: #c9cdd1; opacity: .6; }
+.sw-plate.next { box-shadow: 0 0 0 1px #34d399, 0 0 30px -6px rgba(52,211,153,.7); }
+.sw-plate.next .sw-num { opacity: 1; }
+.sw-plate.next button { color: #9ff0cd; font-weight: 600; font-size: 14px; }
+.sw-plate.next button::after { content: ""; position: absolute; inset: 0; }
+/* a taken place: solid polished platinum, letters engraved into it */
+.sw-plate.set {
+  color: #15171a;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.03) 1px 3px), linear-gradient(118deg, #f8f9fa 0%, #c3c7cb 20%, #eff1f2 38%, #a5aaaf 58%, #e2e5e7 76%, #b4b9bd 100%);
+  box-shadow: 0 0 0 1px #fff inset, 0 0 0 4px rgba(0,0,0,.16) inset, 0 0 0 5px rgba(255,255,255,.7) inset, 0 18px 34px -12px #000, 0 0 34px -12px rgba(255,255,255,.6);
+}
+.sw-plate.set::before { content: "\2022"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #5c6268; text-shadow: 0 1px 0 #fff; }
+.sw-plate.set::after { content: "\2022"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #5c6268; text-shadow: 0 1px 0 #fff; }
+.sw-num { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; }
+.set .sw-num { color: #4b5157; }
+.sw-name { font-weight: 900; font-size: 23px; line-height: 1.14; letter-spacing: .03em; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 -1px 0 rgba(0,0,0,.35); }
+.sw-name.long { font-size: 18px; }
+.sw-name.quiet { font-weight: 500; font-size: 17px; text-transform: none; }
+.sw-date { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #3b4045; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+.sw-plate.mine { outline: 2px solid #34d399; outline-offset: 4px; }
+.sw-edit { position: absolute; right: 8px; top: 5px; font-size: 11px; text-decoration: underline; color: #23272b; }
+
+/* The engraving: a line of light crosses the plate and leaves the name behind it, then the plate catches the light. */
+.sw-beam, .sw-glint { display: none; }
+.engrave .sw-name, .engrave .sw-date { animation: sw-write 2.6s linear .5s both; }
+.engrave .sw-date { animation-duration: 1.3s; animation-delay: 3s; }
+.engrave .sw-beam { display: block; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: #fff; box-shadow: 0 0 12px 3px #fff, 0 0 40px 12px rgba(52,211,153,.75); animation: sw-beam 2.6s linear .5s both; }
+.engrave .sw-glint { display: block; position: absolute; inset: -20% auto -20% 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent); animation: sw-glint 1.1s ease-in-out 4.3s both; }
+@keyframes sw-write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+@keyframes sw-beam { 0% { left: 6%; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { left: 94%; opacity: 0; } }
+@keyframes sw-glint { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(300%) skewX(-18deg); } }
+
+.sw-form { position: relative; z-index: 1; max-width: 640px; margin: 58px auto 0; padding: 32px; background: rgba(0,0,0,.8); border: 1px solid; border-image: var(--plat) 1; }
+.sw-amt { flex: 1; min-width: 104px; padding: 13px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; font-weight: 600; font-size: 17px; }
+.sw-amt.on { background: linear-gradient(180deg, #fff, #b8bcc0); color: #111; border-color: #fff; }
+.sw-form input { width: 100%; background: #000; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: 13px 15px; color: #fff; }
+
+@media (max-width: 959px) { .sw-hall { padding: 54px 34px 56px; } .sw-plates { grid-template-columns: repeat(2, 1fr); gap: 14px; } .sw-hall::before { inset: 8px; } .sw-hall::after { inset: 14px; } }
+@media (max-width: 599px) { .sw-hall { padding: 44px 24px 46px; } .sw-plates { grid-template-columns: 1fr; } .sw-plate { min-height: 112px; } .sw-plate.open:not(.next) { min-height: 58px; padding: 8px; } .sw-plate.open:not(.next) .sw-num { font-size: 21px; } .sw-form { padding: 22px 16px; } }
+@media (prefers-reduced-motion: reduce) { .engrave .sw-name, .engrave .sw-date { animation: none; } .engrave .sw-beam, .engrave .sw-glint { display: none; } }

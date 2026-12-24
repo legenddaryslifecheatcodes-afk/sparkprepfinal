@@ -192,6 +192,7 @@ export default function FoundersWall() {
           <div className="fw-stones">{stones}</div>
           <div className="fw-floor" />
         </div>
+        <p className="text-center mt-10 text-neutral-400">See also our <Link to="/supporters" className="underline text-neutral-200">Founding Supporters</Link>, the 30 people who helped build SparkPrep.</p>
       </main>
     </div>
   );

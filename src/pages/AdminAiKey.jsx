@@ -43,7 +43,7 @@ export default function AdminAiKey() {
           </label>
           <input id="ai-key" type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)}
             className="mt-2 w-full bg-transparent border border-neutral-600 px-3 py-4 text-base text-white focus:outline-none focus:border-white" />
-          <button type="submit" disabled={busy || !key.trim()} data-next-step="Click to save"
+          <button type="submit" disabled={busy || !key.trim()} data-next-step={key.trim() ? "Click to save" : undefined}
             className="mt-4 w-full btn-gold px-5 py-4 font-semibold text-base disabled:opacity-50">
             {busy ? "Testing your key…" : "Save"}
           </button>

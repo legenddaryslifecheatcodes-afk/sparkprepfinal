@@ -111,6 +111,7 @@ const NAV = [
   link("/audit", "Print Failure Audit"),
   link("/kdp-cover-calculator/", "KDP cover size calculator"),
   link("/book-spine-width-calculator/", "Book spine width calculator"),
+  link("/", "Legenddary SparkPrep home"),
   link("/specs", "Print specs library"),
   link("/pricing", "Pricing"),
   link("/tools/", "All free tools for authors"),

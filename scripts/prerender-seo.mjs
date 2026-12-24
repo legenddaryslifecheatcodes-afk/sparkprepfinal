@@ -104,7 +104,7 @@ const EXTRA = {
       "Upload your EPUB. SparkPrep finds what's broken, fixes what it safely can, and gives you the repaired file. No sign-up, no card.",
       "It uses EPUBCheck, the official free checker the ebook industry uses, before and after the fixes. You get a plain list of what changed and anything only you can fix. Your words are never changed.",
       "It repairs missing tables of contents, broken pages, special characters that stop a page from opening, links that go nowhere, file names that don't match, old formatting, and missing title, author or language details.",
-      "What is an EPUB file? It's the standard file for ebooks. Word, Google Docs and most book programs can save one. A PDF is for printing, so it's a different file.",
+      "What is an EPUB file? It's the standard file for ebooks. Google Docs, Apple Pages, LibreOffice and most book programs can save one. Word can't on its own, but you can open your Word file in Google Docs and save it from there. A PDF is for printing, so it's a different file.",
       "Your ebook is not kept. It is erased as soon as the check is done.",
     ],
     schema: [

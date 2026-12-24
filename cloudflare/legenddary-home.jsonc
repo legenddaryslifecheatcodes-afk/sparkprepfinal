@@ -1,0 +1,11 @@
+{
+  // See cloudflare/README.md
+  "name": "legenddary-home",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../out/legenddary-home",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,19 @@
+# The smaller Legenddary sites on Cloudflare
+
+Cloudflare builds each one from the branch `sparkprep-logo-and-ai-gating`, only when its own files change.
+The main SparkPrep site uses `wrangler.jsonc` in the project root instead.
+
+| Cloudflare name | Address | Files |
+| --- | --- | --- |
+| sparkprep-landing | sparkpreplanding.legenddary.com | content/landing-sites/ (generated into sites/landing) |
+| sparkprep-landing-fix | sparkpreplandingfix.legenddary.com | content/landing-sites/ |
+| sparkprep-landing-covers | sparkpreplandingcovers.legenddary.com | content/landing-sites/ |
+| sparkprep-landing-errors | sparkpreplandingerrors.legenddary.com | content/landing-sites/ |
+| sparkprep-landing-new-author | sparkpreplandingnewauthor.legenddary.com | content/landing-sites/ |
+| legenddary-home | www.legenddary.com | legenddary-home/ |
+| legenddary-shop | shop.legenddary.com | legenddary-shop/ |
+
+Build: `node scripts/build-cloudflare-site.mjs <name>`. Publish: `npx wrangler deploy --config cloudflare/<name>.jsonc`.
+
+The shop's cart emails each order. That email address is not in GitHub (this project is public): it is the build
+variable `ORDER_EMAIL` on the legenddary-shop Worker. The build stops if it is missing.

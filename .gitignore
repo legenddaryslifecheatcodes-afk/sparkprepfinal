@@ -25,3 +25,5 @@ yarn-error.log*
 # local dev config / tooling state
 .env
 .claude/
+.wrangler/
+out/

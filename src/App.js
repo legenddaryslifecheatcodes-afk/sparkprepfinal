@@ -26,6 +26,7 @@ import AdminBeta from "@/pages/AdminBeta";
 import AdminTraffic from "@/pages/AdminTraffic";
 import AdminInsights from "@/pages/AdminInsights";
 import AdminEmail from "@/pages/AdminEmail";
+import AdminAiKey from "@/pages/AdminAiKey";
 import OwnerReset from "@/pages/OwnerReset";
 
 // The Cover Studio carries its own drawing engine, so it loads only when someone opens it.
@@ -118,6 +119,7 @@ export default function App() {
           <Route path="/admin/beta" element={<AdminOnly><AdminBeta /></AdminOnly>} />
           <Route path="/admin/traffic" element={<AdminOnly><AdminTraffic /></AdminOnly>} />
           <Route path="/admin/insights" element={<AdminOnly><AdminInsights /></AdminOnly>} />
+          <Route path="/admin/ai-key" element={<AdminOnly><AdminAiKey /></AdminOnly>} />
           <Route path="/admin/email" element={<AdminOnly><AdminEmail /></AdminOnly>} />
           <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
           <Route path="/editor/:id" element={<Protected><Editor /></Protected>} />

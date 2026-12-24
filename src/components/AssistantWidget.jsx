@@ -1,27 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { useAgent } from "agents/react";
-import { useAgentChat } from "@cloudflare/ai-chat/react";
 import { useAuth } from "@/context/AuthContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import { api, fmtErr } from "@/lib/api";
 
-const ASSISTANT_HOST = process.env.REACT_APP_ASSISTANT_URL;
+// Answers come from our own server: POST /api/assistant (backend assistant.py). Nothing is saved there, so the chat
+// is kept in this browser tab and the last few messages are sent along with each question.
+const CHAT_KEY = "sp_assistant_chat";
+const SORRY = "I'm having trouble answering right now. Please try again in a minute, or email support@legenddary.com.";
 
-function getSessionId(userId) {
-  if (userId) return `user-${userId}`;
-  const key = "sp_assistant_session";
-  let id = localStorage.getItem(key);
-  if (!id) {
-    id = `anon-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
-    localStorage.setItem(key, id);
-  }
-  return id;
-}
-
-function messageText(message) {
-  return (message.parts || [])
-    .filter((p) => p.type === "text")
-    .map((p) => p.text)
-    .join("");
+function savedChat(who) {
+  try {
+    const c = JSON.parse(sessionStorage.getItem(CHAT_KEY));
+    return c && c.who === who ? c.messages : [];
+  } catch { return []; }
 }
 
 // The assistant's mascot -- the owner's own character art (a friendly robot in a
@@ -56,34 +47,52 @@ function TypingDots() {
 
 function AssistantPanel({ onClose }) {
   const { user } = useAuth();
-  const sessionId = getSessionId(user?.id);
-  const agent = useAgent({ agent: "SparkPrepChat", name: sessionId, host: ASSISTANT_HOST });
-  const { messages, sendMessage, status } = useAgentChat({ agent });
+  const who = user?.id || "guest";
+  const [messages, setMessages] = useState(() => savedChat(who));
+  const [busy, setBusy] = useState(false);
   const [input, setInput] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const bottomRef = useRef(null);
-  const busy = status === "streaming" || status === "submitted";
-  const waitingForFirstToken = busy && !messageText(messages[messages.length - 1] || {});
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, busy]);
+
+  useEffect(() => { setMessages(savedChat(who)); }, [who]);
 
   // A visible clock while waiting is the other half of "don't look frozen" -- past a few
   // seconds, a bare spinner starts to feel indistinguishable from a hang; a moving number
   // proves the page is alive and actually still working, not stalled.
   useEffect(() => {
-    if (!waitingForFirstToken) { setElapsed(0); return undefined; }
+    if (!busy) { setElapsed(0); return undefined; }
     const t0 = Date.now();
     const id = setInterval(() => setElapsed(Math.floor((Date.now() - t0) / 1000)), 1000);
     return () => clearInterval(id);
-  }, [waitingForFirstToken]);
+  }, [busy]);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!input.trim() || busy) return;
-    sendMessage({ text: input.trim() });
+    const text = input.trim();
+    if (!text || busy) return;
+    const asked = [...messages, { role: "user", text }];
+    const show = (list) => {
+      setMessages(list);
+      try { sessionStorage.setItem(CHAT_KEY, JSON.stringify({ who, messages: list.slice(-60) })); } catch { /* private mode */ }
+    };
+    show(asked);
     setInput("");
+    setBusy(true);
+    try {
+      const { data } = await api.post("/assistant", {
+        messages: asked.filter((m) => !m.problem).slice(-16).map(({ role, text: t }) => ({ role, text: t })),
+      }, { timeout: 90000 });
+      show([...asked, { role: "assistant", text: data.reply }]);
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      show([...asked, { role: "assistant", problem: true, text: detail ? fmtErr(detail) : SORRY }]);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -104,23 +113,18 @@ function AssistantPanel({ onClose }) {
             Ask me anything about uploading, compliance checks, Auto-Fix, or your export — I know how SparkPrep works.
           </div>
         )}
-        {messages.map((m, i) => {
-          const isLast = i === messages.length - 1;
-          const text = messageText(m);
-          return (
-            <div key={m.id} className={m.role === "user" ? "text-right" : "text-left"}>
-              <div
-                className={`inline-block px-3 py-2 rounded-lg max-w-[85%] whitespace-pre-wrap text-left ${
-                  m.role === "user" ? "bg-[#D8D8D8] text-black" : "bg-neutral-900 text-neutral-100"
-                }`}
-              >
-                {text || (m.role === "assistant" && isLast && busy ? <TypingDots /> : "")}
-              </div>
+        {messages.map((m, i) => (
+          <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
+            <div
+              className={`inline-block px-3 py-2 rounded-lg max-w-[85%] whitespace-pre-wrap text-left ${
+                m.role === "user" ? "bg-[#D8D8D8] text-black" : "bg-neutral-900 text-neutral-100"
+              }`}
+            >
+              {m.text}
             </div>
-          );
-        })}
-        {/* covers the gap before the assistant's own (empty) message even exists yet */}
-        {waitingForFirstToken && messages[messages.length - 1]?.role !== "assistant" && (
+          </div>
+        ))}
+        {busy && (
           <div className="text-left">
             <div className="inline-block px-3 py-2 rounded-lg bg-neutral-900 text-neutral-100 flex items-center gap-2">
               <TypingDots />
@@ -193,8 +197,6 @@ export default function AssistantWidget() {
     try { localStorage.setItem(HINT_SEEN_KEY, "1"); } catch { /* private mode -- just won't persist, harmless */ }
   };
 
-  if (!ASSISTANT_HOST) return null;
-
   return (
     <>
       <style>{BOLT_CSS}</style>
@@ -204,7 +206,7 @@ export default function AssistantWidget() {
           fallback={
             <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[92vw] bg-black border border-[#D8D8D8] rounded-xl shadow-2xl p-4 text-sm text-neutral-300">
               The assistant is temporarily unavailable. Try again in a bit, or email{" "}
-              <a href="mailto:legenddaryslifecheatcodes@gmail.com" className="text-[#D8D8D8] underline">
+              <a href="mailto:support@legenddary.com" className="text-[#D8D8D8] underline">
                 support
               </a>
               .

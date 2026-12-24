@@ -59,6 +59,10 @@ Facts here were true when written. Before acting on a status line (deployed / br
 
 **Owner's reset (2026-12-24):** no fixed long guarantee; when a printer sends a paid book back, the owner starts its 14 days over for free with the "Reset 14 days" button in the "Paid books" list on `/admin/insights` (`components/AdminPaidBooks.jsx`; backend `GET /api/admin/books`, `POST /api/admin/books/reset`, owner only). It works even after the days ran out, stays locked to the same book, and is recorded on the credit (`resets`). Uploads stay unlimited on purpose: one purchase is locked to one book.
 
+**Member library rule (2026-12-24, Trey):** members' Author Studio books and files are kept as long as they are a member. When a membership ends they can open and download them for 30 more days (nothing else in the members' area), then the hourly job erases them after re-checking Stripe; any doubt keeps the files, and a failed card is not a cancellation. Members cancel or keep their membership themselves on `/account` (`components/CancelMembership.jsx`; backend `/api/membership/cancel` and `/keep`). The rule is written in `public/privacy/index.html` section 6: change both together.
+
+**Members' green (2026-12-24, Trey):** green outlines (`--st-green` in `pages/studio/studio.css`) mark the members' area as exclusive. Everything else there stays black + platinum, no gold or tan.
+
 ### Frontend map (this repo)
 - `src/App.js` — routes: `/`, `/login`, `/register`, `/pricing`, `/specs`, `/audit`, `/audit/:id/preview|report`, `/dashboard`, `/editor/:id`, `/account`, `/payment/*`, `/beta/*`, `/admin/beta`.
 - `src/pages/Editor.jsx` + `components/StepGuide.jsx` — the guided editor (Book details → Upload → Fix → Final check → Export & certify; one glowing button for the next action; "Next:" pop-up after every step; "Re-scan my book" always visible).

@@ -15,7 +15,7 @@ export default function StudioLayout({ children, member = true }) {
     <div className="studio-root">
       <Nav dark />
       <header className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6">
-        <Link to="/studio" className="inline-flex items-center gap-2 st-eyebrow" data-testid="studio-home-link">
+        <Link to="/studio" className="inline-flex items-center gap-2 st-eyebrow st-member-badge" data-testid="studio-home-link">
           <Crown className="w-3.5 h-3.5" /> Members only
         </Link>
         <h1 className="st-serif text-[34px] sm:text-5xl font-semibold mt-3 leading-[1.05]">

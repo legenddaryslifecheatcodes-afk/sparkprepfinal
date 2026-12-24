@@ -1,4 +1,5 @@
-/* Legenddary SparkPrep Author Studio: the members' area. Premium black + platinum, scoped under .studio-root
+/* Legenddary SparkPrep Author Studio: the members' area. Premium black + platinum, with a green outline that marks it as
+   members only (owner, 2026-12-24). Scoped under .studio-root
    so nothing here can change any other page. */
 .studio-root {
   --st-bg: #000000;
@@ -6,6 +7,8 @@
   --st-panel-2: #161616;
   --st-line: rgba(216,216,216, 0.16);
   --st-line-strong: rgba(216,216,216, 0.38);
+  --st-green: #34d399;
+  --st-green-line: rgba(52,211,153, 0.45);
   --st-gold: #d8d8d8;
   --st-gold-hi: #ffffff;
   --st-ivory: #f4f4f4;
@@ -23,6 +26,10 @@
   font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase;
   color: var(--st-gold);
 }
+.studio-root .st-member-badge {
+  color: var(--st-green); border: 1px solid var(--st-green); border-radius: 999px; padding: 7px 14px;
+  box-shadow: 0 0 18px -4px rgba(52,211,153, 0.6);
+}
 .studio-root .st-muted { color: var(--st-muted); }
 .studio-root .st-faint { color: var(--st-faint); }
 .studio-root .st-gold-text {
@@ -31,12 +38,12 @@
 }
 .studio-root .st-card {
   background: linear-gradient(180deg, var(--st-panel-2), var(--st-panel));
-  border: 1px solid var(--st-line);
+  border: 1px solid var(--st-green-line);
   border-radius: 18px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 22px -8px rgba(52,211,153, 0.35), 0 24px 60px -30px rgba(0, 0, 0, 0.8);
 }
-.studio-root a.st-card:hover, .studio-root button.st-card:hover { border-color: var(--st-line-strong); }
-.studio-root .st-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--st-line-strong), transparent); }
+.studio-root a.st-card:hover, .studio-root button.st-card:hover { border-color: var(--st-green); box-shadow: 0 0 28px -6px rgba(52,211,153, 0.55); }
+.studio-root .st-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--st-green), transparent); }
 .studio-root .st-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: 14px;
@@ -65,12 +72,12 @@
   background: linear-gradient(90deg, #8a8a8a, var(--st-gold), var(--st-gold-hi));
   box-shadow: 0 0 14px rgba(216,216,216, 0.45); transition: width .6s ease;
 }
-.studio-root .st-bar.st-bar-ivory > span { background: linear-gradient(90deg, #8f8776, #e9e2d0); box-shadow: none; }
+.studio-root .st-bar.st-bar-ivory > span { background: linear-gradient(90deg, #6f6f6f, #d8d8d8); box-shadow: none; }
 .studio-root .st-tab {
   white-space: nowrap; padding: 9px 16px; border-radius: 999px; font-size: 13.5px; color: var(--st-muted);
   border: 1px solid transparent;
 }
-.studio-root .st-tab.st-tab-on { color: #111111; background: linear-gradient(180deg, #ffffff, #b8b8b8); }
+.studio-root .st-tab.st-tab-on { color: #111111; background: linear-gradient(180deg, #ffffff, #b8b8b8); border: 2px solid var(--st-green); padding: 8px 15px; }
 .studio-root .st-tab:not(.st-tab-on):hover { color: var(--st-ivory); border-color: var(--st-line); }
 .studio-root .st-check {
   width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--st-line-strong); flex: none;

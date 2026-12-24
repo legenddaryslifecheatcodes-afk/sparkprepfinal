@@ -41,7 +41,7 @@ export default function StudioBook() {
           <div className="st-card px-5 py-4"><Progress label="Publishing" value={b.publishing_progress} /></div>
         </div>
       </section>
-      {!canEdit && <p className="st-card p-4 mt-6 text-sm st-muted">Your membership has ended, so this book is read-only. Your files can still be downloaded.</p>}
+      {!canEdit && <p className="st-card p-4 mt-6 text-sm st-muted">Your membership has ended, so this book is read-only.{meta.erase_at ? ` You can download your files until ${fmtDay(meta.erase_at)}. After that they are erased for good.` : " Your files can still be downloaded."}</p>}
       <div className="mt-7 flex gap-2 st-scroll-x" role="tablist">
         {TABS.map(([k, label]) => (
           <button key={k} role="tab" className={`st-tab ${tab === k ? "st-tab-on" : ""}`} onClick={() => setTab(k)} data-testid={`book-tab-${k}`}>{label}</button>
@@ -63,7 +63,7 @@ export default function StudioBook() {
 // ---------------------------------------------------------------- overview: the readiness dashboard
 const STEP_TAB = { manuscript: "writing", editing: "checklist", cover: "checklist", interior: "checklist", details: "checklist", inspection: "checklist", submit: "checklist" };
 
-function Overview({ b, go }) {
+function Overview({ b, go, canEdit }) {
   const next = b.next_step;
   const left = daysUntil(b.launch_date);
   return (
@@ -78,6 +78,21 @@ function Overview({ b, go }) {
             {next && <button className="st-btn mt-4" onClick={() => go(STEP_TAB[next.key])} data-next-step="Click for next step">Work on this <span aria-hidden>→</span></button>}
           </div>
         </div>
+        {canEdit && b.step_help?.length > 0 && (
+          <div className="mt-6" data-testid="step-help">
+            <div className="st-eyebrow">Help for this step</div>
+            <ul className="mt-3 space-y-2">
+              {b.step_help.map((a) => (
+                <li key={a.slug}>
+                  <Link to={`/studio/library/${a.slug}`} className="flex items-start gap-2.5 text-sm hover:underline">
+                    <FileText className="w-4 h-4 mt-0.5 flex-none text-[var(--st-gold)]" />
+                    <span>{a.title}{a.minutes ? <span className="st-faint"> · {a.minutes} min read</span> : null}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="st-rule my-6" />
         <ol className="space-y-3">
           {b.readiness.map((s) => (
@@ -148,7 +163,7 @@ function Writing({ b, setB, canEdit, id }) {
         <div className="flex items-end gap-1.5 h-28 mt-8" aria-label="Words per day, last 14 days">
           {b.words.last_14_days.map((d) => (
             <div key={d.day} className="flex-1 h-full flex flex-col justify-end items-center gap-1" title={`${fmtDay(d.day)}: ${d.words} words`}>
-              <div className="w-full rounded-t-md" style={{ height: `${Math.max(3, (100 * Math.max(0, d.words)) / max)}%`, background: d.words > 0 ? "linear-gradient(180deg,#f3dc8c,#b8922a)" : "rgba(255,255,255,0.06)" }} />
+              <div className="w-full rounded-t-md" style={{ height: `${Math.max(3, (100 * Math.max(0, d.words)) / max)}%`, background: d.words > 0 ? "linear-gradient(180deg,#ffffff,#8a8a8a)" : "rgba(255,255,255,0.06)" }} />
             </div>
           ))}
         </div>

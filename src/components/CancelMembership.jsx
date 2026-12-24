@@ -1,0 +1,56 @@
+import { useState } from "react";
+import { api, fmtErr } from "@/lib/api";
+import { fmtDay } from "@/lib/studio";
+import { toast } from "sonner";
+
+const BTN = "inline-block border border-[#d8d8d8] px-5 py-2 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-white hover:text-black transition-colors disabled:opacity-50";
+
+/** The member's own cancel button. The month already paid for keeps working; the Author Studio files stay
+ * downloadable for `library_grace_days` after that (owner's rule, 2026-12-24). */
+export default function CancelMembership({ books, onChange }) {
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const days = books.library_grace_days;
+  const ends = books.subscription?.cancel_at;
+
+  const send = async (path, msg) => {
+    setBusy(true);
+    try {
+      const { data } = await api.post(path);
+      onChange({ ...books, subscription: { ...books.subscription, cancel_at: data.cancel_at } });
+      setAsking(false);
+      toast.success(msg);
+    } catch (e) {
+      toast.error(fmtErr(e.response?.data?.detail));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (ends) {
+    return (
+      <div className="mt-6 text-sm" data-testid="membership-ending">
+        <p>Your membership ends <strong>{fmtDay(ends)}</strong>. You won't be charged again. After that you have {days} days to download your Author Studio files.</p>
+        <button className={`${BTN} mt-4`} disabled={busy} onClick={() => send("/membership/keep", "Your membership will keep going.")} data-testid="membership-keep">Keep my membership</button>
+      </div>
+    );
+  }
+  if (asking) {
+    return (
+      <div className="mt-6 text-sm" data-testid="membership-cancel-confirm">
+        <p className="font-semibold">Cancel your membership?</p>
+        <ul className="list-disc pl-5 mt-2 space-y-1">
+          <li>You won't be charged again.</li>
+          <li>You keep everything until the end of the month you paid for.</li>
+          <li>After that, you can still open and download your Author Studio books and files for {days} days. Nothing else in the members' area will be open.</li>
+          <li>Then those books and files are erased for good.</li>
+        </ul>
+        <div className="flex flex-wrap gap-3 mt-4">
+          <button className={BTN} disabled={busy} onClick={() => send("/membership/cancel", "Your membership is cancelled.")} data-testid="membership-cancel-go">{busy ? "Cancelling…" : "Yes, cancel"}</button>
+          <button className={BTN} disabled={busy} onClick={() => setAsking(false)}>Never mind</button>
+        </div>
+      </div>
+    );
+  }
+  return <button className="mt-6 text-sm underline block" onClick={() => setAsking(true)} data-testid="membership-cancel">Cancel membership</button>;
+}

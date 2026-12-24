@@ -106,6 +106,14 @@ const EXTRA = {
     ],
     schema: [breadcrumb("The Founders' Wall", "/founders")],
   },
+  "/supporters": {
+    h1: "Founding Supporters",
+    text: [
+      "Thirty people who believed in Legenddary SparkPrep early enough to help build it. Each one gets a numbered platinum nameplate on this wall for life.",
+      "A Founding Supporter contribution is a one-time payment. SparkPrep is a business, not a charity, so it isn't tax-deductible, and it doesn't buy a share of the company.",
+    ],
+    schema: [breadcrumb("Founding Supporters", "/supporters")],
+  },
   "/register": {
     h1: "Create your free Legenddary SparkPrep account",
     text: ["An account keeps your books, covers and inside pages in one place. Making an account is free. You only pay when you want a book fixed and exported."],
@@ -123,6 +131,7 @@ const NAV = [
   link("/specs", "Print specs library"),
   link("/pricing", "Pricing"),
   link("/founders", "The Founders' Wall"),
+  link("/supporters", "Founding Supporters"),
   link("/tools/", "All free tools for authors"),
   link("/guides/", "Guides: fix a rejected book"),
   link("/guides/what-is-preflight-first-time-authors/", "What is preflight? For first-time authors"),

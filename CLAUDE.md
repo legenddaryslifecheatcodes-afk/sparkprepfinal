@@ -65,6 +65,8 @@ Facts here were true when written. Before acting on a status line (deployed / br
 
 **Member badges and entrance (2026-12-24, Trey):** every member gets a numbered badge in join order (backend `book_pass/badges.py`; a number is never reused); the first 100 are platinum Founding Members (`components/MemberBadge.jsx`). The first visit to `/studio` plays `components/MemberEntrance.jsx` once (press Enter, the badge explodes and rebuilds as the page); clicking the badge replays it. "Spots left" is the real count, never a made-up one.
 
+**Founding members' 20% off (2026-12-24, Trey):** the first 100 members get 20% off everything on SparkPrep (membership, books, both audits) for as long as they stay members. Cancelling ends it for good, even if they rejoin; a failed card only pauses it. `FOUNDING_PERCENT_OFF` in backend `book_pass/config.py`; `/api/pricing` returns each visitor's own prices plus a `founding` block; shown by `components/FoundingOffer.jsx`. Say "on SparkPrep", not "everything Legenddary", until other Legenddary products honor it.
+
 ### Frontend map (this repo)
 - `src/App.js` — routes: `/`, `/login`, `/register`, `/pricing`, `/specs`, `/audit`, `/audit/:id/preview|report`, `/dashboard`, `/editor/:id`, `/account`, `/payment/*`, `/beta/*`, `/admin/beta`.
 - `src/pages/Editor.jsx` + `components/StepGuide.jsx` — the guided editor (Book details → Upload → Fix → Final check → Export & certify; one glowing button for the next action; "Next:" pop-up after every step; "Re-scan my book" always visible).

@@ -199,7 +199,7 @@ export default function Account() {
             </div>
             <div className="mt-4 font-mono-spec text-[10px] tracking-widest uppercase text-neutral-400">
               {books?.subscription
-                ? `Status: ${books.subscription.status || "active"} · ${books.is_member ? `books ${money(pricing.membership?.book_price_cents)} each` : "new book each month"}`
+                ? `Status: ${books.subscription.status || "active"} · ${books.is_member ? `books ${money(books.book_price_cents)} each${books.founding_discount ? " · 20% off for life" : ""}` : "new book each month"}`
                 : pricing.membership
                   ? `${money(pricing.membership.price_cents)}/month · then every book is ${money(pricing.membership.book_price_cents)} instead of ${money(pricing.book.price_cents)}`
                   : `${money(pricing.plans.find((p) => p.id === "book_1")?.price_cents)}/month for 1 book every month`}
@@ -207,7 +207,7 @@ export default function Account() {
             {hasMembership && books.library_grace_days && <CancelMembership books={books} onChange={setBooks} />}
             {!hasSubscription && pricing.membership && (
               <Link to="/pricing" className="mt-6 inline-block border border-[#d8d8d8] px-5 py-2 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-white hover:text-black transition-colors btn-industrial" data-testid="account-become-member">
-                Become A Member — {money(pricing.membership.price_cents)}/mo
+                Become A Member — {money(pricing.founding?.left > 0 ? pricing.founding.price_cents : pricing.membership.price_cents)}/mo
               </Link>
             )}
           </div>

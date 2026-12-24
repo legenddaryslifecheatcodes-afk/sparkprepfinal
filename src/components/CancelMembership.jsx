@@ -44,6 +44,7 @@ export default function CancelMembership({ books, onChange }) {
           <li>You keep everything until the end of the month you paid for.</li>
           <li>After that, you can still open and download your Author Studio books and files for {days} days. Nothing else in the members' area will be open.</li>
           <li>Then those books and files are erased for good.</li>
+          {books.founding_discount && <li data-testid="cancel-loses-founding"><strong>You lose your founding member discount for good,</strong> even if you join again later.</li>}
         </ul>
         <div className="flex flex-wrap gap-3 mt-4">
           <button className={BTN} disabled={busy} onClick={() => send("/membership/cancel", "Your membership is cancelled.")} data-testid="membership-cancel-go">{busy ? "Cancelling…" : "Yes, cancel"}</button>

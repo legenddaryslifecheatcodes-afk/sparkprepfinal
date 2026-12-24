@@ -5,7 +5,7 @@ import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import { usePricing, money } from "@/lib/pricing";
 import { studioCall, fmtBytes, fmtDay } from "@/lib/studio";
-import MemberBadge from "@/components/MemberBadge";
+import FoundingOffer from "@/components/FoundingOffer";
 import MemberEntrance from "@/components/MemberEntrance";
 import StudioLayout from "./StudioLayout";
 
@@ -185,7 +185,7 @@ function NewBookDialog({ onClose, onMade }) {
 function JoinButton({ big }) {
   const pricing = usePricing();
   const [busy, setBusy] = useState(false);
-  const price = pricing?.membership?.price_cents;
+  const price = pricing?.founding?.left > 0 ? pricing.founding.price_cents : pricing?.membership?.price_cents;
   const join = async () => {
     setBusy(true);
     try {
@@ -217,22 +217,16 @@ const PERKS = [
 function JoinInvite() {
   const pricing = usePricing();
   const bookPrice = pricing?.membership?.book_price_cents, fullPrice = pricing?.book?.price_cents;
-  const [founding, setFounding] = useState(null);
-  useEffect(() => { api.get("/studio/founding").then(({ data }) => setFounding(data)).catch(() => {}); }, []);
+  const founding = pricing?.founding?.left > 0 ? pricing.founding : null;
   return (
     <div data-testid="studio-invite">
       <section className="st-card p-7 sm:p-12 text-center relative overflow-hidden">
         <div className="st-eyebrow">Your author headquarters</div>
         <h2 className="st-serif text-3xl sm:text-5xl mt-4 leading-tight">Everything your book needs,<br className="hidden sm:block" /> <span className="st-gold-text">in one studio.</span></h2>
         <p className="st-muted mt-4 max-w-xl mx-auto">Keep every book organized from the first draft to launch day. Included with the Legenddary SparkPrep membership.</p>
-        {founding?.left > 0 && (
-          <div className="mt-8 flex flex-col items-center gap-3" data-testid="founding-offer">
-            <MemberBadge badge={{ number: founding.total - founding.left + 1, founding: true }} size={150} />
-            <p className="text-[15px]">The first {founding.total} members get a numbered platinum badge. <strong className="text-[var(--st-green)]">{founding.left} left.</strong></p>
-          </div>
-        )}
+        {founding && <FoundingOffer founding={founding} big className="mt-8 max-w-xl mx-auto" />}
         <div className="mt-8"><JoinButton big /></div>
-        {bookPrice != null && fullPrice != null && (
+        {!founding && bookPrice != null && fullPrice != null && (
           <p className="st-faint text-sm mt-4">Members also pay {money(bookPrice)} per book instead of {money(fullPrice)}. Cancel any time.</p>
         )}
       </section>

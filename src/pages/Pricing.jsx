@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import FoundingOffer from "@/components/FoundingOffer";
 import { api, fmtErr } from "@/lib/api";
 import { usePricing, money, isBookModel, specialNote, savePercent } from "@/lib/pricing";
 import { useAuth } from "@/context/AuthContext";
@@ -144,6 +145,8 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
     if (!user || !membership) return;
     api.get("/me/books").then(({ data }) => setIsMember(!!data.is_member)).catch(() => {});
   }, [user, membership]);
+  const founding = !isMember && pricing.founding?.left > 0 ? pricing.founding : null;
+  const joinPrice = membership && (founding ? founding.price_cents : membership.price_cents);
   const bookPrice = isMember && membership ? membership.book_price_cents : book.price_cents;
 
   return (
@@ -184,15 +187,17 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5" /> For more than one book</div>
             <h3 className="font-display font-black text-3xl mt-2 tracking-tight">SparkPrep Membership</h3>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(membership.price_cents)}</span>
+              <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(joinPrice)}</span>
+              {founding && <span className="text-neutral-500 line-through">{money(membership.price_cents)}</span>}
               <span className="text-neutral-500 text-xs">/month</span>
             </div>
+            {founding && <FoundingOffer founding={founding} className="mt-5" />}
             <p className="text-sm text-neutral-300 mt-3">
-              Members pay <span className="text-white font-semibold">{money(membership.book_price_cents)}</span> per book instead of {money(book.price_cents)}.
+              {founding ? "Regular members" : "Members"} pay <span className="text-white font-semibold">{money(membership.book_price_cents)}</span> per book instead of {money(book.price_cents)}.
               That saves {money(membership.saves_per_book_cents)} on every book, so the membership pays for itself with your first book.
             </p>
             <ul className="mt-6 space-y-2 text-sm flex-1">
-              <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> Every book {money(membership.book_price_cents)}: cover, inside pages, or both, same price</li>
+              <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> Every book {money(founding ? founding.book_price_cents : membership.book_price_cents)}: cover, inside pages, or both, same price</li>
               {book.includes.slice(1).map((f, i) => (
                 <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {f}</li>
               ))}
@@ -208,7 +213,7 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
                 className="mt-8 w-full py-3 btn-spark font-mono-spec text-xs tracking-widest uppercase btn-industrial disabled:opacity-50"
                 data-testid="subscribe-membership"
               >
-                {busy === membership.plan ? "Redirecting…" : `Become A Member — ${money(membership.price_cents)}/mo`}
+                {busy === membership.plan ? "Redirecting…" : `${founding ? "Become A Founding Member" : "Become A Member"} — ${money(joinPrice)}/mo`}
               </button>
             )}
             {credit > 0 && !isMember && <div className="text-xs text-neutral-400 mt-2">Your audit credit is saved for your book.</div>}

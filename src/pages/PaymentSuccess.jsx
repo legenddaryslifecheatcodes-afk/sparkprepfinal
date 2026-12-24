@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import { api } from "@/lib/api";
-import { usePricing, isBookModel } from "@/lib/pricing";
+import { usePricing, refreshPricing, isBookModel } from "@/lib/pricing";
 import { useAuth } from "@/context/AuthContext";
 import Nav from "@/components/Nav";
 import { CheckCircle2 } from "lucide-react";
@@ -25,6 +25,7 @@ export default function PaymentSuccess() {
         if (data.payment_status === "paid") {
           setStatus("paid");
           refreshUser();
+          refreshPricing();
           if (data.plan === "member" && !cancelled) nav("/studio", { replace: true });   // their big entrance plays there
           return;
         }

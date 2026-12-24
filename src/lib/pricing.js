@@ -18,12 +18,14 @@ function load() {
   return inflight;
 }
 
+/** Ask again (e.g. right after someone joins, when their own prices change). */
+export function refreshPricing() { cache = null; return load(); }
+
 export function usePricing() {
   const [pricing, setPricing] = useState(cache);
   useEffect(() => {
-    if (cache) { setPricing(cache); return undefined; }
     listeners.add(setPricing);
-    load();
+    if (cache) setPricing(cache); else load();
     return () => listeners.delete(setPricing);
   }, []);
   return pricing;

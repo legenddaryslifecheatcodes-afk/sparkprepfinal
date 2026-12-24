@@ -1,0 +1,60 @@
+# Updates the chat assistant (Cloudflare Worker sparkprep-assistant). Takes the code that is live now, swaps only
+# its instructions (assistant/build.mjs) and puts it back. Settings, keys and chat history are not touched.
+# The Cloudflare token needs "Workers Scripts: Edit" as well as Pages. The old code is kept as a download for 90 days.
+name: Update assistant
+
+on:
+  push:
+    branches: [sparkprep-logo-and-ai-gating]
+    paths: ["assistant/**", ".github/workflows/deploy-assistant.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-assistant
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      API: https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/workers/scripts/sparkprep-assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get the live assistant
+        run: |
+          code=$(curl -sS -o raw.txt -D head.txt -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/content/v2")
+          if [ "$code" != 200 ]; then echo "::error::Cloudflare said $code. The token probably needs Workers Scripts: Edit."; exit 1; fi
+          python3 - <<'PY'
+          import email, re
+          head = open("head.txt", "rb").read().decode()
+          raw = open("raw.txt", "rb").read()
+          kind = re.search(r"(?im)^content-type:\s*(.+?)\s*$", head).group(1)
+          if kind.startswith("multipart/"):
+              msg = email.message_from_bytes(b"Content-Type: " + kind.encode() + b"\r\n\r\n" + raw)
+              parts = msg.get_payload()
+              assert len(parts) == 1, "expected one file"
+              raw = parts[0].get_payload(decode=True)
+          open("live.js", "wb").write(raw)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assistant-before
+          path: live.js
+          retention-days: 90
+      - name: Build and publish
+        run: |
+          node assistant/build.mjs live.js new.js
+          [ -f new.js ] || exit 0
+          node --check --input-type=module < new.js
+          curl -sS -X PUT -H "Authorization: Bearer $TOKEN" "$API/content" \
+            -F 'metadata={"main_module":"index.js"};type=application/json' \
+            -F 'index.js=@new.js;filename=index.js;type=application/javascript+module' > out.json
+          python3 -c "import json;d=json.load(open('out.json'));print(d.get('errors'));raise SystemExit(0 if d.get('success') else 1)"

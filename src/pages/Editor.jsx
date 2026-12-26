@@ -23,7 +23,7 @@ import CertifiedModal from "@/components/CertifiedModal";
 import StepGuide, { STEP_GLOW_CLASS } from "@/components/StepGuide";
 import BookPassBar from "@/components/BookPassBar";
 import { usePricing, isBookModel, money, specialNote } from "@/lib/pricing";
-import { Logo } from "@/components/Logo";
+import { SparkPrepLogo } from "@/components/Logo";
 import {
   Upload, Download, Wand2, Loader2, ArrowLeft, Eye, EyeOff, Check, AlertTriangle, XCircle,
   Sparkles, FileStack, Palette, PenTool, Ruler, Layers, Trash2, Info, ShieldCheck, ArrowRight,
@@ -933,7 +933,7 @@ export default function Editor() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
               <button onClick={() => nav("/dashboard")} className="text-neutral-500 hover:text-white" data-testid="back-btn"><ArrowLeft className="w-4 h-4" /></button>
-              <Logo dark compact />
+              <SparkPrepLogo height={56} className="-my-1" />
               <div className="w-px h-8 bg-neutral-800 mx-1" />
               <div>
                 {project.title_lock ? (

@@ -165,7 +165,7 @@ export default function AuditReport() {
 
         {!advanced && ["interior", "combined"].includes(audit?.file_type) && (
           <p className="mt-4 text-xs text-neutral-500" data-testid="audit-page-one-note">
-            For interiors, this audit checks <span className="text-neutral-300">page 1</span> of the file. The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
+            This audit checked <span className="text-neutral-300">1 inside page</span> (page 1). The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
           </p>
         )}
         {audit?.can_upgrade && upgradeCents > 0 && (

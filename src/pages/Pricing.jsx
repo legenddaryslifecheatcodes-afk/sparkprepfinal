@@ -98,8 +98,8 @@ function AuditCard({ pricing, bookModel }) {
             <p className="mt-3 text-emerald-300 font-semibold" data-testid="pricing-free-audit">This holiday season {(pricing?.free_audit?.per_account || 1) > 1 ? `your first ${pricing.free_audit.per_account} audits are` : "your first audit is"} free. No sign-up, no card. Just your email. After that, it's {money(price)}.</p>
           )}
           <p className="text-neutral-400 mt-3 max-w-xl leading-relaxed">
-            Pay once. Upload a cover or inside pages and see every problem: what failed, exactly where, and which printer rule it breaks.
-            {pricing.advanced_audit ? " Covers are checked in full; inside pages on page 1." : ""}
+            Pay once. See every problem: what failed, exactly where, and which printer rule it breaks.
+            {pricing.advanced_audit ? " We check your whole cover, or 1 inside page." : ""}
             {bookModel && <> <span className="text-white">Whatever you pay is credited toward your book</span> if you fix it with SparkPrep.</>}
           </p>
           {specialNote(pricing, "audit") && (

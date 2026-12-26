@@ -30,6 +30,19 @@ export async function downloadStudioFile(file) {
   }
 }
 
+export async function downloadNotes(book) {
+  try {
+    const res = await api.get(`/studio/books/${book.id}/notes.txt`, { responseType: "blob" });
+    const href = URL.createObjectURL(res.data);
+    const a = document.createElement("a");
+    a.href = href; a.download = `${book.title} - my notes.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 4000);
+  } catch (e) {
+    toast.error("Your notes couldn't be downloaded. Please try again.");
+  }
+}
+
 export function fmtBytes(n) {
   if (!n) return "0 MB";
   if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;

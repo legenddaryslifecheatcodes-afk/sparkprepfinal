@@ -1,0 +1,10 @@
+{
+  // The free AI helper behind the AI cover designer. See cloudflare/README.md
+  "name": "sparkprep-ai",
+  "main": "./ai-helper/worker.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "vars": { "JOBS_URL": "https://107-173-86-88.sslip.io/api/ai/job" },
+  "observability": { "enabled": true }
+}

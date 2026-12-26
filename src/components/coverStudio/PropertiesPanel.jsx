@@ -156,7 +156,7 @@ export default function PropertiesPanel({ obj, engine, onEdit, tick }) {
         <>
           {dpi && (
             <Row>
-              <div className={`text-xs px-2 py-1.5 ${dpi >= 300 ? "pill-pass" : dpi >= 200 ? "pill-warn" : "pill-fail"}`} data-testid="studio-image-dpi">
+              <div className={`text-xs px-2 py-1.5 ${dpi >= 300 ? "pill-pass" : dpi >= 200 || obj.sp_ai ? "pill-warn" : "pill-fail"}`} data-testid="studio-image-dpi">
                 Prints at about {dpi} DPI {dpi >= 300 ? "· sharp" : obj.sp_ai ? "· AI artwork is enlarged to print size, so it's a little soft up close" : "· printers want 300, so make it smaller or use a bigger picture"}
               </div>
             </Row>

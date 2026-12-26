@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api, fmtErr } from "@/lib/api";
 import Nav from "@/components/Nav";
 import AdminPaidBooks from "@/components/AdminPaidBooks";
+import { HelperDoor, TroubleList, UnsolvedCases } from "@/components/OwnerProblems";
 import { RefreshCw, AlertTriangle, TrendingUp, LogOut, Footprints, UserPlus, BookOpen } from "lucide-react";
 
 // The owner's Insights page (2026-11-27, Trey: "I need that to be on the site itself ... if something's broken we
@@ -29,35 +30,6 @@ function howLong(sec) {
   if (sec < 60) return `${sec} seconds`;
   const m = Math.round(sec / 60);
   return m < 60 ? `${m} min` : `${Math.round(m / 6) / 10} hr`;
-}
-
-function failureWhen(iso) {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-}
-
-// Server failure entries only carry safe fields: timestamp, stage, error type, clean message and the internal
-// request ID. Show them under the visitor trouble they match, or as background failures when no trouble owns them.
-function FailureRow({ f }) {
-  return (
-    <li className="py-2.5 text-xs border-t border-neutral-800/70 first:border-t-0 first:pt-0">
-      <div className="flex justify-between gap-3 flex-wrap">
-        <span className="text-red-300 font-semibold break-words">
-          {f.stage || "server"}{f.error_type ? ` · ${f.error_type}` : ""}
-        </span>
-        {failureWhen(f.timestamp) && (
-          <span className="text-neutral-500 shrink-0">{failureWhen(f.timestamp)}</span>
-        )}
-      </div>
-      {f.message && <div className="text-neutral-300 mt-1 break-words">{f.message}</div>}
-      {f.request_id && (
-        <div className="text-[11px] text-neutral-500 mt-1 font-mono-spec break-all">
-          Request ID: {f.request_id}
-        </div>
-      )}
-    </li>
-  );
 }
 
 function Stat({ label, value, hint, accent }) {
@@ -209,7 +181,6 @@ export default function AdminInsights() {
 
   const t = data?.totals;
   const backgroundFailures = data?.background_failures || [];
-  const backgroundCount = data?.background_failure_count ?? backgroundFailures.length;
 
   return (
     <div className="marketing min-h-screen">
@@ -259,7 +230,7 @@ export default function AdminInsights() {
               <Stat label="Visitors" value={t.visitors} hint="People, once a day" accent="text-[#D8D8D8]" />
               <Stat label="On the site now" value={t.live_now} hint="Last 5 minutes" accent="text-emerald-400" />
               <Stat label="Took a step" value={t.took_a_step} hint="Uploaded, signed up, used AI or more" />
-              <Stat label="Hit trouble" value={t.hit_trouble} hint={`${t.trouble_events} problem${t.trouble_events === 1 ? "" : "s"} seen`} accent={t.hit_trouble ? "text-red-400" : ""} />
+              <Stat label="Hit trouble" value={t.hit_trouble} hint={`${t.trouble_events} problem${t.trouble_events === 1 ? "" : "s"} seen, ${t.needs_fixing || 0} need fixing`} accent={t.needs_fixing ? "text-red-400" : ""} />
               <Stat label="Paid" value={t.paid} accent={t.paid ? "text-emerald-400" : ""} />
             </div>
 
@@ -296,67 +267,13 @@ export default function AdminInsights() {
             </Section>
 
             <Section icon={AlertTriangle} title="Trouble people hit" tone="bad"
-              hint="Errors, blocked steps and crashes real visitors ran into, with the message they saw. Newest problems show up within a minute.">
-              {data.trouble.length === 0 ? (
-                <p className="text-sm text-neutral-500 mt-3">No trouble seen in this range.</p>
-              ) : (
-                <ul className="mt-3 divide-y divide-neutral-800">
-                  {data.trouble.map((g, i) => (
-                    <li key={i} className="py-3 text-sm">
-                      <div className="flex justify-between gap-3">
-                        <span className="font-semibold">{g.where}{g.status ? <span className="text-neutral-500 font-normal"> · code {g.status}</span> : null}</span>
-                        <span className="text-xs text-neutral-500 shrink-0">{timeAgo(g.last)}</span>
-                      </div>
-                      {g.message && <div className="text-neutral-300 mt-1">They saw: "{g.message}"</div>}
-                      <div className="text-xs text-neutral-500 mt-1">
-                        {g.visitors} {g.visitors === 1 ? "person" : "people"} · {g.count} time{g.count === 1 ? "" : "s"}
-                        {g.pages.length ? ` · on ${g.pages.join(", ")}` : ""}
-                      </div>
-                      {((g.failures || []).length > 0 || (g.failure_count || 0) > 0) && (
-                        <div className="mt-2 border-l-2 border-red-900/70 pl-3" data-testid="trouble-failures">
-                          <div className="text-[10px] font-mono-spec uppercase tracking-widest text-red-400">
-                            Server failure log · {g.failure_count ?? (g.failures || []).length} match{(g.failure_count ?? (g.failures || []).length) === 1 ? "" : "es"}
-                          </div>
-                          {(g.failures || []).length > 0 ? (
-                            <ul className="mt-1">
-                              {(g.failures || []).map((f, fi) => (
-                                <FailureRow key={`${f.request_id || f.timestamp || "failure"}-${fi}`} f={f} />
-                              ))}
-                            </ul>
-                          ) : (
-                            <p className="text-xs text-neutral-500 mt-1">Matching server failure details are not available.</p>
-                          )}
-                          {(g.failure_count || 0) > (g.failures || []).length && (
-                            <div className="text-[11px] text-neutral-500 mt-1">
-                              Showing the newest {(g.failures || []).length} of {g.failure_count} matching server failures.
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              hint="What went wrong, in plain English. Red is ours to fix. New trouble shows up within a minute.">
+              <TroubleList trouble={data.trouble} background={backgroundFailures} days={days} />
             </Section>
 
-            <Section icon={AlertTriangle} title="Background failures" tone="bad"
-              hint="Server failures that have no visitor trouble attached, such as background export jobs. Newest 20 shown. Only the stage, error type, clean message and internal request ID are kept.">
-              {backgroundCount === 0 ? (
-                <p className="text-sm text-neutral-500 mt-3">No background failures in this range.</p>
-              ) : (
-                <div data-testid="background-failures">
-                  <div className="text-xs text-neutral-500 mt-2">
-                    {backgroundCount} failure{backgroundCount === 1 ? "" : "s"} in this range
-                    {backgroundCount > backgroundFailures.length ? ` · showing the newest ${backgroundFailures.length}` : ""}
-                  </div>
-                  <ul className="mt-2">
-                    {backgroundFailures.map((f, i) => (
-                      <FailureRow key={`${f.request_id || f.timestamp || "background"}-${i}`} f={f} />
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </Section>
+            <UnsolvedCases />
+
+            <HelperDoor />
 
             <Section icon={TrendingUp} title="What's working: where people come from" tone="good"
               hint="Which sources bring people who take a step (upload a file, sign up, use an AI helper, open a payment page).">

@@ -274,6 +274,52 @@ const LAYOUTS = {
 
 export const LAYOUT_KEYS = Object.keys(LAYOUTS);
 
+// ---- layouts for a cover with one big picture behind everything (the AI designer) ----
+// The title is set as large as its space allows. Soft shading in the style's own colour sits between the picture
+// and the words, so they read on any picture, and it fades out so the picture still runs edge to edge.
+const rgba = (hex, a) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",")},${a})`;
+const CAPS = new Set(["noir", "ember", "crimson", "mono", "neon", "dust", "sunset", "gold"]);
+
+function artCover(geo, t, st, pal, low) {
+  const { fc, fi, bi, S, P, s } = frame(geo);
+  const W = fc.total_width, H = fc.total_height, caps = CAPS.has(st.key);
+  const shade = (a) => rgba(pal.bg, a);
+  const authorH = 0.46, authorY = fi.y + fi.h - authorH;
+  const subY = authorY - (t.subtitle ? 0.62 : 0.14);
+  const titleH = fi.h * 0.32;
+  const dark = parseInt(pal.bg.slice(1, 3), 16) + parseInt(pal.bg.slice(3, 5), 16) + parseInt(pal.bg.slice(5, 7), 16) < 300;
+  const veil = dark ? 0.58 : 0.7;
+  const spineEnd = (S.x + S.w + 0.55) / W;
+  const out = [
+    { type: "rect", role: "deco", panel: "full", x: 0, y: 0, w: W, h: H * 0.5, locked: true,
+      fill: { dir: "v", stops: low ? [[0, shade(0.35)], [1, shade(0)]] : [[0, shade(0.88)], [0.55, shade(0.6)], [1, shade(0)]] } },
+    { type: "rect", role: "deco", panel: "full", x: 0, y: H * (low ? 0.46 : 0.68), w: W, h: H * (low ? 0.54 : 0.32), locked: true,
+      fill: { dir: "v", stops: low ? [[0, shade(0)], [0.4, shade(0.62)], [1, shade(0.92)]] : [[0, shade(0)], [0.7, shade(0.72)], [1, shade(0.88)]] } },
+    { type: "rect", role: "deco", panel: "full", x: 0, y: 0, w: S.x + S.w + 0.55, h: H, locked: true,
+      fill: { dir: "h", stops: [[0, shade(veil)], [Math.max(0.1, S.x / W / spineEnd), shade(veil)], [Math.min(0.97, (S.x + S.w) / W / spineEnd), shade(veil - 0.06)], [1, shade(0)]] } },
+  ];
+  const gap = 0.24, tagH = 0.72, blurbY = bi.y + tagH + gap;
+  out.push(text("tagline", "back", { x: bi.x, y: bi.y, w: bi.w, box: { h: tagH, v: "bottom" }, text: t.tagline || "", font: st.title, size: 0.32, fill: pal.ink, align: "left", lineHeight: 1.08, upper: caps }));
+  out.push(text("blurb", "back", { x: bi.x, y: blurbY, w: bi.w, box: { h: bi.y + bi.h - (P.back_flap ? 1.5 : 2.3) - blurbY, v: "top" }, text: t.blurb, font: st.body, size: 0.19, fill: pal.ink, align: "left", lineHeight: 1.38 }));
+  if (P.back_flap) {
+    const f = P.back_flap;
+    out.push(text("bio", "back_flap", { x: f.x + s * 0.6, y: f.y + f.h * 0.45, w: f.w - s * 1.2, text: t.bio || "", font: st.body, size: 0.13, fill: pal.ink, align: "left", lineHeight: 1.4 }));
+  } else {
+    out.push(text("bio", "back", { x: bi.x, y: bi.y + bi.h - 1.2, w: bi.w - 2.2, box: { h: 1.2, v: "top" }, text: t.bio || "", font: st.body, size: 0.13, fill: pal.sub, align: "left", lineHeight: 1.35 }));
+  }
+  out.push(...frontFlap(geo, t, st, pal));
+  out.push(...spine(geo, t, st, pal, { upper: caps }));
+  const title = { x: fi.x, w: fi.w, text: t.title, font: st.title, size: fi.w * 0.34, fill: pal.ink, upper: caps, lineHeight: 0.98, shadow: true };
+  out.push(text("title", "front", low
+    ? { ...title, y: subY - titleH, box: { h: titleH, v: "bottom" } }
+    : { ...title, y: fi.y, box: { h: titleH, v: "top" } }));
+  out.push(text("subtitle", "front", { x: fi.x, y: authorY - 0.6, w: fi.w, box: { h: 0.46, v: "middle" }, text: t.subtitle, font: st.body, size: fi.w * 0.052, fill: pal.ink, lineHeight: 1.15 }));
+  out.push(text("author", "front", { x: fi.x, y: authorY, w: fi.w, box: { h: authorH, v: "bottom", one: true }, text: t.author, font: st.body, size: fi.w * 0.075, fill: pal.ink, upper: true, spacing: 160 }));
+  return out;
+}
+
+export const ART_LAYOUTS = ["arttop", "artlow"];
+
 export const TEMPLATES = [];
 for (const st of STYLES) {
   for (const lk of LAYOUT_KEYS) {
@@ -293,6 +339,15 @@ export const STYLE_KEYS = STYLES.map((s) => s.key);
 
 /** Build a template's objects (inches, absolute on the wrap) for this book and these words. */
 export function buildTemplate(templateKey, geo, words) {
+  const [lay, sty] = String(templateKey || "").split("-");
+  if (ART_LAYOUTS.includes(lay) && STYLE_BY_KEY[sty]) {
+    const ast = STYLE_BY_KEY[sty], apal = PALETTES[ast.palette];
+    return {
+      template: { key: templateKey, name: "AI cover", layout: lay, style: sty, genres: ast.genres, fonts: [ast.title, ast.body] },
+      palette: apal,
+      objects: [background(geo.full_cover, apal), ...artCover(geo, { ...DEFAULT_TEXT, ...words }, ast, apal, lay === "artlow")],
+    };
+  }
   const tpl = TEMPLATES.find((x) => x.key === templateKey) || TEMPLATES[0];
   const st = STYLE_BY_KEY[tpl.style];
   const pal = PALETTES[st.palette];

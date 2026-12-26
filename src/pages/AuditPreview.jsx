@@ -80,7 +80,7 @@ export default function AuditPreview() {
   const advancedOffer = isInterior && pricing?.advanced_audit ? (
     <div className={`mt-5 border p-4 ${advancedFirst ? "border-[#D8D8D8] bg-[#D8D8D8]/10" : "border-neutral-700"}`} data-testid="advanced-audit-offer">
       <div className="font-display font-bold text-white">Advanced Audit — every page</div>
-      <p className="text-sm text-neutral-400 mt-1">The same audit on every page of your interior (up to {pricing.advanced_audit.max_pages}), not just page 1.</p>
+      <p className="text-sm text-neutral-400 mt-1">We check every inside page (up to {pricing.advanced_audit.max_pages}), not just page 1.</p>
       <button
         onClick={() => unlock("advanced")}
         disabled={!!checkingOut}
@@ -150,7 +150,7 @@ export default function AuditPreview() {
                   <Gift className="w-4 h-4" /> {claiming ? "Unlocking…" : "See My Results Free"}
                 </button>
                 <div className="mt-2 text-center text-xs text-emerald-300">
-                  Holiday gift: your first audit is free{pricing?.free_audit?.regular_cents ? ` (regular price ${money(pricing.free_audit.regular_cents)} from January)` : ""}. No sign-up, no card. {(pricing?.free_audit?.per_account || 1) > 1 ? `${pricing.free_audit.per_account} free audits per email: try the practice file, then check your own book.` : "One free audit per email."}
+                  Free through December 31{pricing?.free_audit?.regular_cents ? ` (regular price ${money(pricing.free_audit.regular_cents)} from January)` : ""}. No sign-up, no card. {(pricing?.free_audit?.per_account || 1) > 1 ? `${pricing.free_audit.per_account} free audits per email. The practice file doesn't use one up.` : "One free audit per email."}
                 </div>
               </form>
             )}
@@ -178,7 +178,7 @@ export default function AuditPreview() {
           <div className="mt-8 marketing-surface p-8 text-center" data-testid="audit-clean">
             <Check className="w-10 h-10 mx-auto text-emerald-400" />
             <p className="font-display font-bold text-2xl mt-4 text-white">
-              {isInterior ? "No issues found on page 1 of your interior." : "No issues found."}
+              {isInterior ? "No problems found on page 1." : "No issues found."}
             </p>
             <p className="text-neutral-400 text-sm mt-2">Your file passed SparkPrep's checks. Thank you for trying SparkPrep!</p>
             {advancedOffer && <div className="text-left">{advancedOffer}</div>}
@@ -187,7 +187,7 @@ export default function AuditPreview() {
 
         {isInterior && (
           <p className="mt-6 text-xs text-neutral-500 leading-relaxed" data-testid="audit-page-one-note">
-            For interiors, the standard audit checks <span className="text-neutral-300">page 1</span> of your file. The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
+            This audit checked <span className="text-neutral-300">1 inside page</span> (page 1). The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
           </p>
         )}
       </div>

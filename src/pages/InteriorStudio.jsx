@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { api, fmtErr } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
-import { LogoMark } from "@/components/Logo";
+import { SparkPrepLogo } from "@/components/Logo";
 import { loadSpecLists } from "@/lib/coverStudio/specs";
 import { PageBreak } from "@/lib/interiorStudio/pageBreak";
 import { BookImage, uploadBookImage } from "@/lib/interiorStudio/bookImage";
@@ -346,7 +346,7 @@ export default function InteriorStudio() {
       `}</style>
 
       <header className="h-14 shrink-0 flex items-center gap-2 px-3 sm:px-4 bg-[#0D0D0D] text-white border-b border-neutral-800">
-        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to SparkPrep"><LogoMark size={28} /></Link>
+        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to SparkPrep"><SparkPrepLogo height={52} /></Link>
         <div className="mr-auto min-w-0">
           <div className="font-display font-black text-base leading-none tracking-tight">Interior Studio</div>
           <div className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 truncate">

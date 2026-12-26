@@ -37,11 +37,11 @@ export const HOME_FAQ = [
   },
   {
     q: "Is the SparkPrep book file audit free?",
-    a: "Yes. Through December 31, 2026, your first SparkPrep audit is free as a holiday gift. No sign-up: upload your cover or inside pages, type the email you want your results sent to, and see every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the printer rule it breaks. No credit card needed.",
+    a: "Yes. Through December 31, 2026, the SparkPrep audit is free as a holiday gift. It checks your whole cover and 1 inside page. You see every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the printer rule it breaks. No sign-up and no card. Just type the email you want your results sent to.",
   },
   {
     q: "Is there a free KDP file checker?",
-    a: "Yes. SparkPrep's free audit checks your KDP or IngramSpark cover and inside pages for bleed, size, spine width, margins, picture sharpness (DPI), print colors, ink and fonts. Free tools like the spine width calculator, margin calculator and DPI checker are free for everyone, every day.",
+    a: "Yes. SparkPrep's free audit checks your whole KDP or IngramSpark cover and 1 inside page for bleed, size, spine width, margins, picture sharpness (DPI), print colors, ink and fonts. Free tools like the spine width calculator, margin calculator and DPI checker are free for everyone, every day.",
   },
   {
     q: "What is a book preflight check?",

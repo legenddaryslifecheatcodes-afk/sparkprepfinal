@@ -94,7 +94,7 @@ export const pages = [
   <li>Download that printer's template, or start in a tool that's already sized.</li>
   <li>Design, then preflight before upload.</li>
 </ol>
-<p>Skip the math: SparkPrep's free <a href="${L.coverStudio}">Cover Studio</a> builds the full wrap at the right size for your printer, page count and paper, with 224 free templates and the guides drawn in. Or use the free <a href="${L.kdpCalc}">KDP cover calculator</a>.</p>
+<p>Skip the math: SparkPrep's free <a href="${L.coverStudio}">Cover Studio</a> builds the full wrap at the right size for your printer, page count and paper, with 30 free cover designs and the guides drawn in. Or use the free <a href="${L.kdpCalc}">KDP cover calculator</a>.</p>
 `,
     faq: [
       { q: "What size is a 6x9 book cover with spine?", a: "It depends on page count and paper. A 300-page 6x9 KDP paperback on white paper is 12.926 by 9.25 inches including bleed." },

@@ -6,11 +6,18 @@ import { api, fmtErr } from "@/lib/api";
 import AiCreditsNote from "@/components/ai/AiCreditsNote";
 import { refreshAiCredits } from "@/lib/aiCredits";
 import { useAuth } from "@/context/AuthContext";
-import { ART_LAYOUTS, GENRES, LAYOUT_KEYS, STYLE_KEYS, TEMPLATES, templatesFor } from "@/lib/coverStudio/templates";
+import { ART_LAYOUTS, GENRES, LAYOUT_KEYS, STYLE_KEYS, TEMPLATES } from "@/lib/coverStudio/templates";
+import { FREE_DESIGNS } from "@/lib/coverStudio/gallery";
 import { toast } from "sonner";
 import { Sparkles, Wand2 } from "lucide-react";
 
 const Lbl = ({ children }) => <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 mb-1">{children}</div>;
+
+/** The free designs that suit a genre (all of them when none is tagged for it). */
+const freeFor = (genre) => {
+  const fits = FREE_DESIGNS.filter((d) => d.genres.includes(genre));
+  return fits.length ? fits : FREE_DESIGNS;
+};
 
 // The AI cover designer. Step 1 plans the whole cover (layout, colours, fonts, the back-cover words and an
 // art brief); step 2 paints artwork for the full wrap. Words are always set by SparkPrep's own text tools,
@@ -57,8 +64,8 @@ export default function AIPanel({ engine, geo, words, setWords, genre, setGenre,
       const msg = explain(e);
       if ([401, 402].includes(e?.response?.status)) { setStep(null); return; }
       // The AI is busy or done for the day: still give the author a fitting start, and say so plainly.
-      const pool = templatesFor(genre);
-      const pick = pool[Math.floor(Math.random() * pool.length)] || TEMPLATES[0];
+      const fits = freeFor(genre);
+      const pick = fits[Math.floor(Math.random() * fits.length)];
       await applyTemplate(pick.key, undefined, true);
       toast(`${msg} We started you off with a template that fits your genre. You can change everything on it by hand.`);
       setStep(null);
@@ -67,7 +74,7 @@ export default function AIPanel({ engine, geo, words, setWords, genre, setGenre,
     try {
       const key = `${plan.layout}-${plan.style}`;
       const known = ART_LAYOUTS.includes(plan.layout) || TEMPLATES.some((t) => t.key === key);
-      const startKey = known ? key : (templatesFor(genre)[0] || TEMPLATES[0]).key;
+      const startKey = known ? key : freeFor(genre)[0].key;
       const next = { ...words };
       if (plan.subtitle && !words.subtitle) next.subtitle = plan.subtitle;
       if (plan.tagline) next.tagline = plan.tagline;

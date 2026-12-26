@@ -1,11 +1,11 @@
 // Builds SparkPrep's "free resource" landing pages (2026-10-31, SEO push to 20,000 visitors/month):
 //   /templates/                      free cover templates hub
-//   /templates/<genre>-book-covers/  one page per Cover Studio genre (counts read from the real template list)
+//   /templates/<genre>-book-covers/  one page per Cover Studio genre (designs and counts read from gallery.js)
 //   /free-book-formatting-guide/  /free-manuscript-checklist/  /free-indie-author-templates/
 // and their URLs in public/sitemap.xml (between the SEO-PAGES markers). Output is committed, like the guides.
 // Run:  npm run seo-pages   (the normal build runs it too; if it ever fails, the committed pages are kept).
 // Template counts come from src/lib/coverStudio/templates.js, so they stay true when templates are added.
-// Optional real thumbnails: public/templates/img/<template-key>.jpg (made with Cover Studio's own renderer).
+// Pictures of the covers: public/templates/img/<design-key>.webp (made by scripts/cover-art/previews.cjs).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 const SITE = "https://sparkprep.legenddary.com";
@@ -13,17 +13,16 @@ const ROOT = new URL("../", import.meta.url);
 const TODAY = new Date().toISOString().slice(0, 10);
 
 // ---------- Read the real template list (no bundler needed) ----------
-const src = readFileSync(new URL("src/lib/coverStudio/templates.js", ROOT), "utf8");
-const GENRES = [...src.match(/export const GENRES = \[([\s\S]*?)\n\];/)[1].matchAll(/\["(\w+)", "([^"]+)"\]/g)].map((m) => [m[1], m[2]]);
-const PALETTES = Object.fromEntries([...src.match(/export const PALETTES = \{([\s\S]*?)\n\};/)[1]
-  .matchAll(/(\w+): \{ name: "([^"]+)", bg: "([^"]+)", bg2: "([^"]+)", ink: "([^"]+)", sub: "([^"]+)", accent: "([^"]+)" \}/g)]
-  .map((m) => [m[1], { name: m[2], bg: m[3], bg2: m[4], ink: m[5], sub: m[6], accent: m[7] }]));
-const STYLES = [...src.match(/const STYLES = \[([\s\S]*?)\n\];/)[1]
-  .matchAll(/\{ key: "(\w+)", palette: "(\w+)", title: "([^"]+)", body: "([^"]+)", genres: \[([^\]]*)\] \}/g)]
-  .map((m) => ({ key: m[1], palette: m[2], title: m[3], body: m[4], genres: [...m[5].matchAll(/"(\w+)"/g)].map((x) => x[1]) }));
-const LAYOUTS = [...src.match(/const LAYOUTS = \{([\s\S]*?)\n\};/)[1].matchAll(/^  (\w+): \{ name: "([^"]+)", build:/gm)].map((m) => [m[1], m[2]]);
-if (!GENRES.length || STYLES.length < 5 || LAYOUTS.length < 5 || Object.keys(PALETTES).length < 5) throw new Error("seo-pages: could not read templates.js");
-const TOTAL = STYLES.length * LAYOUTS.length;
+const src = readFileSync(new URL("src/lib/coverStudio/gallery.js", ROOT), "utf8");
+const GENRES = [...src.match(/export const GALLERY_GENRES = \[([\s\S]*?)\n\];/)[1].matchAll(/\["(\w+)", "([^"]+)"\]/g)].map((m) => [m[1], m[2]]);
+const DESIGNS = src.split("\n").filter((l) => l.startsWith('D("')).map((l) => {
+  const m = l.match(/^D\("([\w-]+)", "([^"]+)", "(free|member)", "([^"]+)"/);
+  const f = l.match(/ f: \["([^"]+)", "([^"]+)"\]/), col = (k) => (l.match(new RegExp(` ${k}: "(#\\w{6})"`)) || [])[1];
+  return { key: `g-${m[1]}`, name: m[2], tier: m[3], genres: m[4].split(" "), title: f[1], body: f[2], colors: [col("bg"), col("plate"), col("ink"), col("ac")].filter(Boolean) };
+});
+if (GENRES.length < 5 || DESIGNS.length < 50) throw new Error("seo-pages: could not read gallery.js");
+const TOTAL = DESIGNS.length;
+const FREE = DESIGNS.filter((d) => d.tier === "free").length;
 // Font count: the unique names in fonts.js's RAW lists (a plain object of string arrays).
 const FONT_COUNT = (() => {
   const raw = readFileSync(new URL("src/lib/coverStudio/fonts.js", ROOT), "utf8").match(/const RAW = (\{[\s\S]*?\n\});/);
@@ -34,7 +33,7 @@ const FONT_COUNT = (() => {
 // ---------- What each genre page says (plain English, one page per Cover Studio genre) ----------
 const COPY = {
   thriller: {
-    slug: "thriller-book-covers", noun: "thriller and mystery",
+    slug: "thriller-book-covers", noun: "thriller and mystery", label: "Thriller & Mystery",
     intro: "Thriller and mystery readers decide fast. They look for dark backgrounds, one strong color, and a big, tight title they can read from across the room. Your cover has to say \"danger\" in under a second.",
     tips: ["Use a heavy, condensed title font in all caps.", "Keep to two or three colors: black or deep blue, plus one alarm color like red or gold.", "One image (a figure, a door, a road) beats a busy collage.", "Make the author name big if this is a series."],
     faq: [["What colors work best on a thriller cover?", "Dark backgrounds with one bright accent, like black with red, or navy with gold. High contrast makes the title readable as a small thumbnail."], ["What font should I use for a thriller book cover?", "A bold, condensed sans-serif in capitals, like Bebas Neue or Oswald. Both are free and come with SparkPrep's Cover Studio."]],
@@ -55,7 +54,7 @@ const COPY = {
     slug: "sci-fi-book-covers", noun: "science fiction",
     intro: "Sci-fi covers look clean, bright and futuristic. Glowing colors on dark space, or cool blues and whites, tell readers to expect technology, space or the future.",
     tips: ["Geometric fonts like Orbitron or Space Grotesk feel futuristic.", "Neon pinks and cyans on near-black feel like space or cyberpunk.", "Cool icy blues feel like hard sci-fi or near-future.", "Simple shapes and glows beat busy detail at thumbnail size."],
-    faq: [["What colors work for a sci-fi cover?", "Dark space backgrounds with neon accents, or clean icy blues and whites. Both read as science fiction at a glance."], ["Are these sci-fi templates free?", "Yes. Every template, font and tool in SparkPrep's Cover Studio is free to use."]],
+    faq: [["What colors work for a sci-fi cover?", "Dark space backgrounds with neon accents, or clean icy blues and whites. Both read as science fiction at a glance."], ["Are these sci-fi templates free?", "The ones marked Free are free for everybody, and so are all the fonts and design tools in SparkPrep's Cover Studio. The ones marked Members come with SparkPrep membership."]],
   },
   horror: {
     slug: "horror-book-covers", noun: "horror",
@@ -64,28 +63,28 @@ const COPY = {
     faq: [["What font is used on horror book covers?", "Distressed or dripping display fonts like Creepster for the title, with a plain bold font like Oswald for the author."], ["What colors are best for horror?", "Black, deep red and off-white. They create tension and stay readable as small thumbnails."]],
   },
   literary: {
-    slug: "literary-fiction-book-covers", noun: "literary fiction",
+    slug: "literary-fiction-book-covers", noun: "literary fiction", label: "Literary Fiction",
     intro: "Literary fiction covers are calm and confident. Quiet colors, elegant serif type and lots of open space tell readers this book is about ideas and people.",
     tips: ["Elegant serifs like DM Serif Display or Cormorant feel literary.", "Muted earth tones and deep blues or greens work well.", "White space is your friend.", "A small, simple image can carry a lot of meaning."],
     faq: [["What does a literary fiction cover look like?", "Usually simple and elegant: muted colors, a refined serif title and plenty of space."], ["Can I use these templates for book club fiction?", "Yes. Pick any template and change the colors, fonts and words to fit your book."]],
   },
   memoir: {
-    slug: "memoir-book-covers", noun: "memoir and biography",
+    slug: "memoir-book-covers", noun: "memoir and biography", label: "Memoir & Biography",
     intro: "A memoir cover is personal. Warm colors, honest type and often a photo of you or a meaningful place help readers trust the story before they open it.",
     tips: ["Add your own photo: a memoir with a real face sells the story.", "Warm, natural colors feel honest and personal.", "Classic serif fonts give a timeless feel.", "Keep the subtitle short and clear about what the story is."],
     faq: [["Should I put my photo on my memoir cover?", "Often yes. A real photo of you, or of a place that matters in the story, makes a memoir feel personal. You can add one to any template."], ["What size photo do I need for a book cover?", "Enough pixels for 300 DPI at print size. For a 6 by 9 inch front cover that's about 1,838 by 2,775 pixels. Our free DPI checker tells you."]],
   },
   nonfiction: {
-    slug: "nonfiction-book-covers", noun: "nonfiction and business",
-    intro: "Nonfiction and business covers sell a promise. A big, bold title, a clear subtitle that says what the reader gets, and clean colors look expert and trustworthy.",
+    slug: "nonfiction-book-covers", noun: "nonfiction",
+    intro: "Nonfiction covers sell a promise. A big, bold title, a clear subtitle that says what the reader gets, and clean colors look expert and trustworthy.",
     tips: ["Make the title as big as you can. Readers scan nonfiction covers for the promise.", "Bold sans-serif fonts like Archivo Black or Montserrat look modern and confident.", "A clear subtitle does a lot of the selling.", "Clean color blocks beat busy photos."],
-    faq: [["How do I design a business book cover?", "Lead with a big, bold title and a clear subtitle that names the benefit. Use one or two strong colors and a clean font."], ["Do nonfiction covers need a subtitle?", "Usually, yes. The subtitle tells readers exactly what they'll learn, which helps both sales and search."]],
+    faq: [["How do I design a nonfiction book cover?", "Lead with a big, bold title and a clear subtitle that names the benefit. Use one or two strong colors and a clean font. Writing about business? See the <a href=\"/templates/business-book-covers/\">business book covers</a>."], ["Do nonfiction covers need a subtitle?", "Usually, yes. The subtitle tells readers exactly what they'll learn, which helps both sales and search."]],
   },
   selfhelp: {
-    slug: "self-help-book-covers", noun: "self-help and faith",
-    intro: "Self-help and faith covers feel hopeful and clear. Warm sunrise colors, calm blues and strong, simple titles tell readers this book will help them.",
+    slug: "self-help-book-covers", noun: "self-help",
+    intro: "Self-help covers feel hopeful and clear. Warm sunrise colors, calm blues and strong, simple titles tell readers this book will help them.",
     tips: ["Warm gradients like sunset tones feel hopeful.", "Keep the title short, bold and easy to read.", "Use the subtitle to name the change the reader will make.", "Simple symbols (a sunrise, a path, a light) work well."],
-    faq: [["What colors work for a self-help book cover?", "Warm, hopeful colors like orange and gold, or calm blues. Bright and clean usually beats dark."], ["Can I use these templates for a Christian or devotional book?", "Yes. The self-help and faith templates suit devotionals, and you can change every color, font and word."]],
+    faq: [["What colors work for a self-help book cover?", "Warm, hopeful colors like orange and gold, or calm blues. Bright and clean usually beats dark."], ["Can I use these templates for a Christian or devotional book?", "Yes, and there is a page just for them: <a href=\"/templates/christian-book-covers/\">Christian and faith book covers</a>. You can change every color, font and word."]],
   },
   children: {
     slug: "childrens-book-covers", noun: "children's",
@@ -97,24 +96,52 @@ const COPY = {
     slug: "poetry-book-covers", noun: "poetry",
     intro: "Poetry covers are often quiet and beautiful. Soft colors, delicate type and lots of space let the title breathe, like a good poem.",
     tips: ["Delicate serif or script fonts suit poetry.", "Soft, muted colors feel thoughtful.", "Minimal designs with one small image work beautifully.", "Short collection titles look great set large."],
-    faq: [["What should a poetry book cover look like?", "Usually simple and elegant, with soft colors and graceful type. It should match the feeling of your poems."], ["Are these poetry cover templates free?", "Yes. Every template is free to use and change in SparkPrep's Cover Studio."]],
+    faq: [["What should a poetry book cover look like?", "Usually simple and elegant, with soft colors and graceful type. It should match the feeling of your poems."], ["Are these poetry cover templates free?", "The ones marked Free are free for everybody. The ones marked Members come with SparkPrep membership. You can change anything on any of them."]],
+  },
+  business: {
+    slug: "business-book-covers", noun: "business",
+    intro: "A business book cover has to look like the person behind it knows their job. One strong picture (a skyline, a clean desk, a glass tower) and a big, plain title do more than a page of clip art.",
+    tips: ["Say the promise in the title or the subtitle: what will the reader be able to do?", "One bold sans-serif font, set big, reads as confident.", "Use one accent color and leave the rest black, white or navy.", "Skip handshakes and bar charts. Every other business book has them."],
+    faq: [["What should a business book cover look like?", "Clean and sure of itself: a big plain title, a subtitle that names the benefit, one strong picture and no more than two or three colors."], ["Can I use my business logo on my book cover?", "Yes. Upload your own logo in Cover Studio and place it on the back cover or the spine, away from the barcode."]],
+  },
+  faith: {
+    slug: "christian-book-covers", noun: "Christian and faith", label: "Christian & Faith",
+    intro: "Christian and faith book covers work best when they feel like light coming in. Sunrise over a hill, a quiet path, old paintings and simple, dignified lettering tell readers this book will lift them up.",
+    tips: ["Light is the oldest symbol there is: sunrise, a lamp, a break in the clouds.", "Classic serif lettering like Cinzel feels reverent without being stiff.", "For a devotional, name the number of days in the subtitle.", "Keep a cross small and simple. It says enough."],
+    faq: [["Can I use these covers for a devotional or prayer journal?", "Yes. Pick a design, type your title, and choose the exact size and page count of your book. It works for devotionals, journals, sermons and testimonies."], ["What size should a Christian devotional be?", "5 by 8 and 5.5 by 8.5 inches are both easy to hold and carry. 6 by 9 inches is the common choice for a longer Christian living book."]],
+  },
+  historical: {
+    slug: "historical-fiction-book-covers", noun: "historical fiction", label: "Historical Fiction",
+    intro: "Historical fiction covers put the reader in another time before page one. Real paintings from the period, sailing ships, old cities and carved lettering do that faster than any photo.",
+    tips: ["Use art from the period you write about. Museum paintings that are out of copyright are free to use.", "Classic Roman lettering suits ancient and medieval stories. Art Deco type suits the 1920s.", "Darken the picture behind the title so the words stay easy to read.", "Name the time or place in the subtitle: \"A novel of old Holland\"."],
+    faq: [["Can I use an old painting on my book cover?", "Yes, when the painting is out of copyright and the picture of it is free to use. The paintings in these templates come from museums that release their pictures to the public, so you can use them on a book you sell."], ["What font suits historical fiction?", "Cinzel and Forum for ancient or medieval stories, Playfair Display for the 1700s and 1800s, and Limelight for the 1920s. All are free in Cover Studio."]],
+  },
+  urban: {
+    slug: "urban-fiction-book-covers", noun: "urban fiction", label: "Urban Fiction",
+    intro: "Urban fiction covers are bold and close to the street. City lights, a figure in shadow and a huge title say who this story belongs to.",
+    tips: ["Go big with the title. It should fill the width of the cover.", "Night city lights and neon carry the mood on their own.", "A figure in shadow lets readers picture the character for themselves.", "Writing a series? Keep the same font and layout and change the picture and the color."],
+    faq: [["What font is best for an urban fiction cover?", "Heavy, tall fonts like Anton, League Gothic or Oswald in capitals. They stay readable when the cover is the size of a stamp."], ["How do I make my book series match?", "Pick one design, keep the title and author name in the same place on every book, and change only the picture and the accent color."]],
   },
   western: {
-    slug: "western-book-covers", noun: "western and historical",
-    intro: "Western and historical covers feel weathered and timeless. Dusty earth tones and slab-serif \"wanted poster\" type put readers in another time and place right away.",
-    tips: ["Slab-serif fonts like Rye feel like the old West.", "Dusty browns, tans and cream are the classic palette.", "A lone figure, a horizon or a landmark sets the scene.", "Historical fiction often uses period photos or paintings."],
-    faq: [["What font do western book covers use?", "Slab-serif and \"wanted poster\" fonts like Rye, with a sturdy serif like Bitter for the author name."], ["Can I use these for historical fiction?", "Yes. Swap in a period photo or painting and the earth-tone palettes work well."]],
+    slug: "western-book-covers", noun: "western",
+    intro: "Western covers feel weathered and timeless. Dusty earth tones and slab-serif \"wanted poster\" type put readers in another time and place right away.",
+    tips: ["Slab-serif fonts like Rye feel like the old West.", "Dusty browns, tans and cream are the classic palette.", "A lone figure, a horizon or a landmark sets the scene.", "Weathered type on a clean sky reads better than type on a busy scene."],
+    faq: [["What font do western book covers use?", "Slab-serif and \"wanted poster\" fonts like Rye, with a sturdy serif like Bitter for the author name."], ["Can I use these for historical fiction?", "Yes, and there is a page just for it: <a href=\"/templates/historical-fiction-book-covers/\">historical fiction book covers</a>."]],
   },
 };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
-const faqLd = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
-const faqHtml = (faq) => `  <h2>Quick answers</h2>\n${faq.map(([q, a]) => `  <h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join("\n")}`;
+const faqLd = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
+const faqHtml = (faq) => `  <h2>Quick answers</h2>\n${faq.map(([q, a]) => `  <h3>${esc(q)}</h3>\n  <p>${a.split(/(<a href="\/[^"]*">|<\/a>)/).map((x, i) => (i % 2 ? x : esc(x))).join("")}</p>`).join("\n")}`; // links to our own pages stay links
 
 function page({ path, title, description, schema, body, fonts = [] }) {
   const url = `${SITE}${path}`;
+  // The picture people see when the link is posted: real covers on the template pages, the logo elsewhere.
+  const share = /templates/.test(path)
+    ? { img: "/features/cover-template-designer/img/social-card.jpg", alt: "Five free ready-made book covers from Legenddary SparkPrep" }
+    : { img: "/brand/sparkprep-og.jpg", alt: "Legenddary SparkPrep logo: The Evolution of Self Publishing" };
   const fontLink = fonts.length
     ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${[...new Set(fonts)].map((f) => `family=${f.replace(/ /g, "+")}`).join("&")}&display=swap&text=${encodeURIComponent("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'&- ")}">`
@@ -132,12 +159,12 @@ function page({ path, title, description, schema, body, fonts = [] }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/brand/sparkprep-og.jpg">
+<meta property="og:image" content="${SITE}${share.img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/brand/sparkprep-og.jpg">
-<meta name="twitter:image:alt" content="Legenddary SparkPrep logo: The Evolution of Self Publishing">
+<meta name="twitter:image" content="${SITE}${share.img}">
+<meta name="twitter:image:alt" content="${share.alt}">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/tools/tools.css">
 ${fontLink}
@@ -160,23 +187,16 @@ ${body}
 
 // ---------- Template previews ----------
 const IMG_DIR = new URL("public/templates/img/", ROOT);
-const SAMPLE = { title: "The Last Light", author: "Your Name" };
-function mock(style, layoutKey, layoutName, title) {
-  const pal = PALETTES[style.palette];
-  const key = `${layoutKey}-${style.key}`;
-  const name = `${layoutName} · ${pal.name}`;
-  for (const ext of ["webp", "jpg", "png"]) {
-    if (existsSync(new URL(`${key}.${ext}`, IMG_DIR))) {
-      return `<figure style="margin:0"><div class="mock"><img src="/templates/img/${key}.${ext}" alt="${esc(`${name} ${title} book cover template`)}" loading="lazy" width="150" height="225"></div><figcaption class="mock-cap">${esc(name)}</figcaption></figure>`;
-    }
-  }
-  return `<figure style="margin:0"><div class="mock" role="img" aria-label="${esc(`${name} ${title} book cover template preview`)}" style="background:linear-gradient(160deg,${pal.bg},${pal.bg2});color:${pal.ink}">
-      <div><div class="t" style="font-family:'${style.title}',serif">${esc(SAMPLE.title)}</div><div class="bar" style="background:${pal.accent}"></div></div>
-      <div class="a" style="font-family:'${style.body}',sans-serif;color:${pal.sub}">${esc(SAMPLE.author)}</div></div><figcaption class="mock-cap">${esc(name)}</figcaption></figure>`;
+function mock(d, noun) {
+  if (!existsSync(new URL(`${d.key}.webp`, IMG_DIR))) return "";
+  return `<figure style="margin:0"><div class="mock"><img src="/templates/img/${d.key}.webp" alt="${esc(`${d.name}: ${noun} book cover template`)}" loading="lazy" width="150" height="225"></div><figcaption class="mock-cap">${esc(d.name)}${d.tier === "member" ? " · Members" : " · Free"}</figcaption></figure>`;
 }
 
-const genreStyles = (g) => STYLES.filter((s) => s.genres.includes(g));
-const genreCount = (g) => genreStyles(g).length * LAYOUTS.length;
+const inGenre = (g) => DESIGNS.filter((d) => d.genres.includes(g));
+const genreCount = (g) => inGenre(g).length;
+const freeCount = (g) => inGenre(g).filter((d) => d.tier === "free").length;
+// "12 designs: 5 free for everybody, 7 for members" (says it straight, so nobody opens the page expecting them all free)
+const split = (n, free) => `${free} free for everybody${n > free ? ` and ${n - free} more for SparkPrep members` : ""}`;
 const genreUrl = (g) => `/templates/${COPY[g].slug}/`;
 const realGenres = GENRES.filter(([k]) => k !== "all" && COPY[k] && genreCount(k) > 0);
 
@@ -186,22 +206,21 @@ const STUDIO_FACTS = `<ul>
     <li>Text stays inside the safe area, nothing sits in the barcode box, and spine text stays on the spine.</li>
     <li>${FONT_COUNT ? `${FONT_COUNT} free fonts` : "Hundreds of free fonts"}, your own photos, and an optional AI cover designer.</li>
     <li>Designing is free. A free preview download is included. The full-size print-ready file comes with a SparkPrep book.</li>
+    <li>${FREE} designs are free for everybody. SparkPrep members get ${TOTAL - FREE} more.</li>
   </ul>`;
 
 function genrePage(g, label) {
   const c = COPY[g];
-  const styles = genreStyles(g);
-  const n = genreCount(g);
+  const designs = inGenre(g);
+  const n = designs.length, free = freeCount(g);
   const path = genreUrl(g);
-  const nice = label === "Non-fiction & Business" ? "Nonfiction & Business" : label === "Self-help & Faith" ? "Self-Help & Faith" : label;
-  const shown = [];
-  // Up to 12 previews, mixing this genre's styles across different layouts.
-  LAYOUTS.forEach(([lk, ln]) => styles.forEach((st) => shown.push(mock(st, lk, ln, c.noun))));
+  const nice = c.label || label;
+  const shown = [...designs].sort((x, y) => (x.tier > y.tier) - (x.tier < y.tier)).map((d) => mock(d, c.noun));
   // Targets searches like "free thriller book cover templates" and "romance novel cover layout examples".
-  const title = `Free ${nice} Book Cover Templates: ${n} Layouts`;
-  const description = `Free ${c.noun} book cover design templates and layout examples: ${n} print-ready designs sized for KDP, IngramSpark, Barnes & Noble Press and Lulu, with the right spine width.`;
+  const title = `Free ${nice} Book Cover Templates (${free} of ${n} Free)`;
+  const description = `${n} ${c.noun} book cover design templates and layout examples: ${free} free, the rest for members. Sized for KDP, IngramSpark, Barnes & Noble Press and Lulu, with the right spine width.`;
   const faq = [...c.faq, ["Will these templates fit my book's spine?", "Yes. Each template is built on your book's real cover size, so the spine matches your page count and paper for KDP, IngramSpark, Barnes & Noble Press or Lulu."]];
-  const others = realGenres.filter(([k]) => k !== g).map(([k, l]) => `<a href="${genreUrl(k)}">${esc(l)}</a>`).join("");
+  const others = realGenres.filter(([k]) => k !== g).map(([k, l]) => `<a href="${genreUrl(k)}">${esc(COPY[k].label || l)}</a>`).join("");
   const schema = [
     { "@type": "CollectionPage", name: `Free ${nice} book cover templates`, url: `${SITE}${path}`, description, numberOfItems: n,
       isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary's SparkPrep", alternateName: "SparkPrep", url: `${SITE}/` } },
@@ -210,14 +229,14 @@ function genrePage(g, label) {
   ];
   const body = `  <div class="eyebrow"><a href="/templates/" style="color:inherit">Cover templates</a> · ${esc(nice)}</div>
   <h1>Free ${esc(nice)} Book Cover Templates</h1>
-  <p class="lead">${n} free ${esc(c.noun)} book cover templates, ready for print. Browse the ${esc(c.phrase || c.noun)} cover layout examples below, pick one, type your title, and SparkPrep sizes the whole cover (front, spine and back) to your book.</p>
+  <p class="lead">${n} ${esc(c.noun)} book cover templates, ready for print: ${split(n, free)}. Browse the ${esc(c.phrase || c.noun)} cover layout examples below, pick one, type your title, and SparkPrep sizes the whole cover (front, spine and back) to your book.</p>
   <div class="card" id="what"><p style="margin:0"><strong>What is a ${esc(c.noun)} book cover template?</strong> It's a ready-made ${esc(c.noun)} cover design with the fonts, colors and layout already set. You type your title and author name, add a picture if you want, and SparkPrep sizes the front, spine and back to your book's trim size and page count, so it's ready to print on KDP or IngramSpark.</p></div>
   <a class="btn" href="/cover-studio?genre=${g}">Open the ${esc(nice)} templates</a>
 
   <h2>${esc((c.phrase || c.noun).charAt(0).toUpperCase() + (c.phrase || c.noun).slice(1))} cover layout examples</h2>
-  <p class="note">Shown with a sample title. In Cover Studio every template shows your own title and author name.</p>
+  <p class="note">Shown with a sample title. In Cover Studio every template shows your own title and author name. &quot;Free&quot; designs are for everybody. &quot;Members&quot; designs come with <a href="/pricing">SparkPrep membership</a>.</p>
   <div class="mocks">
-    ${shown.slice(0, 12).join("\n    ")}
+    ${shown.join("\n    ")}
   </div>
 
   <h2>What makes a great ${esc(c.noun)} cover</h2>
@@ -226,8 +245,8 @@ function genrePage(g, label) {
 
   <h2>Fonts and colors in these templates</h2>
   <div class="table-wrap"><table>
-    <tr><th>Style</th><th>Title font</th><th>Second font</th><th>Colors</th></tr>
-${styles.map((st) => { const p = PALETTES[st.palette]; return `    <tr><td>${esc(p.name)}</td><td>${esc(st.title)}</td><td>${esc(st.body)}</td><td>${[p.bg, p.bg2, p.ink, p.accent].map((col) => `<span title="${col}" style="display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #444;background:${col};margin-right:3px;vertical-align:middle"></span>`).join("")}</td></tr>`; }).join("\n")}
+    <tr><th>Design</th><th>Title font</th><th>Second font</th><th>Colors</th></tr>
+${designs.map((d) => `    <tr><td>${esc(d.name)}</td><td>${esc(d.title)}</td><td>${esc(d.body)}</td><td>${d.colors.map((col) => `<span title="${col}" style="display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #444;background:${col};margin-right:3px;vertical-align:middle"></span>`).join("")}</td></tr>`).join("\n")}
   </table></div>
   <p class="note">All fonts are free Google Fonts with open licenses, so you can use them on a book you sell.</p>
 
@@ -253,34 +272,37 @@ ${faqHtml(faq)}
     <li><a href="/guides/">Print rejection fix guides</a></li>
   </ul>
 `;
-  return { path, html: page({ path, title, description, schema, body, fonts: styles.flatMap((s) => [s.title, s.body]) }) };
+  return { path, html: page({ path, title, description, schema, body, fonts: [] }) };
 }
+
+// The cover that stands for each genre on the hub (otherwise its first design).
+const HUB_COVER = { thriller: "g-informant", romance: "g-old-roses", fantasy: "g-castle", scifi: "g-totality", horror: "g-memento", literary: "g-clearing", historical: "g-warship", urban: "g-neon-man", memoir: "g-harvest-road", business: "g-look-up", nonfiction: "g-map-lines", selfhelp: "g-the-leap", faith: "g-three-crosses", children: "g-sleepy-moon", poetry: "g-hazy-peak", western: "g-red-mesa" };
 
 function templatesHub() {
   const path = "/templates/";
-  const title = `${TOTAL} Free Book Cover Templates for KDP & IngramSpark`;
-  const description = `${TOTAL} free book cover templates in ${realGenres.length} genres, sized for your exact book: front, spine and back. For Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.`;
+  const title = "Free Book Cover Templates for KDP & IngramSpark";
+  const description = `${TOTAL} book cover templates in ${realGenres.length} genres, ${FREE} of them free, sized for your exact book: front, spine and back. For Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.`;
   const faq = [
-    ["Are SparkPrep's book cover templates really free?", "Yes. Every template, font and design tool in Cover Studio is free to use. A free preview download is included; the full-size print-ready file comes with a SparkPrep book."],
+    ["Are SparkPrep's book cover templates really free?", `${FREE} of them are free for everybody, and so is every font and design tool in Cover Studio. SparkPrep members get ${TOTAL - FREE} more designs. A free preview download is included; the full-size print-ready file comes with a SparkPrep book.`],
     ["Do the templates work for KDP and IngramSpark?", "Yes. Each template is built on your book's real cover size for Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu, so the spine and bleed are right."],
     ["Can I change the fonts and colors?", "Yes. Click any word or shape to change it, swap fonts, add your own photo, or start from a blank cover."],
   ];
   const cards = realGenres.map(([k, l]) => {
-    const st = genreStyles(k)[0];
+    const pick = HUB_COVER[k] ? DESIGNS.find((d) => d.key === HUB_COVER[k]) : inGenre(k)[0], name = COPY[k].label || l;
     return `  <div class="card" style="display:flex;gap:16px;align-items:center">
-    <div style="width:84px;flex:none">${mock(st, LAYOUTS[0][0], LAYOUTS[0][1], COPY[k].noun).replace(/<figcaption[\s\S]*?<\/figcaption>/, "")}</div>
-    <div><h2 style="margin:0 0 4px;font-size:21px"><a href="${genreUrl(k)}">${esc(l)} book cover templates</a></h2>
-    <p style="margin:0">${genreCount(k)} free templates. ${esc(COPY[k].intro.split(". ")[0])}.</p></div></div>`;
+    <div style="width:84px;flex:none">${mock(pick, COPY[k].noun).replace(/<figcaption[\s\S]*?<\/figcaption>/, "")}</div>
+    <div><h2 style="margin:0 0 4px;font-size:21px"><a href="${genreUrl(k)}">${esc(name)} book cover templates</a></h2>
+    <p style="margin:0">${genreCount(k)} designs, ${freeCount(k)} free. ${esc(COPY[k].intro.split(". ")[0])}.</p></div></div>`;
   }).join("\n");
   const schema = [
     { "@type": "CollectionPage", name: "Free book cover templates", url: `${SITE}${path}`, description, numberOfItems: TOTAL },
-    { "@type": "ItemList", itemListElement: realGenres.map(([k, l], i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${genreUrl(k)}`, name: `${l} book cover templates` })) },
+    { "@type": "ItemList", itemListElement: realGenres.map(([k, l], i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${genreUrl(k)}`, name: `${COPY[k].label || l} book cover templates` })) },
     crumbs([["SparkPrep", `${SITE}/`], ["Cover templates", `${SITE}${path}`]]),
     faqLd(faq),
   ];
   const body = `  <div class="eyebrow">Free cover templates</div>
-  <h1>${TOTAL} Free Book Cover Templates</h1>
-  <p class="lead">Pick your genre, pick a template, type your title. SparkPrep's Cover Studio sizes the whole cover (front, spine and back) to your exact book, ready for KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
+  <h1>Free Book Cover Templates</h1>
+  <p class="lead">${TOTAL} real cover designs: ${split(TOTAL, FREE)}. Pick your genre, pick a template, type your title. SparkPrep's Cover Studio sizes the whole cover (front, spine and back) to your exact book, ready for KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
   <a class="btn" href="/cover-studio">Open Cover Studio</a>
 
 ${cards}
@@ -304,7 +326,7 @@ ${faqHtml(faq)}
     <li><a href="/tools/">Free self-publishing tools</a></li>
   </ul>
 `;
-  return { path, html: page({ path, title, description, schema, body, fonts: realGenres.map(([k]) => genreStyles(k)[0].title) }) };
+  return { path, html: page({ path, title, description, schema, body, fonts: [] }) };
 }
 
 // ---------- Free book formatting guide ----------
@@ -482,9 +504,9 @@ count()})();
 function authorTemplates() {
   const path = "/free-indie-author-templates/";
   const title = "Free Indie Author Templates: Covers, Interiors & Checklists";
-  const description = `Free templates for indie authors: ${TOTAL} book cover templates in ${realGenres.length} genres, book interior styles, a printable KDP cover template, a manuscript checklist and a formatting guide.`;
+  const description = `Free templates for indie authors: ${FREE} free book cover templates in ${realGenres.length} genres, book interior styles, a printable KDP cover template, a manuscript checklist and a formatting guide.`;
   const items = [
-    ["Book cover templates", `${TOTAL} free full-wrap cover templates (front, spine and back) in ${realGenres.length} genres, sized to your exact book.`, "/templates/", "Browse cover templates"],
+    ["Book cover templates", `${FREE} free full-wrap cover templates (front, spine and back), plus ${TOTAL - FREE} for members, in ${realGenres.length} genres, sized to your exact book.`, "/templates/", "Browse cover templates"],
     ["Printable KDP cover template", "Enter your trim size, page count and paper to download a 300 DPI cover template showing the bleed, spine, safe area and barcode box.", "/kdp-cover-calculator/", "Make my cover template"],
     ["Book interior styles", "Import your Word file into Interior Studio and pick a book style. Margins are set to your printer's own rules, and you see real printed pages as you go.", "/interior-studio", "Open Interior Studio"],
     ["Manuscript checklist", "A printable checklist for grammar, front matter, interior, cover and the final checks before upload.", "/free-manuscript-checklist/", "Get the checklist"],
@@ -510,7 +532,7 @@ ${items.map(([n, d, h, b]) => `  <div class="card"><h2 style="margin-top:0"><a h
     <p>${esc(d)}</p><a class="btn ghost" href="${h}">${esc(b)}</a></div>`).join("\n")}
 
   <h2>Cover templates by genre</h2>
-  <p class="chips">${realGenres.map(([k, l]) => `<a href="${genreUrl(k)}">${esc(l)} (${genreCount(k)})</a>`).join("")}</p>
+  <p class="chips">${realGenres.map(([k, l]) => `<a href="${genreUrl(k)}">${esc(COPY[k].label || l)} (${genreCount(k)})</a>`).join("")}</p>
 
   <section class="cta">
     <h2>Templates done? Make sure the printer says yes.</h2>

@@ -1,25 +1,12 @@
 import { panelsOf } from "./specs";
+import { GALLERY_GENRES, buildDesign, galleryDesign } from "./gallery";
 
-// Free cover templates. Each one is a layout (where things sit) paired with a style (colours + a font pair +
-// the genres it suits). Layouts are written against the book's real panels, in inches, so every template
+// The covers people pick from are in gallery.js. What's here is what the AI cover designer builds on: a layout
+// (where things sit) paired with a style (colours + a font pair + the genres it suits). Layouts are written against the book's real panels, in inches, so every template
 // fits any trim size, page count, binding and distributor: the front stays on the front, the spine text stays
 // inside the spine, nothing is placed in the barcode area, and text stays inside the safe margin.
 
-export const GENRES = [
-  ["all", "All genres"],
-  ["thriller", "Thriller & Mystery"],
-  ["romance", "Romance"],
-  ["fantasy", "Fantasy"],
-  ["scifi", "Sci-Fi"],
-  ["horror", "Horror"],
-  ["literary", "Literary Fiction"],
-  ["memoir", "Memoir & Biography"],
-  ["nonfiction", "Non-fiction & Business"],
-  ["selfhelp", "Self-help & Faith"],
-  ["children", "Children's"],
-  ["poetry", "Poetry"],
-  ["western", "Western & Historical"],
-];
+export const GENRES = GALLERY_GENRES;
 
 export const PALETTES = {
   noir: { name: "Noir", bg: "#0d0d0f", bg2: "#1f232b", ink: "#f5f1e8", sub: "#b8b2a7", accent: "#c8102e" },
@@ -339,6 +326,8 @@ export const STYLE_KEYS = STYLES.map((s) => s.key);
 
 /** Build a template's objects (inches, absolute on the wrap) for this book and these words. */
 export function buildTemplate(templateKey, geo, words) {
+  const design = galleryDesign(templateKey);
+  if (design) return { template: design, palette: null, objects: buildDesign(design, geo, { ...DEFAULT_TEXT, ...words }) };
   const [lay, sty] = String(templateKey || "").split("-");
   if (ART_LAYOUTS.includes(lay) && STYLE_BY_KEY[sty]) {
     const ast = STYLE_BY_KEY[sty], apal = PALETTES[ast.palette];
@@ -364,12 +353,6 @@ export function buildTemplate(templateKey, geo, words) {
       ...parts.front,
     ],
   };
-}
-
-/** Templates to show first for a genre, then everything else. */
-export function templatesFor(genre) {
-  if (!genre || genre === "all") return TEMPLATES;
-  return TEMPLATES.filter((t) => t.genres.includes(genre));
 }
 
 export function styleFor(key) {

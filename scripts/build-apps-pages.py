@@ -204,7 +204,7 @@ d_body = f'''  <div class="eyebrow">Official definition · First published Novem
 {POSITIONING}
   <h2>How Legenddary SparkPrep works as an A.P.P.S.</h2>
   <ul>
-    <li><strong>Make it:</strong> <a href="/cover-studio">Cover Studio</a> (free cover designer, <a href="/templates/">224 templates</a>) and <a href="/interior-studio">Interior Studio</a> (free book formatting and typesetting with Word import), plus AI writing help.</li>
+    <li><strong>Make it:</strong> <a href="/cover-studio">Cover Studio</a> (free cover designer, <a href="/templates/">30 free cover designs</a>) and <a href="/interior-studio">Interior Studio</a> (free book formatting and typesetting with Word import), plus AI writing help.</li>
     <li><strong>Check it:</strong> the whole cover and every inside page against the rules of Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu: <a href="/specs">trim size, bleed and margins</a>, spine width, colors, the 240% ink limit, <a href="/image-dpi-checker/">picture sharpness</a> and fonts. This is the preflight check; <a href="/audit">try it free</a>.</li>
     <li><strong>Fix it:</strong> SparkPrep fixes what it safely can (the prepress step), and tells you plainly when something needs new art. <a href="/ingramspark-rejection-fixes/">See the rejection messages it fixes</a>.</li>
     <li><strong>Double-check it:</strong> each repair is checked again by a separate step before it is accepted.</li>
@@ -493,7 +493,7 @@ e_body = f'''  <div class="eyebrow">The Evolution of Self-Publishing</div>
   <h2>What makes SparkPrep the next step</h2>
   <p>SparkPrep doesn't add one more tool to the pile. It replaces the pile with one system:</p>
   <ul>
-    <li><strong>Make it:</strong> free Cover Studio (224 templates) and Interior Studio (import your Word file), plus AI writing help.</li>
+    <li><strong>Make it:</strong> free Cover Studio (30 free cover designs) and Interior Studio (import your Word file), plus AI writing help.</li>
     <li><strong>Check it:</strong> the whole cover and every inside page against the rules of Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu.</li>
     <li><strong>Fix it:</strong> SparkPrep fixes what it safely can, and tells you plainly when something needs new art from you.</li>
     <li><strong>Double-check it:</strong> every repair is checked again by a separate step before it's accepted.</li>

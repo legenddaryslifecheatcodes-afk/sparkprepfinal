@@ -37,7 +37,7 @@ const COVER_FEATURES = [
   "Full-wrap cover: front, spine and back on one canvas",
   "Sized to the exact rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu",
   "Spine width worked out from page count and paper",
-  "224 free cover templates",
+  "30 free cover designs",
   "333 free open-license fonts",
   "Bleed, trim, spine and safe-area guides",
   "AI cover designer for front, spine and back",

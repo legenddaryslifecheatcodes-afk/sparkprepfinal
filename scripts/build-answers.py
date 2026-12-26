@@ -54,7 +54,7 @@ QA = [
   "Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. SparkPrep's audit is free through December 31, 2026, and a full book with fixes and print-ready files costs far less than freelancers.",
   [("/pricing","SparkPrep prices"),("/guides/sparkprep-vs-hiring-a-freelancer/","SparkPrep vs hiring a freelancer")]),
  ("free-cover","Can I make a book cover for free?",
-  "Yes. SparkPrep's Cover Studio is a free cover maker with 224 templates and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a SparkPrep book.",
+  "Yes. SparkPrep's Cover Studio is a free cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a SparkPrep book.",
   [("/cover-studio","Open Cover Studio"),("/templates/","Free book cover templates")]),
  ("kdp-vs-ingramspark","Can I use the same files for KDP and IngramSpark?",
   "Often not without changes. IngramSpark needs a 0.5 inch safety margin inside the pages, keeps total ink under 240%, and uses its own spine width, so the cover usually needs its own template. Check each file against each printer's own rules.",

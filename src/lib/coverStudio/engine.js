@@ -1,8 +1,8 @@
 import {
-  Canvas, Rect, Circle, Polygon, Line, Textbox, FabricImage, Gradient, Shadow, filters,
+  config, Canvas, Rect, Circle, Polygon, Line, Path, Textbox, FabricImage, Gradient, Shadow, filters,
   setFilterBackend, Canvas2dFilterBackend,
 } from "fabric";
-import { panelsOf, PANEL_LABELS } from "./specs";
+import { panelsOf, spotRect, spineSize, spineWords, PANEL_LABELS } from "./specs";
 import { buildTemplate } from "./templates";
 import { fontStack, loadFonts } from "./fonts";
 
@@ -12,7 +12,7 @@ import { fontStack, loadFonts } from "./fonts";
 
 export const PPI = 60;
 const PRINT_DPI = 300;
-const PROPS = ["sp_role", "sp_panel", "sp_upper", "sp_fit", "sp_box", "sp_photo", "sp_ai", "selectable", "evented", "lockMovementX", "lockMovementY", "hasControls"];
+const PROPS = ["sp_role", "sp_panel", "sp_upper", "sp_fit", "sp_w", "sp_box", "sp_photo", "sp_ai", "sp_at", "sp_art", "sp_follow", "selectable", "evented", "lockMovementX", "lockMovementY", "hasControls"];
 const HISTORY_MAX = 60;
 
 // Image filters on big cover photos need the 2D backend; the WebGL one silently crops past 2048px.
@@ -41,13 +41,28 @@ function fillOf(fill, w, h) {
   return new Gradient({ type: "linear", gradientUnits: "pixels", coords, colorStops: [{ offset: 0, color: a }, { offset: 1, color: b }] });
 }
 
+// Lettering that shines like foil: a gradient measured on the words themselves, whatever size they end up.
+function inkOf(fill) {
+  if (!fill || typeof fill === "string") return fill;
+  return new Gradient({
+    type: "linear", gradientUnits: "percentage", coords: { x1: 0, y1: 0, x2: fill.dir === "d" ? 1 : 0, y2: 1 },
+    colorStops: fill.stops.map(([offset, color]) => ({ offset, color })),
+  });
+}
+
+// The spine carries the title full size and the author a little smaller.
+const SPINE_SHARE = { spine_title: 1, spine_author: 0.72 };
 const WORD_FOR_ROLE = { title: "title", spine_title: "title", subtitle: "subtitle", author: "author", spine_author: "author", tagline: "tagline", blurb: "blurb", flap_blurb: "blurb", bio: "bio" };
 export const wordFor = (role) => WORD_FOR_ROLE[role];
 
 export function makeObject(d) {
-  const base = { sp_role: d.role || "deco", sp_panel: d.panel || "full", opacity: d.opacity ?? 1 };
+  const base = { sp_role: d.role || "deco", sp_panel: d.panel || "full", opacity: d.opacity ?? 1, visible: !d.hidden };
+  if (d.at) base.sp_at = d.at;
+  if (d.follow) base.sp_follow = d.follow;
+  if (d.blend) base.globalCompositeOperation = d.blend;
   if (d.locked) Object.assign(base, { selectable: false, evented: false, lockMovementX: true, lockMovementY: true, hasControls: false });
-  const stroke = d.stroke ? { stroke: d.stroke, strokeWidth: px(d.strokeW || 0.02), strokeUniform: true } : {};
+  // With no outline the width must be 0: Fabric otherwise shifts the shape half a pixel, a hairline gap at the cover's edge.
+  const stroke = d.stroke ? { stroke: d.stroke, strokeWidth: px(d.strokeW || 0.02), strokeUniform: true } : { strokeWidth: 0 };
   if (d.type === "rect") {
     const w = px(d.w), h = px(d.h);
     return new Rect({ ...base, ...stroke, left: px(d.x), top: px(d.y), width: w, height: h, rx: px(d.rx || 0), ry: px(d.rx || 0), fill: fillOf(d.fill, w, h), sp_photo: d.role === "photo" });
@@ -60,6 +75,12 @@ export function makeObject(d) {
     const pts = d.points.map(([x, y]) => ({ x: px(x), y: px(y) }));
     return new Polygon(pts, { ...base, ...stroke, fill: fillOf(d.fill, 1, 1) });
   }
+  if (d.type === "path") {
+    const p = new Path(d.d, { ...base, ...stroke, fill: d.fill || "transparent" });
+    const k = px(d.w) / p.width;
+    p.set({ scaleX: k, scaleY: k, originX: "center", originY: "center", left: px(d.x + d.w / 2), top: px(d.y) });
+    return p;
+  }
   if (d.type === "line") {
     return new Line([px(d.x1), px(d.y1), px(d.x2), px(d.y2)], { ...base, stroke: d.stroke, strokeWidth: px(d.strokeW || 0.02) });
   }
@@ -68,12 +89,15 @@ export function makeObject(d) {
       ...base,
       left: px(d.x), top: px(d.y), width: px(d.w),
       originX: d.originX || "left", originY: d.originY || "top", angle: d.angle || 0,
-      fontFamily: d.font, fontSize: px(d.size), fill: d.fill, textAlign: d.align || "center",
+      fontFamily: d.font, fontSize: px(d.size), fill: inkOf(d.fill), textAlign: d.align || "center",
       fontWeight: d.weight || "normal", fontStyle: d.italic ? "italic" : "normal",
       charSpacing: d.spacing || 0, lineHeight: d.lineHeight || 1.1,
-      sp_upper: !!d.upper, sp_fit: d.maxLines === 1,
+      sp_upper: !!d.upper, sp_fit: d.maxLines === 1, sp_w: d.maxLines === 1 ? px(d.w) : null,
       sp_box: d.box ? { w: px(d.w), h: px(d.box.h), max: px(d.size), v: d.box.v || "top", one: !!d.box.one, fresh: true } : null,
-      shadow: d.shadow ? new Shadow({ color: "rgba(0,0,0,0.55)", blur: px(0.08), offsetX: 0, offsetY: px(0.02) }) : null,
+      ...(d.outline ? { stroke: d.outline, strokeWidth: px(d.outlineW || 0.05), paintFirst: "stroke", strokeLineJoin: "round" } : {}),
+      shadow: d.shadow ? new Shadow({
+        color: d.shadow.color || "rgba(0,0,0,0.55)", blur: px(d.shadow.blur ?? 0.08), offsetX: px(d.shadow.x || 0), offsetY: px(d.shadow.y ?? 0.02),
+      }) : null,
       splitByGrapheme: false,
     });
     return tb;
@@ -81,12 +105,45 @@ export function makeObject(d) {
   return null;
 }
 
+/** Fills a spot on the cover with a picture, edge to edge, keeping its shape. fx / fy say which part of the picture
+ *  matters most, so that part stays in view when a different book size needs a different crop. */
+export function placeArt(img, geo) {
+  const at = img.sp_at, r = spotRect(geo, at);
+  const { fx = 0.5, fy = 0.5, flip = false } = img.sp_art || {};
+  const el = img.getElement(), nw = el.naturalWidth || el.width, nh = el.naturalHeight || el.height;
+  const ratio = r.w / r.h;
+  const cw = Math.min(nw, nh * ratio), ch = Math.min(nh, nw / ratio);
+  img.set({
+    originX: "left", originY: "top", angle: 0, flipX: flip,
+    cropX: Math.min(Math.max(nw * fx - cw / 2, 0), nw - cw), cropY: Math.min(Math.max(nh * fy - ch / 2, 0), nh - ch),
+    width: cw, height: ch, scaleX: px(r.w) / cw, scaleY: px(r.h) / ch, left: px(r.x), top: px(r.y),
+  });
+  img.setCoords();
+}
+
+/** Every object of a template, pictures included. `small` loads the little copies the template picker uses. */
+export async function makeObjects(list, geo, { small = false } = {}) {
+  const made = await Promise.all(list.map(async (d) => {
+    if (d.type !== "image") return makeObject(d);
+    const img = await FabricImage.fromURL(small ? d.src.replace("/cover-art/", "/cover-art/small/") : d.src, { crossOrigin: "anonymous" });
+    img.set({
+      sp_role: "art", sp_panel: d.panel || "full", sp_at: d.at, sp_art: { fx: d.fx, fy: d.fy, flip: !!d.flip }, opacity: d.opacity ?? 1,
+      lockMovementX: true, lockMovementY: true, lockScalingX: true, lockScalingY: true, lockRotation: true, hasControls: false,
+      ...(d.behind ? { selectable: false, evented: false } : {}),
+    });
+    placeArt(img, geo);
+    return img;
+  }));
+  return made.filter(Boolean);
+}
+
 /** A title (or any text with a box) set as large as its box allows, whatever the words are: long titles get
  *  smaller type or more lines, short ones get big type. Dropped as soon as the author picks a size by hand. */
 export function fitBox(tb) {
   const b = tb.sp_box;
   if (!b || tb.type !== "textbox") return;
-  const was = b.fresh ? b.h : tb.calcTextHeight();
+  // How tall the words stood before (Fabric re-measures as soon as the text changes, so it is kept here).
+  const was = b.fresh ? b.h : b.tall ?? tb.calcTextHeight();
   const fits = (size) => {
     tb.set({ width: b.w, fontSize: size });
     tb.initDimensions();
@@ -100,16 +157,30 @@ export function fitBox(tb) {
   const k = { top: 0, middle: 0.5, bottom: 1 }[b.v] || 0;
   const shift = (was - tb.calcTextHeight()) * k * (tb.scaleY || 1);
   if (shift && !tb.angle) tb.set("top", tb.top + shift);
-  if (b.fresh) tb.sp_box = { ...b, fresh: false };
+  tb.sp_box = { ...b, fresh: false, tall: tb.calcTextHeight() };
   tb.setCoords();
 }
 
-/** Shrinks a one-line text (spine title / author) until it fits on one line. */
+/** A subtitle that belongs under the title sits right below its last line, however many lines the title takes. */
+export function settle(objects) {
+  for (const o of objects) {
+    if (!o.sp_follow) continue;
+    const lead = objects.find((x) => x.sp_role === o.sp_follow && x.sp_panel === o.sp_panel && x.type === "textbox");
+    if (!lead || !lead.text || lead.angle || o.angle) continue;
+    o.set("top", lead.top + lead.calcTextHeight() * (lead.scaleY || 1) + px(0.13));
+    o.setCoords();
+  }
+}
+
+/** Shrinks a one-line text (spine title / author) until it fits on one line. A long name with no gaps in it
+ *  pushes its box wider instead of wrapping, so the box's own width (sp_w) is the limit. */
 export function fitOneLine(tb) {
   if (!tb.sp_fit || !tb.text) return;
+  const w = tb.sp_w || tb.width;
+  if (tb.sp_w) tb.set("width", w);
   tb.initDimensions?.();
-  for (let i = 0; i < 30 && tb.textLines && tb.textLines.length > 1 && tb.fontSize > 4; i++) {
-    tb.set("fontSize", tb.fontSize * 0.92);
+  for (let i = 0; i < 30 && tb.textLines && (tb.textLines.length > 1 || tb.width > w + 1) && tb.fontSize > 4; i++) {
+    tb.set({ fontSize: tb.fontSize * 0.92, width: w });
     tb.initDimensions?.();
   }
 }
@@ -137,13 +208,20 @@ export class CoverEngine {
     c.on("selection:cleared", sel);
     c.on("object:modified", (e) => {
       // Dragging a text box wider or narrower by hand means the author has taken over its size.
-      if (e.action === "resizing" && e.target?.sp_box) e.target.sp_box = null;
+      if (e.action === "resizing" && e.target) { e.target.sp_box = null; e.target.sp_w = null; }
+      // Same for anything placed edge to edge: once moved by hand, it stays where it was put.
+      if (e.target?.sp_at) { e.target.sp_at = null; e.target.sp_art = null; }
+      if (e.target) {
+        e.target.sp_follow = null;
+        this.objects().forEach((o) => { if (o.sp_follow === e.target.sp_role) o.sp_follow = null; });
+      }
       this.tagPanel(e.target); this.commit(); sel();
     });
     c.on("text:changed", (e) => {
       const t = e.target;
       fitOneLine(t);
       fitBox(t);
+      settle(this.objects());
       const word = wordFor(t.sp_role);
       if (word) this.cb.onWordEdited?.(word, t.text, t);
     });
@@ -191,7 +269,7 @@ export class CoverEngine {
     if (old && remap) this.remap(old, geo);
     // Below the printer's minimum page count the spine may not carry words at all.
     this.objects().filter((o) => o.sp_role === "spine_title" || o.sp_role === "spine_author")
-      .forEach((o) => { o.visible = geo.spine_text_allowed !== false; });
+      .forEach((o) => { o.visible = spineWords(geo); });
     this.drawGuides();
     this.commit();
   }
@@ -201,6 +279,7 @@ export class CoverEngine {
     const newP = Object.fromEntries(panelsOf(newGeo.full_cover).map((p) => [p.key, p]));
     const of = oldGeo.full_cover, nf = newGeo.full_cover;
     for (const o of this.objects()) {
+      if (o.sp_at && this.placeAt(o, newGeo)) continue;
       if (o.sp_role === "bg") {
         o.set({ left: 0, top: 0, scaleX: 1, scaleY: 1, width: px(nf.total_width), height: px(nf.total_height) });
         if (o.fill && typeof o.fill === "object") o.set("fill", this.regradient(o.fill, px(nf.total_width), px(nf.total_height)));
@@ -225,8 +304,9 @@ export class CoverEngine {
       if (key === "spine") {
         nx = b.x + b.w / 2;
         if (o.type === "textbox") {
-          const room = Math.max(0.06, (b.w - 0.125) / 1.3);
-          o.set({ width: o.width * sy, fontSize: Math.min(o.fontSize * sy, px(room)) });
+          const room = px(spineSize(b.w));
+          if (o.sp_w) o.sp_w *= sy;
+          o.set({ width: o.sp_w || o.width * sy, fontSize: o.sp_w ? room * SPINE_SHARE[o.sp_role] || o.fontSize : Math.min(o.fontSize * sy, room) });
           fitOneLine(o);
         } else {
           o.set({ scaleY: o.scaleY * sy, scaleX: o.scaleX * (b.w / Math.max(0.01, a.w)) });
@@ -261,7 +341,29 @@ export class CoverEngine {
         clip.setCoords();
       }
     }
+    settle(this.objects());
     this.canvas.requestRenderAll();
+  }
+
+  /** Lays an edge-to-edge piece (art, shading, a band or a frame) onto this book size. */
+  placeAt(o, geo = this.geo) {
+    if (o.type === "image") { placeArt(o, geo); return true; }
+    const r = spotRect(geo, o.sp_at);
+    o.visible = !!r; // flap words wait, hidden, until the book has a dust jacket
+    if (!r) return true;
+    const w = px(r.w), h = px(r.h);
+    if (o.type === "textbox") {
+      const b = o.sp_box;
+      if (!b) return false; // the author set this size by hand, so it moves like anything else they placed
+      o.sp_box = { ...b, w, h, max: b.max * (w / b.w), fresh: true };
+      o.set({ left: px(r.x), top: px(r.y), width: w, scaleX: 1, scaleY: 1, angle: 0 });
+      fitBox(o);
+      return true;
+    }
+    o.set({ left: px(r.x), top: px(r.y), width: w, height: h, scaleX: 1, scaleY: 1 });
+    if (o.fill && typeof o.fill === "object") o.set("fill", this.regradient(o.fill, w, h));
+    o.setCoords();
+    return true;
   }
 
   regradient(g, w, h) {
@@ -328,16 +430,28 @@ export class CoverEngine {
   async applyTemplate(key, words) {
     const { objects, template } = buildTemplate(key, this.geo, words);
     await loadFonts(template.fonts);
-    // Keep the author's own pictures: a new template replaces the design, not their photos.
-    const keep = this.objects().filter((o) => o.type === "image");
+    const next = await makeObjects(objects, this.geo);
+    // A new template replaces the design and any picture that filled the cover (Undo brings it back). Smaller
+    // pictures the author added, like a logo or an author photo, stay, just under the words.
+    const { front } = Object.fromEntries(panelsOf(this.geo.full_cover).map((p) => [p.key, p]));
+    const pics = this.objects().filter((o) => o.type === "image" && o.sp_role !== "art");
+    const keep = pics.filter((o) => {
+      const r = o.clipPath || o.getBoundingRect();
+      return o.sp_panel !== "full" && (r.width * r.height) < px(front.w) * px(front.h) * 0.5;
+    });
     this.silent++;
     this.objects().forEach((o) => this.canvas.remove(o));
-    objects.map(makeObject).filter(Boolean).forEach((o) => { fitOneLine(o); fitBox(o); this.canvas.add(o); });
-    keep.forEach((o) => this.canvas.add(o));
+    next.forEach((o) => { fitOneLine(o); fitBox(o); this.canvas.add(o); });
+    settle(next);
+    keep.forEach((o) => {
+      this.canvas.add(o);
+      const firstText = this.canvas.getObjects().findIndex((x) => x.type === "textbox" && !x.sp_guide);
+      if (firstText > 0) this.canvas.moveObjectTo(o, firstText);
+    });
     this.silent--;
     this.drawGuides();
     this.commit();
-    return template;
+    return { ...template, swappedPicture: keep.length < pics.length };
   }
 
   /** Puts the book's words into every text box that shows them (title on the front and the spine, ...). */
@@ -350,14 +464,14 @@ export class CoverEngine {
       if (o.text !== next) {
         o.set("text", next);
         if (o.sp_fit) {
-          o.set("fontSize", Math.max(o.fontSize, o.sp_fitMax || o.fontSize));
+          if (o.sp_w && SPINE_SHARE[o.sp_role]) o.set("fontSize", px(spineSize(this.geo.full_cover.spine_width)) * SPINE_SHARE[o.sp_role]);
           fitOneLine(o);
         }
         fitBox(o);
         changed = true;
       }
     }
-    if (changed) { this.canvas.requestRenderAll(); this.commitSoon(); }
+    if (changed) { settle(this.objects()); this.canvas.requestRenderAll(); this.commitSoon(); }
   }
 
   centerOf(panelKey = "front") {
@@ -407,6 +521,8 @@ export class CoverEngine {
 
   /** Adds a picture. `mode`: "front" (sized to the front cover), "wrap" (covers the whole wrap, behind the words). */
   async addImage(url, mode = "front", { ai = false } = {}) {
+    const art = this.objects().filter((o) => o.type === "image" && o.sp_role === "art");
+    if (art.length && mode === "front") return this.swapArt(url, art);
     const img = await FabricImage.fromURL(url, { crossOrigin: "anonymous" });
     img.set({ sp_role: "image", originX: "center", originY: "center", sp_ai: ai });
     const fc = this.geo.full_cover;
@@ -415,6 +531,7 @@ export class CoverEngine {
       img.set({ left: px(fc.total_width / 2), top: px(fc.total_height / 2), scaleX: s, scaleY: s, sp_panel: "full" });
       this.canvas.add(img);
       // Just above the background colour, under every word.
+      art.forEach((o) => this.canvas.remove(o));
       const bgIdx = this.canvas.getObjects().findIndex((o) => o.sp_role === "bg");
       this.canvas.moveObjectTo(img, bgIdx + 1);
       this.canvas.setActiveObject(img);
@@ -451,6 +568,33 @@ export class CoverEngine {
     this.canvas.requestRenderAll();
     this.commit();
     return img;
+  }
+
+  /** Puts the author's own picture where the template's art is, so the shading and lettering still work with it. */
+  async swapArt(url, art) {
+    this.silent++;
+    let main = null;
+    for (const old of art) {
+      const img = await FabricImage.fromURL(url, { crossOrigin: "anonymous" });
+      img.set({
+        sp_role: "art", sp_panel: old.sp_panel, sp_at: old.sp_at, sp_art: { fx: 0.5, fy: 0.4, flip: old.sp_art?.flip }, opacity: old.opacity,
+        selectable: old.selectable, evented: old.evented,
+        lockMovementX: true, lockMovementY: true, lockScalingX: true, lockScalingY: true, lockRotation: true, hasControls: false,
+      });
+      if (!img.sp_at) img.sp_at = { area: "front" };
+      placeArt(img, this.geo);
+      const z = this.canvas.getObjects().indexOf(old);
+      this.canvas.remove(old);
+      this.canvas.add(img);
+      this.canvas.moveObjectTo(img, z);
+      if (old.selectable) main = img;
+    }
+    this.silent--;
+    if (main) this.canvas.setActiveObject(main);
+    this.keepGuidesOnTop();
+    this.canvas.requestRenderAll();
+    this.commit();
+    return main;
   }
 
   addAndSelect(o) {
@@ -498,12 +642,13 @@ export class CoverEngine {
         t.applyFilters();
         delete p.filters;
       }
-      if ("fontSize" in p && t.sp_box) t.sp_box = null;
+      if ("fontSize" in p) { t.sp_box = null; t.sp_w = null; }
       t.set(p);
       if (t.type === "textbox") { fitOneLine(t); fitBox(t); }
       t.setCoords();
     };
     if (o.type === "activeselection" || o.type === "activeSelection") o.getObjects().forEach(apply); else apply(o);
+    settle(this.objects());
     this.canvas.requestRenderAll();
     this.commitSoon();
   }
@@ -570,7 +715,8 @@ export class CoverEngine {
   imageDpi(o) {
     if (!o || o.type !== "image") return null;
     const el = o.getElement();
-    const natural = el?.naturalWidth || el?.width || o.width;
+    // A cropped picture (template art) only has the pixels inside its crop.
+    const natural = o.sp_at ? o.width : el?.naturalWidth || el?.width || o.width;
     const inches = (o.width * o.scaleX) / PPI;
     return inches > 0 ? Math.round(natural / inches) : null;
   }
@@ -645,9 +791,17 @@ export class CoverEngine {
     let mult = dpi / PPI;
     if (maxWidth) mult = Math.min(mult, maxWidth / w);
     let url;
+    // On screen Fabric draws big pieces from a small stored copy, which would print soft with see-through edges.
+    // The print file draws every piece fresh, at full size.
+    const was = this.objects().map((o) => [o, o.objectCaching]);
+    const limits = { perfLimitSizeTotal: config.perfLimitSizeTotal, maxCacheSideLimit: config.maxCacheSideLimit };
+    was.forEach(([o]) => { o.objectCaching = false; o.dirty = true; });
+    config.configure({ perfLimitSizeTotal: 6e7, maxCacheSideLimit: 8192 });
     try {
       url = c.toDataURL({ format, quality, multiplier: mult, enableRetinaScaling: false });
     } finally {
+      config.configure(limits);
+      was.forEach(([o, on]) => { o.objectCaching = on; o.dirty = true; });
       guides.forEach((o) => { o.visible = true; });
       c.setDimensions({ width: Math.round(w * prevZoom), height: Math.round(h * prevZoom) });
       c.setZoom(prevZoom);
@@ -686,8 +840,11 @@ export class CoverEngine {
     }
     for (const o of this.objects()) {
       const dpi = this.imageDpi(o);
+      if (o.sp_role === "art" && o.opacity < 0.5) continue; // the faint echo of the front picture on the back: soft on purpose
       if (dpi && dpi < 200) {
-        out.push({ obj: o, msg: o.sp_ai
+        out.push({ obj: o, msg: o.sp_role === "art" && dpi >= 150
+          ? `At this cover size, this design's picture prints at about ${dpi} dots an inch. That is fine for most covers, just a touch softer than a 300-dot picture.`
+          : o.sp_ai
           ? `The AI artwork is about ${dpi} DPI and gets enlarged to print size, so it will look a little soft up close. Fine for most covers; for a crisper print, use a bigger picture.`
           : `A picture will print at about ${dpi} DPI. Printers want 300, so it may look soft or blocky.` });
       }

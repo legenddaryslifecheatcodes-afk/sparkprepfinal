@@ -129,6 +129,7 @@ const caseText = (c) => [
   `- Case ${c.case_id}: ${c.plain.headline} ${c.plain.when}`,
   `  ${c.source}, ${c.platform}, ${c.trim_size}, ${c.binding}, ${c.paper_type || "?"}, ${c.page_count} pages, spine ${c.spine_width_override ?? "calculated"}, seen ${c.times_seen}x, first ${c.created_at}, last ${c.last_seen}`,
   ...(c.open || []).map((o) => `  problem: ${o.title}${o.id ? ` [${o.id}]` : ""}${o.why ? `: ${o.why}` : ""}`),
+  ...(c.undone_because ? [`  repair was undone because: ${c.undone_because}`] : []),
   ...Object.entries(c.file_facts || {}).map(([slot, f]) => `  file ${slot}: ${Object.entries(f).map(([k, v]) => `${k} ${v}`).join(", ")}`),
 ].join("\n");
 
@@ -186,6 +187,7 @@ export function UnsolvedCases() {
                 <Details>
                   <div>{c.source === "export" ? "At export" : "Repair Bay"} · {c.platform} · {c.trim_size} · {c.binding} · {c.page_count} pages · case {c.case_id}</div>
                   {(c.open || []).map((o, i) => <div key={i}>{o.title}{o.why ? `: ${o.why}` : ""}</div>)}
+                  {c.undone_because && <div>The repair was undone because: {c.undone_because}</div>}
                   {Object.entries(c.file_facts || {}).map(([slot, f]) => <div key={slot}>{slot}: {Object.entries(f).map(([k, v]) => `${k} ${v}`).join(" · ")}</div>)}
                 </Details>
                 <button onClick={() => solved(c.case_id)} disabled={busy === c.case_id} className="mt-4 px-3 py-2 border border-emerald-500 text-emerald-400 text-xs hover:bg-emerald-500/10 disabled:opacity-50">

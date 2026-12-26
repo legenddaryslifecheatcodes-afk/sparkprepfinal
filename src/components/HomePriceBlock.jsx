@@ -38,9 +38,9 @@ export default function HomePriceBlock({ pricing }) {
   const savesFirst = member ? book.price_cents - member.book_price_cents - member.price_cents : 0;
 
   const includes = [
-    "Full cover (exterior) check: front, spine and back",
+    "Full cover check: front, spine and back",
     "Full cover fix: bleed, size, spine width, colors, ink",
-    `Full inside-page (interior) check, every page up to ${maxPages}`,
+    `Every inside page checked, up to ${maxPages}`,
     "Full inside-page fix: margins, page size, fonts, blurry pictures",
     "Cover design (Cover Studio + AI cover help)",
     "Writing and editing help (spelling, grammar, wording)",

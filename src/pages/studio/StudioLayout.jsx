@@ -1,5 +1,5 @@
 import { NavLink, Link } from "react-router-dom";
-import { Crown, LibraryBig, LayoutTemplate, BookOpenText } from "lucide-react";
+import { Crown, LibraryBig, LayoutTemplate, BookOpenText, LockKeyhole } from "lucide-react";
 import Nav from "@/components/Nav";
 import MemberBadge from "@/components/MemberBadge";
 import "./studio.css";
@@ -11,7 +11,8 @@ const TABS = [
 ];
 
 // The shell every Author Studio page sits in: the site nav, then the Studio's own premium header and tabs.
-export default function StudioLayout({ children, member = true, badge = null, onBadge }) {
+// member=false: a visitor who hasn't joined. filesOnly: a former member in their 30 days: their folders, no other tabs.
+export default function StudioLayout({ children, member = true, filesOnly = false, badge = null, onBadge }) {
   return (
     <div className="studio-root">
       <Nav dark />
@@ -23,15 +24,16 @@ export default function StudioLayout({ children, member = true, badge = null, on
           </button>
         )}
         <Link to="/studio" className="inline-flex items-center gap-2 st-eyebrow st-member-badge" data-testid="studio-home-link">
-          <Crown className="w-3.5 h-3.5" /> Members only
+          <Crown className="w-3.5 h-3.5" /> {filesOnly ? "Your files" : "Members only"}
         </Link>
         <h1 className="st-serif text-[34px] sm:text-5xl font-semibold mt-3 leading-[1.05]">
           Legenddary SparkPrep <span className="st-gold-text">Author Studio</span>
         </h1>
         <p className="st-muted mt-3 max-w-2xl text-[15px]">
-          Your books, drafts, goals and launch plans in one place, from the first word to the day it's published.
+          {filesOnly ? "Your folders are here for you to open and download."
+            : <>Your books, drafts, goals and launch plans in one place, from the first word to the day it's published.</>}
         </p>
-        {member && (
+        {member && !filesOnly && (
           <nav className="mt-7 flex gap-2 st-scroll-x" aria-label="Author Studio">
             {TABS.map(([to, label, Icon, end]) => (
               <NavLink key={to} to={to} end={end}
@@ -40,6 +42,7 @@ export default function StudioLayout({ children, member = true, badge = null, on
                 <Icon className="w-4 h-4" /> {label}
               </NavLink>
             ))}
+            <Link to="/studio#your-books" className="st-tab inline-flex items-center gap-2" data-testid="studio-tab-promise"><LockKeyhole className="w-4 h-4" /> How we keep your books</Link>
           </nav>
         )}
         <div className="st-rule mt-6" />

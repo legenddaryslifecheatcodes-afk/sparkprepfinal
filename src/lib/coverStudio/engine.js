@@ -12,7 +12,7 @@ import { fontStack, loadFonts } from "./fonts";
 
 export const PPI = 60;
 const PRINT_DPI = 300;
-const PROPS = ["sp_role", "sp_panel", "sp_upper", "sp_fit", "sp_photo", "sp_ai", "selectable", "evented", "lockMovementX", "lockMovementY", "hasControls"];
+const PROPS = ["sp_role", "sp_panel", "sp_upper", "sp_fit", "sp_box", "sp_photo", "sp_ai", "selectable", "evented", "lockMovementX", "lockMovementY", "hasControls"];
 const HISTORY_MAX = 60;
 
 // Image filters on big cover photos need the 2D backend; the WebGL one silently crops past 2048px.
@@ -22,6 +22,10 @@ const px = (inches) => inches * PPI;
 
 function fillOf(fill, w, h) {
   if (!fill || typeof fill === "string") return fill || "transparent";
+  if (fill.stops) {
+    const c = fill.dir === "h" ? { x1: 0, y1: 0, x2: w, y2: 0 } : { x1: 0, y1: 0, x2: 0, y2: h };
+    return new Gradient({ type: "linear", gradientUnits: "pixels", coords: c, colorStops: fill.stops.map(([offset, color]) => ({ offset, color })) });
+  }
   if (fill.radial) {
     const r = Math.max(w, h) / 2;
     return new Gradient({
@@ -68,12 +72,36 @@ export function makeObject(d) {
       fontWeight: d.weight || "normal", fontStyle: d.italic ? "italic" : "normal",
       charSpacing: d.spacing || 0, lineHeight: d.lineHeight || 1.1,
       sp_upper: !!d.upper, sp_fit: d.maxLines === 1,
+      sp_box: d.box ? { w: px(d.w), h: px(d.box.h), max: px(d.size), v: d.box.v || "top", one: !!d.box.one, fresh: true } : null,
       shadow: d.shadow ? new Shadow({ color: "rgba(0,0,0,0.55)", blur: px(0.08), offsetX: 0, offsetY: px(0.02) }) : null,
       splitByGrapheme: false,
     });
     return tb;
   }
   return null;
+}
+
+/** A title (or any text with a box) set as large as its box allows, whatever the words are: long titles get
+ *  smaller type or more lines, short ones get big type. Dropped as soon as the author picks a size by hand. */
+export function fitBox(tb) {
+  const b = tb.sp_box;
+  if (!b || tb.type !== "textbox") return;
+  const was = b.fresh ? b.h : tb.calcTextHeight();
+  const fits = (size) => {
+    tb.set({ width: b.w, fontSize: size });
+    tb.initDimensions();
+    return tb.width <= b.w + 0.5 && tb.calcTextHeight() <= b.h + 0.5 && (!b.one || tb.textLines.length === 1);
+  };
+  let lo = 5, hi = b.max;
+  if (!fits(hi)) {
+    for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+    fits(lo);
+  }
+  const k = { top: 0, middle: 0.5, bottom: 1 }[b.v] || 0;
+  const shift = (was - tb.calcTextHeight()) * k * (tb.scaleY || 1);
+  if (shift && !tb.angle) tb.set("top", tb.top + shift);
+  if (b.fresh) tb.sp_box = { ...b, fresh: false };
+  tb.setCoords();
 }
 
 /** Shrinks a one-line text (spine title / author) until it fits on one line. */
@@ -107,10 +135,15 @@ export class CoverEngine {
     c.on("selection:created", sel);
     c.on("selection:updated", sel);
     c.on("selection:cleared", sel);
-    c.on("object:modified", (e) => { this.tagPanel(e.target); this.commit(); sel(); });
+    c.on("object:modified", (e) => {
+      // Dragging a text box wider or narrower by hand means the author has taken over its size.
+      if (e.action === "resizing" && e.target?.sp_box) e.target.sp_box = null;
+      this.tagPanel(e.target); this.commit(); sel();
+    });
     c.on("text:changed", (e) => {
       const t = e.target;
       fitOneLine(t);
+      fitBox(t);
       const word = wordFor(t.sp_role);
       if (word) this.cb.onWordEdited?.(word, t.text, t);
     });
@@ -209,7 +242,7 @@ export class CoverEngine {
         if (o.type === "textbox") {
           const m = this.geo?.safe_margin || 0.375;
           const maxW = px(b.w - 2 * m) / (o.scaleX || 1);
-          if (o.width > maxW) { o.set({ width: maxW }); o.initDimensions?.(); }
+          if (o.width > maxW) { o.set({ width: maxW }); if (o.sp_box) o.sp_box = { ...o.sp_box, w: maxW }; o.initDimensions?.(); fitBox(o); }
           const r = o.getBoundingRect();
           const halfW = r.width / PPI / 2, halfH = r.height / PPI / 2;
           const wasIn = cx - a.x >= m && a.x + a.w - cx >= m && cy - a.y >= m && a.y + a.h - cy >= m;
@@ -235,6 +268,7 @@ export class CoverEngine {
     const stops = g.colorStops || [];
     if (stops.length < 2) return g;
     const dir = g.type === "radial" ? null : (g.coords.x2 > 0 && g.coords.y2 > 0 ? "d" : g.coords.x2 > 0 ? "h" : "v");
+    if (dir && dir !== "d") return fillOf({ stops: stops.map((x) => [x.offset, x.color]), dir }, w, h);
     return dir ? fillOf({ grad: [stops[0].color, stops[stops.length - 1].color], dir }, w, h)
       : fillOf({ radial: [stops[0].color, stops[stops.length - 1].color] }, w, h);
   }
@@ -298,7 +332,7 @@ export class CoverEngine {
     const keep = this.objects().filter((o) => o.type === "image");
     this.silent++;
     this.objects().forEach((o) => this.canvas.remove(o));
-    objects.map(makeObject).filter(Boolean).forEach((o) => { fitOneLine(o); this.canvas.add(o); });
+    objects.map(makeObject).filter(Boolean).forEach((o) => { fitOneLine(o); fitBox(o); this.canvas.add(o); });
     keep.forEach((o) => this.canvas.add(o));
     this.silent--;
     this.drawGuides();
@@ -319,6 +353,7 @@ export class CoverEngine {
           o.set("fontSize", Math.max(o.fontSize, o.sp_fitMax || o.fontSize));
           fitOneLine(o);
         }
+        fitBox(o);
         changed = true;
       }
     }
@@ -463,8 +498,9 @@ export class CoverEngine {
         t.applyFilters();
         delete p.filters;
       }
+      if ("fontSize" in p && t.sp_box) t.sp_box = null;
       t.set(p);
-      if (t.type === "textbox") fitOneLine(t);
+      if (t.type === "textbox") { fitOneLine(t); fitBox(t); }
       t.setCoords();
     };
     if (o.type === "activeselection" || o.type === "activeSelection") o.getObjects().forEach(apply); else apply(o);

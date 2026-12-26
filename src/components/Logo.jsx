@@ -18,47 +18,23 @@ export function LogoMark({ size = 32, className = "" }) {
   );
 }
 
-export function Logo({ compact = false, dark = false }) {
-  const brandText = dark ? "#F0F0F0" : "#0A0A0A";
-  const subText = dark ? "#A3A3A3" : "#6B6B6B";
+/** The parent company, on purpose small and quiet (owner, 2026-12-25: SparkPrep's logo is the big one everywhere). */
+export function ParentMark({ dark = true, className = "" }) {
   return (
-    <div className="flex items-center gap-3" data-testid="brand-logo">
-      <LogoMark size={38} />
-      <div className="flex flex-col leading-none">
-        <span
-          className="font-display font-black text-[19px] tracking-[0.06em]"
-          style={{
-            color: brandText,
-            background: dark
-              ? "linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 35%, #B0B0B0 70%, #888888 100%)"
-              : "none",
-            WebkitBackgroundClip: dark ? "text" : "border-box",
-            WebkitTextFillColor: dark ? "transparent" : brandText,
-          }}
-        >
-          LEGENDDARY
-        </span>
-        {!compact && (
-          <span
-            className="font-mono-spec text-[9px] tracking-[0.32em] uppercase mt-1"
-            style={{ color: subText }}
-          >
-            SparkPrep · Print Engine
-          </span>
-        )}
-      </div>
-    </div>
+    <span className={`inline-flex items-center gap-1.5 ${dark ? "text-neutral-400" : "text-neutral-500"} ${className}`} data-testid="brand-logo">
+      <LogoMark size={16} />
+      <span className="font-display font-bold text-[10px] tracking-[0.18em] leading-none">LEGENDDARY</span>
+    </span>
   );
 }
 
-/** SparkPrep's own main logo (distinct from the Legenddary parent-brand mark above) --
- * shown top-center in the nav alongside the existing Legenddary lockup, not in place of it. */
+/** SparkPrep's own main logo: the big one, on every page. */
 export function SparkPrepLogo({ height = 40, className = "", dark = true }) {
   return (
     <img
-      src="/brand/sparkprep-logo-platinum-clear.webp"
+      src={height > 110 ? "/brand/sparkprep-logo-platinum-clear.webp" : "/brand/sparkprep-logo-platinum-small.webp"}
       alt="Legenddary's SparkPrep: The Evolution of Self-Publishing"
-      className={`block object-contain ${className}`}
+      className={`block object-contain max-w-none ${className}`}
       style={{ height, width: "auto", filter: dark ? undefined : "brightness(0.45)" }}
       draggable={false}
       data-testid="sparkprep-main-logo"

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
+import { UnsolvedCases } from "@/components/OwnerProblems";
 import { Copy, Plus, ShieldOff, Star, Users, KeyRound, ChevronRight, ChevronDown, Mail, Download, Lock } from "lucide-react";
 
 const STATUS_COLOR = {
@@ -297,78 +298,6 @@ function Backups() {
               <button onClick={() => save(`/admin/backups/${b.name}`, b.name)} disabled={!!busy} className="text-[#D8D8D8] underline disabled:opacity-50">
                 Download
               </button>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// Every issue SparkPrep couldn't fix -- details only, never the customer's file. The owner's goal: this
-// list stays empty, because SparkPrep has no issue it can't fix. Mark one solved once SparkPrep can fix it.
-function UnsolvedCases() {
-  const [cases, setCases] = useState(null);
-  const [busy, setBusy] = useState(null);
-  const load = () => api.get("/admin/unsolved-cases").then(({ data }) => setCases(data.cases)).catch(() => setCases([]));
-  useEffect(() => { load(); }, []);
-
-  const solved = async (caseId) => {
-    setBusy(caseId);
-    try {
-      await api.post(`/admin/unsolved-cases/${caseId}/solved`);
-      toast.success("Marked solved.");
-      load();
-    } catch (e) { toast.error(fmtErr(e.response?.data?.detail)); }
-    finally { setBusy(null); }
-  };
-
-  return (
-    <div className="mt-12" data-testid="unsolved-cases">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Goal: nothing SparkPrep can't fix ]</span>
-      <h2 className="font-display font-black text-2xl tracking-tight mt-1">Unsolved cases</h2>
-      <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
-        Every issue SparkPrep couldn't fix on its own — from Repair Bay or at export — with the book's specs and what went
-        wrong. Details only; customers' files are never kept. When SparkPrep learns to fix one, mark it solved.
-      </p>
-      {cases === null ? (
-        <div className="mt-4 font-mono-spec text-xs text-neutral-500">Loading…</div>
-      ) : cases.length === 0 ? (
-        <div className="mt-4 text-sm text-emerald-400">Nothing open — SparkPrep fixed everything it's seen.</div>
-      ) : (
-        <div className="mt-4 space-y-2">
-          {cases.map((c) => (
-            <div key={c.case_id} className="marketing-surface p-4" data-testid="unsolved-case-row">
-              <div className="flex items-start justify-between gap-4 flex-wrap">
-                <div className="text-sm">
-                  <span className="font-mono-spec text-[10px] tracking-widest uppercase mr-2 text-amber-400">
-                    {c.source === "export" ? "At export" : "Repair Bay"}
-                  </span>
-                  <span className="text-white font-semibold">{c.platform} · {c.trim_size} · {c.binding} · {c.page_count}pp</span>
-                  <div className="font-mono-spec text-[10px] text-neutral-500 mt-1">
-                    last seen {new Date(c.last_seen).toLocaleString()} · seen {c.times_seen}×
-                  </div>
-                </div>
-                <button
-                  onClick={() => solved(c.case_id)}
-                  disabled={busy === c.case_id}
-                  className="px-3 py-1.5 border border-emerald-500 text-emerald-400 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-emerald-500/10 disabled:opacity-50"
-                >
-                  Mark solved
-                </button>
-              </div>
-              <ul className="mt-2 text-xs text-neutral-300 space-y-1">
-                {(c.open || []).map((o, i) => (
-                  <li key={i}><span className="text-amber-300">{o.title}</span>{o.why ? ` — ${o.why}` : ""}</li>
-                ))}
-              </ul>
-              {c.file_facts && Object.keys(c.file_facts).length > 0 && (
-                <div className="mt-2 font-mono-spec text-[10px] text-neutral-500">
-                  {Object.entries(c.file_facts).map(([slot, f]) => (
-                    <div key={slot}>{slot}: {Object.entries(f).map(([k, v]) => `${k} ${v}`).join(" · ")}</div>
-                  ))}
-                </div>
-              )}
             </div>
           ))}
         </div>

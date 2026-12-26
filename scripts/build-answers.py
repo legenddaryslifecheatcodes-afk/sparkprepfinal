@@ -9,7 +9,7 @@ QA = [
   "Check five things before you upload: the page size matches your trim size, the cover art runs 0.125 inch past every edge (bleed), text stays inside the margins, every picture is 300 DPI, and every font is built into the PDF. SparkPrep's free audit checks all of this for you in minutes.",
   [("/audit","Free book file audit"),("/free-manuscript-checklist/","Free manuscript checklist")]),
  ("free-kdp-checker","Is there a free KDP file checker?",
-  "Yes. Through December 31, 2026, SparkPrep's book file audit is free with no sign-up. Upload your cover or inside pages and it shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.",
+  "Yes. Through December 31, 2026, SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.",
   [("/audit","Start the free audit")]),
  ("kdp-rejected","Why did KDP reject my book?",
   "Most KDP rejections come from a few file problems: art that doesn't reach into the bleed, text too close to the edge, a cover that's the wrong size for your page count, blurry pictures under 300 DPI, or fonts that aren't embedded. The rejection email names the problem; each one has a short fix.",

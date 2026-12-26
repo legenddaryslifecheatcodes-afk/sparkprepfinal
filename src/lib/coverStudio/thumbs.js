@@ -1,5 +1,5 @@
 import { StaticCanvas } from "fabric";
-import { makeObject, fitOneLine, PPI } from "./engine";
+import { makeObject, fitOneLine, fitBox, PPI } from "./engine";
 import { buildTemplate } from "./templates";
 import { loadFonts } from "./fonts";
 import { panelsOf } from "./specs";
@@ -27,7 +27,7 @@ export function renderThumb(key, geo, words, width = 150) {
     if (!surface) surface = new StaticCanvas(document.createElement("canvas"), { renderOnAddRemove: false, enableRetinaScaling: false });
     surface.clear();
     surface.setDimensions({ width: fc.total_width * PPI, height: fc.total_height * PPI });
-    objects.map(makeObject).filter(Boolean).forEach((o) => { fitOneLine(o); surface.add(o); });
+    objects.map(makeObject).filter(Boolean).forEach((o) => { fitOneLine(o); fitBox(o); surface.add(o); });
     surface.renderAll();
     const F = panelsOf(fc).find((p) => p.key === "front");
     const url = surface.toDataURL({

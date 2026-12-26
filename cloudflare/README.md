@@ -12,6 +12,7 @@ The main SparkPrep site uses `wrangler.jsonc` in the project root instead.
 | sparkprep-landing-new-author | sparkpreplandingnewauthor.legenddary.com | content/landing-sites/ |
 | legenddary-home | www.legenddary.com | legenddary-home/ |
 | legenddary-shop | shop.legenddary.com | legenddary-shop/ |
+| sparkprep-ai | (no page: the free AI behind the cover designer, writing help and chat) | cloudflare/ai-helper/ |
 
 Build: `node scripts/build-cloudflare-site.mjs <name>`. Publish: `npx wrangler deploy --config cloudflare/<name>.jsonc`.
 

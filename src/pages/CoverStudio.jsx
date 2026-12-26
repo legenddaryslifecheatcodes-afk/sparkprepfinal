@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
-import { LogoMark } from "@/components/Logo";
+import { SparkPrepLogo } from "@/components/Logo";
 import { CoverEngine } from "@/lib/coverStudio/engine";
 import { DEFAULT_SPECS, loadGeometry } from "@/lib/coverStudio/specs";
 import { PREVIEW_DPI, markPreview } from "@/lib/coverStudio/previewMarks";
@@ -360,13 +360,13 @@ export default function CoverStudio() {
     return () => window.removeEventListener("keydown", onKey);
   }, [refresh]);
 
-  const applyTemplate = useCallback(async (key, w) => {
+  const applyTemplate = useCallback(async (key, w, quiet) => {
     const eng = engineRef.current;
     if (!eng?.geo) return;
     setBusy(true);
     try {
       const tpl = await eng.applyTemplate(key, w || wordsRef.current);
-      toast.success(`${tpl.name} applied. Your words carried over.`);
+      if (!quiet) toast.success(`${tpl.name} applied. Your words carried over.`);
     } finally {
       setBusy(false);
       refresh(null);
@@ -405,7 +405,7 @@ export default function CoverStudio() {
     <div className="h-screen flex flex-col bg-[#F7F7F5] text-neutral-900" data-testid="cover-studio">
       {/* Top bar */}
       <header className="h-14 shrink-0 flex items-center gap-2 px-3 sm:px-4 bg-[#0D0D0D] text-white border-b border-neutral-800">
-        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to SparkPrep"><LogoMark size={28} /></Link>
+        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to SparkPrep"><SparkPrepLogo height={52} /></Link>
         <div className="mr-auto min-w-0">
           <div className="font-display font-black text-base leading-none tracking-tight">Cover Studio</div>
           <div className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 truncate">

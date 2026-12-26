@@ -1,5 +1,5 @@
 /**
- * Atmospheric Legenddary LD monogram watermark for page heros / empty states.
+ * Atmospheric SparkPrep logo watermark (owner, 2026-12-25: SparkPrep, not the Legenddary parent mark) for page heros / empty states.
  * - variant="dark"  → uses screen blend + gold glow on the black-bg mark (best on matte-black surfaces)
  * - variant="light" → uses the transparent-bg mark at low opacity (best on cream/paper surfaces)
  * - position: hero-left | hero-right | center | corner-tr
@@ -14,9 +14,7 @@ export default function BrandWatermark({
   vignette = true,
 }) {
   const isDark = variant === "dark";
-  const src = isDark
-    ? "/brand/legenddary-mark.png"
-    : "/brand/legenddary-mark-transparent.png";
+  const src = "/brand/sparkprep-logo-platinum-clear.webp";
 
   const layoutClass = {
     "hero-left": "inset-y-0 left-0 right-1/3 justify-center items-center",
@@ -43,7 +41,7 @@ export default function BrandWatermark({
     opacity: finalOpacity,
     filter: isDark
       ? "grayscale(1) drop-shadow(0 0 120px rgba(216,216,216,0.35))"
-      : "none",
+      : "brightness(0)",
   };
 
   const vignetteStyle = isDark

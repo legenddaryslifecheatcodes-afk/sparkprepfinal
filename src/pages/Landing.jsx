@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Nav from "@/components/Nav";
-import { LogoMark, SparkPrepLogo } from "@/components/Logo";
+import { SparkPrepLogo } from "@/components/Logo";
 import BrandWatermark from "@/components/BrandWatermark";
 import GuaranteeSeal from "@/components/GuaranteeSeal";
 import { CheckCircle2, Zap, FileCheck2, Ruler, Layers, Flame, ArrowRight, Gift, Search, Palette } from "lucide-react";
@@ -70,10 +70,10 @@ export default function Landing() {
           <span key={`${left}-${top}`} aria-hidden="true" className="float-audit-word" style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
         ))}
 
-        <div className="relative max-w-5xl mx-auto px-5 pt-12 md:pt-16 pb-16 text-center">
+        <div className="relative max-w-5xl mx-auto px-5 pt-6 md:pt-4 pb-16 text-center">
           {/* The brand leads (Trey: nothing should outshine the brand it represents). */}
           <a href="/" className="block w-fit mx-auto" data-testid="hero-brand-logo">
-            <img src="/brand/sparkprep-logo-platinum-hero.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[204px] sm:h-[260px] md:h-[316px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
+            <img src="/brand/sparkprep-logo-platinum-hero.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[250px] sm:h-[310px] md:h-[360px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
           </a>
 
           {/* The motto is real text (not part of the logo picture) and sits in front of the button's glow. */}
@@ -189,6 +189,7 @@ export default function Landing() {
               <ul className="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-neutral-300">
                 <li><Link to="/cover-studio" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Cover Studio (cover designer)</Link></li>
                 <li><Link to="/interior-studio" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Interior Studio (page designer)</Link></li>
+                <li><Link to="/ebook-check" className="flex items-center gap-2 hover:text-white" data-testid="hero-ebook"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Ebook check and fix</Link></li>
                 <li><a href="/tools/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Spine, margin &amp; DPI checkers</a></li>
                 <li><a href="/templates/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> 224 cover templates</a></li>
                 <li><a href="/guides/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Step-by-step fix guides</a></li>
@@ -420,8 +421,7 @@ export default function Landing() {
       <section className="border-t border-neutral-900 bg-gradient-to-b from-[#0A0A0A] to-[#0D0D0D]">
         <div className="max-w-4xl mx-auto px-6 py-24 text-center">
           <div className="flex flex-col items-center gap-4">
-            <SparkPrepLogo height={140} />
-            <LogoMark size={44} />
+            <SparkPrepLogo height={240} />
             <p className="font-mono-spec text-xs tracking-[0.28em] uppercase text-[#D8D8D8]">The Evolution of Self-Publishing</p>
             <p className="font-display font-bold italic text-2xl text-white">Power without complexity.</p>
           </div>
@@ -468,6 +468,7 @@ export default function Landing() {
         </nav>
         <nav aria-label="Free tools" className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2 normal-case tracking-normal text-neutral-400">
           <a href="/tools/" className="hover:text-white">Free tools</a>
+          <Link to="/ebook-check" className="hover:text-white">Free ebook check and fix</Link>
           <a href="/guides/" className="hover:text-white">Guides</a>
           <a href="/features/ai-book-cover-maker/" className="hover:text-white">AI Book Cover Maker</a>
           <a href="/features/book-editor-interior-formatter/" className="hover:text-white">Book Editor &amp; Interior Formatter</a>
@@ -530,7 +531,7 @@ function heroPoints(pricing, freeAudit) {
     : "Legenddary SparkPrep gives you the tools, the checks and the fixes for one low price per book.";
   return [
     freeAudit
-      ? ["Free Book Check", "Use our free book check before December 31. It looks at your whole cover and the first page of your inside pages for problems that get files rejected by Amazon KDP and IngramSpark. No account and no credit card, just your email. It's a smart first step before you submit."]
+      ? ["Free Book Check", "Use our free book check before December 31. It checks your whole cover and 1 inside page for problems that get files rejected by Amazon KDP and IngramSpark. No account and no credit card, just your email. It's a smart first step before you submit."]
       : ["Book Check First", "Start with a book check. It looks at your cover and inside pages for problems that get files rejected by Amazon KDP and IngramSpark, so you know what needs fixing before you submit."],
     ["Finds the Problems", "The Legenddary SparkPrep A.P.P.S. (Automated Publishing Production System) looks through your book files for print problems, from missing bleed to the wrong spine width, so you know what needs attention before you submit."],
     ["Fixes Them and Checks Again", "Finding problems is only the start. The A.P.P.S. fixes what it safely can, then checks each fix a second time, so your files line up with the printer's rules."],

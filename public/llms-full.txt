@@ -27,7 +27,7 @@ Check five things before you upload: the page size matches your trim size, the c
 
 ### Is there a free KDP file checker?
 
-Yes. Through December 31, 2026, SparkPrep's book file audit is free with no sign-up. Upload your cover or inside pages and it shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.
+Yes. Through December 31, 2026, SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.
 
 ### Why did KDP reject my book?
 

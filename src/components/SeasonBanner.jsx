@@ -28,8 +28,8 @@ export default function SeasonBanner({ variant = "bar" }) {
       e.preventDefault();
       document.querySelector('[data-testid="audit-drop"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
       toast(freeAudit
-        ? "Upload your cover or inside pages below. SparkPrep tells you how many problems it found, then a free account shows you exactly what and where."
-        : "Start by uploading your cover or inside pages below. SparkPrep tells you honestly whether it found problems. You only pay to see exactly what and where.");
+        ? "Upload your cover below. We check all of it, plus 1 inside page, free. Then type your email to see every problem and where it is."
+        : "Upload your file below. SparkPrep tells you honestly whether it found problems. You only pay to see exactly what and where.");
     }
   };
 

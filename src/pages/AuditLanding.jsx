@@ -27,7 +27,7 @@ export default function AuditLanding() {
   const [specs, setSpecs] = useState(null);
   const [platform, setPlatform] = useState("kdp");
   const [trim, setTrim] = useState("6x9");
-  const [fileType, setFileType] = useState("interior");
+  const [fileType, setFileType] = useState(wantsAdvanced ? "interior" : "cover");
   const [binding, setBinding] = useState("paperback");
   const [pageCount, setPageCount] = useState(200);
   const [paperType, setPaperType] = useState("white_50lb");
@@ -63,12 +63,12 @@ export default function AuditLanding() {
   // Both the optional template upload and the final cover/interior upload
   // need to reference the same audit record, so create it lazily on
   // whichever action happens first instead of requiring a separate step.
-  const ensureAuditId = async () => {
-    if (auditId) return auditId;
+  const ensureAuditId = async (type = fileType) => {
+    if (auditId && type === fileType) return auditId;
     const { data } = await api.post("/audit/start", {
-      platform, trim_size: trim, file_type: fileType,
-      ...(fileType === "cover" ? { binding, page_count: pageCount, paper_type: paperType } : {}),
-      ...(fileType === "cover" && isHardcover && parseFloat(spineWidth) > 0 ? { spine_width: parseFloat(spineWidth) } : {}),
+      platform, trim_size: trim, file_type: type,
+      ...(type === "cover" ? { binding, page_count: pageCount, paper_type: paperType } : {}),
+      ...(type === "cover" && isHardcover && parseFloat(spineWidth) > 0 ? { spine_width: parseFloat(spineWidth) } : {}),
     });
     setAuditId(data.audit_id);
     return data.audit_id;
@@ -90,7 +90,7 @@ export default function AuditLanding() {
     } finally { setUploadingTemplate(false); }
   };
 
-  const onFile = (e) => uploadFile(e.target.files?.[0]);
+  const onFile = (e) => { const f = e.target.files?.[0]; e.target.value = ""; uploadFile(f); };
 
   // "Try a practice file": runs the same check on a small PDF that breaks print rules on purpose.
   const trySample = async () => {
@@ -98,21 +98,21 @@ export default function AuditLanding() {
       const res = await fetch("/samples/sparkprep-practice-file.pdf");
       const blob = await res.blob();
       uploadBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      await uploadFile(new File([blob], "sparkprep-practice-file.pdf", { type: "application/pdf" }));
+      await uploadFile(new File([blob], "sparkprep-practice-file.pdf", { type: "application/pdf" }), "interior");
     } catch {
       toast.error("Could not load the practice file. Please try again.");
     }
   };
 
-  const uploadFile = async (file) => {
+  const uploadFile = async (file, type = fileType) => {
     if (!file) return;
     setUploading(true);
     try {
-      const id = await ensureAuditId();
+      const id = await ensureAuditId(type);
       const fd = new FormData();
       fd.append("file", file);
       await api.post(`/audit/${id}/upload`, fd, { headers: { "Content-Type": "multipart/form-data" } });
-      nav(`/audit/${id}/preview${wantsAdvanced && fileType === "interior" ? "?plan=advanced" : ""}`);
+      nav(`/audit/${id}/preview${wantsAdvanced && type === "interior" ? "?plan=advanced" : ""}`);
     } catch (err) {
       toast.error(fmtErr(err.response?.data?.detail) || "Upload failed");
     } finally { setUploading(false); }
@@ -135,7 +135,7 @@ export default function AuditLanding() {
             <p className="mt-2 text-sm text-neutral-400">{freeAudit ? `Free through December 31${(pricing?.free_audit?.per_account || 1) > 1 ? `, ${pricing.free_audit.per_account} free audits each` : ""}. No sign-up, no card.` : "No sign-up needed."}</p>
             <ol className="mt-5 space-y-4 text-sm leading-relaxed">
               <li className="flex gap-3"><span className="font-display font-black text-xl text-white w-6 shrink-0">1</span><span><b>Pick your printer and book size.</b> For example Amazon KDP, 6 x 9. Not sure? Leave it as it is.</span></li>
-              <li className="flex gap-3"><span className="font-display font-black text-xl text-white w-6 shrink-0">2</span><span><b>Upload your cover or your inside pages.</b> A PDF works best. A picture of your cover works too.</span></li>
+              <li className="flex gap-3"><span className="font-display font-black text-xl text-white w-6 shrink-0">2</span><span><b>Upload your cover.</b> We check all of it. Then upload your inside pages and we check 1 page.</span></li>
               <li className="flex gap-3"><span className="font-display font-black text-xl text-white w-6 shrink-0">3</span><span><b>See what the printer would reject.</b> We show every problem and where it is{freeAudit ? ". Type your email to see the full list." : "."}</span></li>
             </ol>
             <p className="mt-5 flex items-start gap-2 text-xs text-neutral-400"><Lock className="w-4 h-4 shrink-0" /> Your file stays private. We never share or sell it.</p>
@@ -167,7 +167,7 @@ export default function AuditLanding() {
       <Nav dark />
       <section className="relative overflow-hidden">
         <BrandWatermark variant="dark" position="hero-left" scale={0.58} maxPx={720} opacity={0.24} />
-        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-24 grid md:grid-cols-12 gap-8 items-start">
+        <div className="relative max-w-6xl mx-auto px-6 pt-6 pb-24 grid md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-7">
             <span className="font-mono-spec text-xs tracking-widest uppercase text-neutral-400 border border-neutral-700 px-3 py-1.5 inline-flex items-center gap-2" data-testid="audit-tag">
               <ShieldAlert className="w-3 h-3" /> {freeAudit ? "[ Free Book File Audit · Holiday Gift ]" : `[ ${auditPrice ? `${auditPrice} ` : ""}Book File Audit · No Sign-Up ]`}
@@ -176,7 +176,7 @@ export default function AuditLanding() {
               Know exactly<br />why you'll get<br /><span className="text-neutral-500">rejected.</span>
             </h1>
             <p className="mt-6 text-lg text-neutral-400 max-w-xl leading-relaxed">
-              IngramSpark, KDP and Barnes & Noble often reject a file with a short note like <span className="font-mono-spec text-sm text-white">"resolution insufficient"</span> and no details. Upload your cover or inside pages here. We'll find every problem, show you exactly where it is, and tell you which printer rule it breaks. {freeAudit ? "Free this holiday season. No sign-up." : <>{auditPrice ? `${auditPrice}. ` : ""}No account.</>}
+              IngramSpark, KDP and Barnes & Noble often reject a file with a short note like <span className="font-mono-spec text-sm text-white">"resolution insufficient"</span> and no details. We show you every problem, where it is, and which printer rule it breaks. {freeAudit ? "Your free audit checks your whole cover and 1 inside page. No sign-up." : <>{auditPrice ? `${auditPrice}. ` : ""}No account.</>}
             </p>
             {/* A.P.P.S. framing (2026-11-21, Trey): the audit is the entry point into the system. */}
             <p className="mt-4 text-sm text-neutral-300 max-w-xl" data-testid="audit-apps-line">
@@ -191,18 +191,18 @@ export default function AuditLanding() {
             <div className="mt-6 flex items-start gap-3 max-w-xl text-sm text-neutral-300 bg-white/5 border border-neutral-800 px-4 py-3" data-testid="audit-how-it-works">
               <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 shrink-0 mt-0.5">How it works</span>
               {freeAudit ? (
-                <span>Upload your file. SparkPrep scans it and tells you how many problems it found. Then type your email to see every problem, where it is, and which printer rule it breaks. No sign-up, no card. For inside pages, the free audit checks page 1.</span>
+                <span>Upload your file. SparkPrep scans it and tells you how many problems it found. Then type your email to see every problem, where it is, and which printer rule it breaks. No sign-up, no card.</span>
               ) : (
-                <span>Upload your file first. It's free. SparkPrep scans it and tells you honestly whether it found problems. Then pay{auditPrice ? ` ${auditPrice}` : ""} to see exactly what failed, where, and which printer rule it breaks. For inside pages, the audit checks page 1.</span>
+                <span>Upload your file first. It's free. SparkPrep scans it and tells you honestly whether it found problems. Then pay{auditPrice ? ` ${auditPrice}` : ""} to see exactly what failed, where, and which printer rule it breaks.</span>
               )}
             </div>
             {wantsAdvanced && pricing?.advanced_audit && (
               <div className="mt-6 max-w-xl border border-[#D8D8D8] bg-[#D8D8D8]/10 px-4 py-3 text-sm text-neutral-200 leading-relaxed" data-testid="audit-advanced-intent">
                 <div className="font-display font-bold text-base text-white">Every-page Advanced Audit{advancedPrice ? `: ${advancedPrice}` : ""}</div>
                 {fileType === "interior" ? (
-                  <span>Upload your inside pages (interior PDF) below. Once it's read, tap <b>Advanced Audit</b> to check every page, up to {pricing.advanced_audit.max_pages}. You only pay after your file is uploaded.{first10Active() && <> <b className="text-[#D8D8D8]">First 10 authors get it free</b> with code <b className="font-mono-spec text-white">{FIRST10_CODE}</b> at checkout, in return for an honest review.</>}</span>
+                  <span>Upload the PDF of your inside pages below. Once it's read, tap <b>Advanced Audit</b> to check every page, up to {pricing.advanced_audit.max_pages}. You only pay after your file is uploaded.{first10Active() && <> <b className="text-[#D8D8D8]">First 10 authors get it free</b> with code <b className="font-mono-spec text-white">{FIRST10_CODE}</b> at checkout, in return for an honest review.</>}</span>
                 ) : (
-                  <span>The every-page audit is for inside pages. Switch "What are you uploading?" to <b>Inside pages</b>, or keep Cover for a cover check.</span>
+                  <span>The every-page audit is for inside pages. Tap <b>Your inside pages</b> in Step 1.</span>
                 )}
               </div>
             )}
@@ -214,7 +214,7 @@ export default function AuditLanding() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-black font-display font-black text-lg md:text-xl px-8 py-4 hover:bg-neutral-200 transition-colors"
                 data-testid="audit-quick-upload"
               >
-                <Upload className="w-5 h-5" /> {freeAudit ? "Upload your cover or PDF, free" : "Upload your cover or PDF"}
+                <Upload className="w-5 h-5" /> {freeAudit ? "Upload my book, free" : "Upload my book"}
               </button>
               <p className="mt-3 flex items-start gap-2 text-sm text-neutral-400 leading-relaxed">
                 <Lock className="w-4 h-4 mt-0.5 shrink-0" />
@@ -229,7 +229,7 @@ export default function AuditLanding() {
               >
                 <FileText className="w-4 h-4" /> Not ready to upload your own book? Try a practice file
               </button>
-              <p className="mt-1 text-xs text-neutral-500">Our practice page breaks print rules on purpose, so you can watch the check find them. {(pricing?.free_audit?.per_account || 1) > 1 ? `You get ${pricing.free_audit.per_account} free audits, so you can try the practice file and still check your own book.` : ""}</p>
+              <p className="mt-1 text-xs text-neutral-500">Our practice page breaks print rules on purpose, so you can watch the check find them. {freeAudit ? "It doesn't use up your free audit." : ""}</p>
             </div>
           </div>
 
@@ -288,17 +288,16 @@ export default function AuditLanding() {
                   </Select>
                 </div>
                 <div>
-                  <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">What are you uploading?</Label>
-                  <Select value={fileType} onValueChange={setFileType} disabled={!!auditId}>
-                    <SelectTrigger className="mt-1 bg-transparent border-neutral-700 text-white" data-testid="audit-file-type"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="interior">Inside pages (interior)</SelectItem>
-                      <SelectItem value="cover">Cover (front + spine + back)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <p className="text-[11px] text-neutral-500 mt-1.5 leading-relaxed">
-                    For a cover, pick "Cover" so we check it against the full size: front, spine and back together.
-                  </p>
+                  <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">What are we checking first?</Label>
+                  <div className="mt-1 grid grid-cols-2 gap-2" role="radiogroup" aria-label="What are we checking first?" data-testid="audit-file-type">
+                    {[["cover", "Your cover", "We check all of it"], ["interior", "Your inside pages", wantsAdvanced ? "Every page" : "We check 1 page"]].map(([k, t, d]) => (
+                      <button key={k} type="button" role="radio" aria-checked={fileType === k} disabled={!!auditId} onClick={() => setFileType(k)}
+                        className={`text-left border px-3 py-3 disabled:opacity-60 ${fileType === k ? "border-white bg-white/10 text-white" : "border-neutral-700 text-neutral-300 hover:border-neutral-400"}`} data-testid={`audit-type-${k}`}>
+                        <span className="block font-display font-bold">{t}</span>
+                        <span className="block text-xs text-neutral-400 mt-0.5">{d}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 {fileType === "cover" && (
                   <div className="grid grid-cols-2 gap-3" data-testid="audit-cover-fields">
@@ -325,7 +324,7 @@ export default function AuditLanding() {
                       </Select>
                     </div>
                     <div className="col-span-2">
-                      <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Interior page count</Label>
+                      <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">How many pages is your book?</Label>
                       <input
                         type="number" min={1} value={pageCount} disabled={!!auditId}
                         onChange={(e) => setPageCount(parseInt(e.target.value) || 0)}
@@ -363,7 +362,7 @@ export default function AuditLanding() {
               </label>
               <p className="mt-6 font-mono-spec text-[10px] tracking-widest text-neutral-500 uppercase leading-relaxed">
                 {freeAudit ? (
-                  <>{(pricing?.free_audit?.per_account || 1) > 1 ? `Your first ${pricing.free_audit.per_account} audits are free` : "Your first audit is free"}. No sign-up, no card. Just your email.</>
+                  <>Free: your whole cover and 1 inside page. No sign-up, no card. Just your email.</>
                 ) : (
                   <>
                     The scan is free. See exactly what it found for <span className="text-white">{auditPrice}</span>. No subscription, no account.

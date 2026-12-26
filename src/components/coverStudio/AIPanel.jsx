@@ -6,7 +6,7 @@ import { api, fmtErr } from "@/lib/api";
 import AiCreditsNote from "@/components/ai/AiCreditsNote";
 import { refreshAiCredits } from "@/lib/aiCredits";
 import { useAuth } from "@/context/AuthContext";
-import { GENRES, LAYOUT_KEYS, STYLE_KEYS, TEMPLATES, templatesFor } from "@/lib/coverStudio/templates";
+import { ART_LAYOUTS, GENRES, LAYOUT_KEYS, STYLE_KEYS, TEMPLATES, templatesFor } from "@/lib/coverStudio/templates";
 import { toast } from "sonner";
 import { Sparkles, Wand2 } from "lucide-react";
 
@@ -32,13 +32,13 @@ export default function AIPanel({ engine, geo, words, setWords, genre, setGenre,
     return fmtErr(typeof d === "object" && d?.msg ? d.msg : d);
   };
 
-  const paintArt = async (prompt) => {
-    setStep("Painting artwork for the front, spine and back… (about a minute)");
+  const paintArt = async (prompt, calm) => {
+    setStep("Painting the front, spine and back…");
     const fc = geo.full_cover;
     const { data } = await api.post("/ai/cover-art", {
-      prompt, genre: genre !== "all" ? genre : null, width_in: fc.total_width, height_in: fc.total_height,
+      prompt, calm: calm || null, genre: genre !== "all" ? GENRES.find(([k]) => k === genre)?.[1] : null, width_in: fc.total_width, height_in: fc.total_height,
     }, { timeout: 180000 });
-    await engine.addImage(`data:${data.mime || "image/png"};base64,${data.image_b64}`, "wrap", { ai: true });
+    await engine.addImage(`data:${data.mime || "image/jpeg"};base64,${data.image_b64}`, "wrap", { ai: true });
   };
 
   const design = async () => {
@@ -50,31 +50,32 @@ export default function AIPanel({ engine, geo, words, setWords, genre, setGenre,
       const { data } = await api.post("/ai/cover-plan", {
         title: words.title, author: words.author, subtitle: words.subtitle || null,
         genre: genre !== "all" ? GENRES.find(([k]) => k === genre)?.[1] : null,
-        about: about || null, layouts: LAYOUT_KEYS, styles: STYLE_KEYS,
+        about: about || null, layouts: paint ? ART_LAYOUTS : LAYOUT_KEYS, styles: STYLE_KEYS,
       }, { timeout: 90000 });
       plan = data;
     } catch (e) {
       const msg = explain(e);
       if ([401, 402].includes(e?.response?.status)) { setStep(null); return; }
-      // The AI is down or not set up: still give the author a fitting start, and say so plainly.
+      // The AI is busy or done for the day: still give the author a fitting start, and say so plainly.
       const pool = templatesFor(genre);
       const pick = pool[Math.floor(Math.random() * pool.length)] || TEMPLATES[0];
-      await applyTemplate(pick.key);
-      toast(`The AI designer isn't available right now (${msg}), so SparkPrep picked a ${pick.name} template for your genre.`);
+      await applyTemplate(pick.key, undefined, true);
+      toast(`${msg} We started you off with a template that fits your genre. You can change everything on it by hand.`);
       setStep(null);
       return;
     }
     try {
       const key = `${plan.layout}-${plan.style}`;
-      const tpl = TEMPLATES.find((t) => t.key === key) || templatesFor(genre)[0] || TEMPLATES[0];
+      const known = ART_LAYOUTS.includes(plan.layout) || TEMPLATES.some((t) => t.key === key);
+      const startKey = known ? key : (templatesFor(genre)[0] || TEMPLATES[0]).key;
       const next = { ...words };
       if (plan.subtitle && !words.subtitle) next.subtitle = plan.subtitle;
       if (plan.tagline) next.tagline = plan.tagline;
       if (plan.blurb && (!words.blurb || words.blurb.startsWith("Write the back-cover"))) next.blurb = plan.blurb;
       setWords(next);
-      await applyTemplate(tpl.key, next);
+      await applyTemplate(startKey, next, true);
       if (plan.art_prompt) setArtPrompt(plan.art_prompt);
-      if (paint && plan.art_prompt) await paintArt(plan.art_prompt);
+      if (paint && plan.art_prompt) await paintArt(plan.art_prompt, plan.layout === "arttop" ? "top" : plan.layout === "artlow" ? "bottom" : null);
       toast.success(paint ? "Your cover is designed: front, spine and back. Change anything you like." : "Your cover layout is ready. Change anything you like.");
     } catch (e) {
       toast.error(`The layout is in, but the artwork didn't finish: ${explain(e)}`);

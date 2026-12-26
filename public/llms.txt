@@ -23,7 +23,7 @@ Key facts:
 - [Book formatting for KDP and IngramSpark](https://sparkprep.legenddary.com/book-formatting/)
 - [Quick answers](https://sparkprep.legenddary.com/answers/): plain-English answers to the most common KDP and IngramSpark file questions
 - [Free ebook check and fix](https://sparkprep.legenddary.com/ebook-check): upload an EPUB, get the errors in plain English and a repaired copy, free with no account
-- [Free book file audit](https://sparkprep.legenddary.com/audit): upload a cover or interior and see what would get it rejected
+- [Free book file audit](https://sparkprep.legenddary.com/audit): checks your whole cover and 1 inside page and shows what would get your book rejected
 - [About SparkPrep](https://sparkprep.legenddary.com/about/): who makes it and why
 - [Pricing](https://sparkprep.legenddary.com/pricing): current book and membership prices
 

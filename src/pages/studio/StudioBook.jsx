@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Circle, Loader2, Upload, Download, RotateCcw, Trash2, Plus, Flame, CalendarDays, FileText, ChevronDown } from "lucide-react";
 import { api } from "@/lib/api";
-import { studioCall, downloadStudioFile, fmtBytes, fmtDay, daysUntil } from "@/lib/studio";
+import { studioCall, downloadNotes, downloadStudioFile, fmtBytes, fmtDay, daysUntil } from "@/lib/studio";
 import { money } from "@/lib/pricing";
 import StudioLayout from "./StudioLayout";
 import { Progress } from "./StudioHome";
@@ -27,6 +27,23 @@ export default function StudioBook() {
   const canEdit = b.member;
   const ctx = { b, setB: (nb) => setB({ ...nb, member: b.member }), meta, canEdit, reload: load, id };
 
+  // Membership ended: the folders and the files in them, nothing else (owner, 2026-12-25).
+  if (b.files_only) {
+    return (
+      <StudioLayout filesOnly>
+        <Link to="/studio" className="inline-flex items-center gap-1.5 st-muted text-sm hover:text-[var(--st-ivory)]"><ArrowLeft className="w-4 h-4" /> All folders</Link>
+        <h2 className="st-serif text-3xl sm:text-4xl mt-4 leading-tight break-words">{b.title}</h2>
+        <p className="st-card p-4 mt-6 text-[15px]" data-testid="files-only-note">
+          Your membership has ended. Please download what you want to keep{meta.erase_at ? <> by <strong>{fmtDay(meta.erase_at)}</strong></> : ""}. After that, everything here is erased for good.
+        </p>
+        {b.notes_count > 0 && (
+          <button className="st-btn-ghost mt-5" onClick={() => downloadNotes(b)} data-testid="download-notes"><Download className="w-4 h-4" /> Download my notes</button>
+        )}
+        <div className="mt-6"><Files {...ctx} /></div>
+      </StudioLayout>
+    );
+  }
+
   return (
     <StudioLayout>
       <Link to="/studio" className="inline-flex items-center gap-1.5 st-muted text-sm hover:text-[var(--st-ivory)]"><ArrowLeft className="w-4 h-4" /> All books</Link>
@@ -41,7 +58,6 @@ export default function StudioBook() {
           <div className="st-card px-5 py-4"><Progress label="Publishing" value={b.publishing_progress} /></div>
         </div>
       </section>
-      {!canEdit && <p className="st-card p-4 mt-6 text-sm st-muted">Your membership has ended, so this book is read-only.{meta.erase_at ? ` You can download your files until ${fmtDay(meta.erase_at)}. After that they are erased for good.` : " Your files can still be downloaded."}</p>}
       <div className="mt-7 flex gap-2 st-scroll-x" role="tablist">
         {TABS.map(([k, label]) => (
           <button key={k} role="tab" className={`st-tab ${tab === k ? "st-tab-on" : ""}`} onClick={() => setTab(k)} data-testid={`book-tab-${k}`}>{label}</button>
@@ -206,7 +222,7 @@ function Writing({ b, setB, canEdit, id }) {
 
 // ---------------------------------------------------------------- files with version history
 function Files({ b, meta, canEdit, reload, id }) {
-  const [folder, setFolder] = useState(meta.folders[0].key);
+  const [folder, setFolder] = useState(() => (canEdit ? null : meta.folders.find((f) => b.files.some((x) => x.folder === f.key)))?.key || meta.folders[0].key);
   const [busy, setBusy] = useState(false);
   const [openGroup, setOpenGroup] = useState(null);
   const input = useRef(null);
@@ -242,7 +258,9 @@ function Files({ b, meta, canEdit, reload, id }) {
       <div className="st-card p-6 sm:p-8 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div><div className="st-serif text-2xl">{meta.folders.find((f) => f.key === folder)?.label}</div>
-            <p className="st-muted text-sm mt-1">Upload the same file name again and it's saved as the next version. Nothing is overwritten.</p></div>
+            {canEdit && <p className="st-muted text-sm mt-1">{folder === "ebook"
+              ? <>Keep your EPUB here. Want us to check it first? <Link to="/ebook-check" className="text-[var(--st-ivory)] underline">Free ebook check and fix</Link></>
+              : "Upload the same file name again and it's saved as the next version. Nothing is overwritten."}</p>}</div>
           {canEdit && <button className="st-btn" onClick={() => pick()} disabled={busy} data-next-step="Click to upload" data-testid="studio-upload">{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} Upload file</button>}
           <input ref={input} type="file" className="hidden" onChange={onFile} />
         </div>
@@ -283,7 +301,7 @@ function Files({ b, meta, canEdit, reload, id }) {
             ))}
           </ul>
         )}
-        <p className="st-faint text-xs mt-6">Storage: {fmtBytes(meta.storage.used_bytes)} of {fmtBytes(meta.storage.quota_bytes)} used. Files up to {meta.storage.max_file_mb} MB each.</p>
+        {canEdit && <p className="st-faint text-xs mt-6">Storage: {fmtBytes(meta.storage.used_bytes)} of {fmtBytes(meta.storage.quota_bytes)} used. Files up to {meta.storage.max_file_mb} MB each.</p>}
       </div>
     </div>
   );

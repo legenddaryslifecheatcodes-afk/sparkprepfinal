@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Plus, FolderOpen, Target, ListChecks, Gauge, CalendarDays, LayoutTemplate, BookOpenText, History, Check, ArrowRight, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Plus, FileCheck2, FolderOpen, Target, ListChecks, Gauge, CalendarDays, LayoutTemplate, BookOpenText, History, ArrowRight, X } from "lucide-react";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import { usePricing, money } from "@/lib/pricing";
 import { studioCall, fmtBytes, fmtDay } from "@/lib/studio";
+import BookPromise from "@/components/BookPromise";
 import FoundingOffer from "@/components/FoundingOffer";
 import MemberEntrance from "@/components/MemberEntrance";
 import StudioLayout from "./StudioLayout";
@@ -15,6 +16,8 @@ export default function StudioHome() {
   const [open, setOpen] = useState(false);
   const [entrance, setEntrance] = useState(false);
   const nav = useNavigate();
+  const { hash } = useLocation();
+  useEffect(() => { if (status && hash === "#your-books") document.getElementById("your-books")?.scrollIntoView({ behavior: "smooth" }); }, [status, hash]);
 
   const load = async () => {
     try {
@@ -39,8 +42,8 @@ export default function StudioHome() {
 
   const used = status.storage?.used_bytes || 0, quota = status.storage?.quota_bytes || 1;
   return (
-    <StudioLayout badge={status.badge} onBadge={() => setEntrance(true)}>
-      {entrance && <MemberEntrance badge={status.badge} onDone={entranceDone} />}
+    <StudioLayout filesOnly={!status.member} badge={status.member ? status.badge : null} onBadge={() => setEntrance(true)}>
+      {entrance && status.member && <MemberEntrance badge={status.badge} onDone={entranceDone} />}
       {!status.member && (
         <div className="st-card p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between" data-testid="studio-lapsed">
           <div>
@@ -54,7 +57,7 @@ export default function StudioHome() {
           <JoinButton />
         </div>
       )}
-      {status.badge?.founding && status.badge.number && !status.badge.wall_name && (
+      {status.member && status.badge?.founding && status.badge.number && !status.badge.wall_name && (
         <Link to="/founders" className="st-card p-5 mb-8 flex items-center justify-between gap-4" data-testid="studio-carve">
           <span><span className="st-serif text-xl block">Stone No. {status.badge.number} is waiting for your name</span>
             <span className="st-muted text-sm mt-1 block">You're one of the first 100. Carve your name into the Founders' Wall.</span></span>
@@ -64,7 +67,7 @@ export default function StudioHome() {
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="st-eyebrow">My Book Library</div>
-          <h2 className="st-serif text-3xl mt-2">{books.length ? `${books.length} book${books.length === 1 ? "" : "s"} in progress` : "Start your first book"}</h2>
+          <h2 className="st-serif text-3xl mt-2">{!status.member ? "Your folders" : books.length ? `${books.length} book${books.length === 1 ? "" : "s"} in progress` : "Start your first book"}</h2>
         </div>
         {status.member && (
           <button className="st-btn" onClick={() => setOpen(true)} data-testid="studio-new-book" data-next-step="Click to start" data-next-step-priority="2">
@@ -82,31 +85,53 @@ export default function StudioHome() {
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-          {books.map((b) => <BookCard key={b.id} b={b} />)}
+          {books.map((b) => (status.member ? <BookCard key={b.id} b={b} /> : <FolderCard key={b.id} b={b} />))}
         </div>
       )}
 
-      <section className="grid sm:grid-cols-3 gap-5 mt-10">
-        <Link to="/studio/templates" className="st-card p-6 block">
-          <LayoutTemplate className="w-6 h-6 text-[var(--st-gold)]" />
-          <div className="st-serif text-xl mt-3">Author templates</div>
-          <p className="st-muted text-sm mt-1">Outlines, character sheets, book descriptions, launch posts and more.</p>
-        </Link>
-        <Link to="/studio/library" className="st-card p-6 block">
-          <BookOpenText className="w-6 h-6 text-[var(--st-gold)]" />
-          <div className="st-serif text-xl mt-3">Members Library</div>
-          <p className="st-muted text-sm mt-1">Articles on marketing, launching and publishing that aren't on the public site.</p>
-        </Link>
-        <div className="st-card p-6">
-          <History className="w-6 h-6 text-[var(--st-gold)]" />
-          <div className="st-serif text-xl mt-3">Your storage</div>
-          <div className="st-bar mt-4"><span style={{ width: `${Math.min(100, (100 * used) / quota)}%` }} /></div>
-          <p className="st-muted text-sm mt-2">{fmtBytes(used)} of {fmtBytes(quota)} used. Every version of every file counts.</p>
-        </div>
-      </section>
+      {status.member && (
+        <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+          <Link to="/studio/templates" className="st-card p-6 block">
+            <LayoutTemplate className="w-6 h-6 text-[var(--st-gold)]" />
+            <div className="st-serif text-xl mt-3">Author templates</div>
+            <p className="st-muted text-sm mt-1">Outlines, character sheets, book descriptions, launch posts and more.</p>
+          </Link>
+          <Link to="/studio/library" className="st-card p-6 block">
+            <BookOpenText className="w-6 h-6 text-[var(--st-gold)]" />
+            <div className="st-serif text-xl mt-3">Members Library</div>
+            <p className="st-muted text-sm mt-1">Articles on marketing, launching and publishing that aren't on the public site.</p>
+          </Link>
+          <Link to="/ebook-check" className="st-card p-6 block" data-testid="studio-ebook">
+            <FileCheck2 className="w-6 h-6 text-[var(--st-gold)]" />
+            <div className="st-serif text-xl mt-3">Ebook check and fix</div>
+            <p className="st-muted text-sm mt-1">Free. Fix your ebook, then keep it in your book's "Ebook files" folder.</p>
+          </Link>
+          <div className="st-card p-6">
+            <History className="w-6 h-6 text-[var(--st-gold)]" />
+            <div className="st-serif text-xl mt-3">Your storage</div>
+            <div className="st-bar mt-4"><span style={{ width: `${Math.min(100, (100 * used) / quota)}%` }} /></div>
+            <p className="st-muted text-sm mt-2">{fmtBytes(used)} of {fmtBytes(quota)} used. Every version of every file counts.</p>
+          </div>
+        </section>
+      )}
+      <BookPromise className="mt-10" />
 
       {open && <NewBookDialog onClose={() => setOpen(false)} onMade={(b) => nav(`/studio/book/${b.id}`)} />}
     </StudioLayout>
+  );
+}
+
+// What a former member sees: the folder and how many files are in it.
+function FolderCard({ b }) {
+  return (
+    <Link to={`/studio/book/${b.id}`} className="st-card p-6 flex items-start justify-between gap-3" data-testid={`studio-book-${b.id}`}>
+      <div className="min-w-0">
+        <FolderOpen className="w-6 h-6 text-[var(--st-gold)]" />
+        <div className="st-serif text-xl leading-tight truncate mt-3">{b.title}</div>
+        <div className="st-muted text-sm mt-1">{b.file_count} file{b.file_count === 1 ? "" : "s"}{b.notes_count ? ` · ${b.notes_count} note${b.notes_count === 1 ? "" : "s"}` : ""}</div>
+      </div>
+      <ArrowRight className="w-5 h-5 st-faint flex-none" />
+    </Link>
   );
 }
 
@@ -246,7 +271,7 @@ function JoinInvite() {
           </div>
         ))}
       </section>
-      <p className="st-faint text-xs mt-6 flex items-center gap-2 justify-center"><Check className="w-3.5 h-3.5" /> Your files are kept as long as you are a member. If you cancel, you have 30 days to download them.</p>
+      <BookPromise className="mt-6" />
     </div>
   );
 }

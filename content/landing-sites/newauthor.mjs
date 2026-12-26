@@ -67,7 +67,7 @@ export const pages = [
 <p>Doing it all yourself can cost almost nothing but takes time to learn. Hiring professionals for the cover and formatting typically costs well over a thousand dollars and takes weeks. There's a middle path. Read <a href="/costs/">what it really costs</a> and <a href="/timeline/">how long it takes</a>.</p>
 
 <h2>Where SparkPrep fits</h2>
-<p>SparkPrep covers steps 5, 6 and 7. <a href="${L.interiorStudio}">Interior Studio</a> turns your Word file into book pages at your trim size. <a href="${L.coverStudio}">Cover Studio</a> builds the full cover at the right size with 224 free templates. Then SparkPrep checks both files against your printer's own rules and fixes what it finds, so step 8 goes through the first time.</p>
+<p>SparkPrep covers steps 5, 6 and 7. <a href="${L.interiorStudio}">Interior Studio</a> turns your Word file into book pages at your trim size. <a href="${L.coverStudio}">Cover Studio</a> builds the full cover at the right size with 30 free cover designs. Then SparkPrep checks both files against your printer's own rules and fixes what it finds, so step 8 goes through the first time.</p>
 `,
     faq: [
       { q: "How do I self-publish a book for the first time?", a: "Finish and edit the manuscript, choose KDP or IngramSpark, get an ISBN, choose trim size and paper, format the interior, design the full cover, preflight both files, upload, order a proof and publish." },
@@ -105,7 +105,7 @@ export const pages = [
 <h2>Option 4: The middle path (SparkPrep)</h2>
 <div class="table-wrap"><table>
 <tr><th>Step</th><th>Cost</th></tr>
-<tr><td>Design your cover in Cover Studio (224 templates, 333 fonts)</td><td>Free</td></tr>
+<tr><td>Design your cover in Cover Studio (30 free cover designs, 333 fonts)</td><td>Free</td></tr>
 <tr><td>Lay out your pages in Interior Studio</td><td>Free to design</td></tr>
 <tr><td>Scan your files: how many problems?</td><td>Free</td></tr>
 <tr><td>Audit: every problem and where it is</td><td>${PRICES.audit} (${PRICES.auditLater} after ${PRICES.auditChangeDate})</td></tr>

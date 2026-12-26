@@ -244,7 +244,7 @@ export const pages = [
 </ul>
 
 <h2>What it costs</h2>
-<p>The scan is free and tells you how many problems there are. The audit shows every problem and where it is for ${PRICES.audit} (${PRICES.auditLater} after ${PRICES.auditChangeDate}). The Advanced Audit checks every interior page, up to 300, for ${PRICES.advanced}. Fixing and exporting a book is ${PRICES.book} per book, and audit fees count toward it. Designing your cover in <a href="${L.coverStudio}">Cover Studio</a> (224 free templates, 333 free fonts) is free.</p>
+<p>The scan is free and tells you how many problems there are. The audit shows every problem and where it is for ${PRICES.audit} (${PRICES.auditLater} after ${PRICES.auditChangeDate}). The Advanced Audit checks every interior page, up to 300, for ${PRICES.advanced}. Fixing and exporting a book is ${PRICES.book} per book, and audit fees count toward it. Designing your cover in <a href="${L.coverStudio}">Cover Studio</a> (30 free cover designs, 333 free fonts) is free.</p>
 <p>Prefer to fix things yourself? Every check above has a do-it-yourself guide on our <a href="${site("fix", "/")}">print file fixes</a> site.</p>
 `,
     faq: [

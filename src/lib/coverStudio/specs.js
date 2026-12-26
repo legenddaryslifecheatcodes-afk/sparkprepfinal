@@ -135,6 +135,47 @@ export function panelsOf(fc) {
   return out;
 }
 
+/** Named parts of the wrap in inches, bleed included, for art and shading that must always reach the edges. */
+export function areaRect(geo, area) {
+  const fc = geo.full_cover, W = fc.total_width, H = fc.total_height;
+  const P = Object.fromEntries(panelsOf(fc).map((p) => [p.key, p]));
+  const { back: b, spine: sp, front: f } = P;
+  const s = geo.safe_margin || 0.375;
+  const left = P.back_flap ? b.x : 0, right = P.front_flap ? f.x + f.w : W;
+  const r = (x, y, w, h) => ({ x, y, w, h });
+  const inner = (p) => r(p.x + s, p.y + s, p.w - 2 * s, p.h - 2 * s);
+  switch (area) {
+    case "front": return r(f.x, 0, right - f.x, H);
+    case "back": return r(left, 0, sp.x - left, H);
+    case "spine": return r(sp.x, 0, sp.w, H);
+    case "backspine": return r(left, 0, f.x - left, H);
+    case "body": return r(left, 0, right - left, H);
+    case "front_trim": return r(f.x, f.y, f.w, f.h);
+    case "front_safe": return inner(f);
+    case "back_safe": return inner(b);
+    case "front_flap": return P.front_flap ? r(right, 0, W - right, H) : null;
+    case "back_flap": return P.back_flap ? r(0, 0, left, H) : null;
+    case "front_flap_safe": return P.front_flap ? inner(P.front_flap) : null; // only a dust jacket has flaps
+    case "back_flap_safe": return P.back_flap ? inner(P.back_flap) : null;
+    default: return r(0, 0, W, H);
+  }
+}
+
+/** Words fit on the spine: the printer allows them at this page count, and there is room to read them. */
+export const spineWords = (geo) => geo.spine_text_allowed !== false && geo.full_cover.spine_width >= 0.2;
+/** The size (inches) of the lettering a spine this wide can carry. */
+export const spineSize = (w) => Math.min(0.32, Math.max(0.06, (w - 0.125) / 1.3));
+
+/** A piece of an area: x, y, w, h are fractions of it; pad adds inches on each side (left, top, right, bottom).
+ *  `or` is where it goes on a book without that area. Nothing to return means this book has no place for it. */
+export function spotRect(geo, at) {
+  const a = areaRect(geo, at.area);
+  if (!a) return at.or ? spotRect(geo, at.or) : null;
+  const [l, t, r, b] = at.pad || [0, 0, 0, 0];
+  const { x = 0, y = 0, w = 1, h = 1 } = at;
+  return { x: a.x + a.w * x - l, y: a.y + a.h * y - t, w: a.w * w + l + r, h: a.h * h + t + b };
+}
+
 export const PANEL_LABELS = { back_flap: "Back flap", back: "Back cover", spine: "Spine", front: "Front cover", front_flap: "Front flap" };
 
 export function fmtIn(v) {

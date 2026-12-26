@@ -14,7 +14,6 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import BlurbDialog from "@/components/BlurbDialog";
 import ManuscriptComposerDialog from "@/components/ManuscriptComposerDialog";
 import IsbnBarcodePanel from "@/components/IsbnBarcodePanel";
-import CoverTemplateDialog from "@/components/CoverTemplateDialog";
 import AICoverDialog from "@/components/AICoverDialog";
 import RepairBay from "@/components/RepairBay";
 import SuggestedFixDialog, { SUGGESTED_FIX_IDS } from "@/components/SuggestedFixDialog";
@@ -26,7 +25,7 @@ import { usePricing, isBookModel, money, specialNote } from "@/lib/pricing";
 import { SparkPrepLogo } from "@/components/Logo";
 import {
   Upload, Download, Wand2, Loader2, ArrowLeft, Eye, EyeOff, Check, AlertTriangle, XCircle,
-  Sparkles, FileStack, Palette, PenTool, Ruler, Layers, Trash2, Info, ShieldCheck, ArrowRight,
+  Sparkles, FileStack, PenTool, Ruler, Layers, Trash2, Info, ShieldCheck, ArrowRight,
   FilePlus, BookOpen, Image as ImageIcon, Paintbrush, FileCheck2, Droplet, Crop, Package, Lock,
 } from "lucide-react";
 
@@ -188,7 +187,6 @@ export default function Editor() {
   const [overlays, setOverlays] = useState({ bleed: true, trim: true, safe: true, barcode: false });
   const [blurbOpen, setBlurbOpen] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
-  const [coverTemplateOpen, setCoverTemplateOpen] = useState(false);
   const [aiCoverOpen, setAiCoverOpen] = useState(false);
   const [uploadingSlot, setUploadingSlot] = useState(null);
   const [uploadingTemplate, setUploadingTemplate] = useState(false);
@@ -467,7 +465,7 @@ export default function Editor() {
     } finally { setEnhancingSlot(null); }
   };
 
-  // Shared by CoverTemplateDialog + AICoverDialog -- both hand back the same
+  // Shared by the cover dialogs -- both hand back the same
   // {slot, file_metadata, compliance} shape slot_upload does.
   const applySlotResult = (data) => {
     setProject((p) => ({
@@ -961,14 +959,14 @@ export default function Editor() {
             </div>
             <div className="flex items-center gap-2">
               {isCover && (
-                <InfoTip text={isFreeTier ? (bookModel ? "AI Blurb Writer is included with a book." : "AI Blurb Writer requires the Author plan or higher.") : "Generate 3 AI back-cover blurb variations with Claude Sonnet."}>
+                <InfoTip text={isFreeTier ? (bookModel ? "AI Blurb Writer is included with a book." : "AI Blurb Writer requires the Author plan or higher.") : "Get 3 back-cover blurbs to choose from."}>
                   <button onClick={() => isFreeTier ? nav("/pricing") : setBlurbOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="blurb-btn">
                     <Sparkles className="w-3.5 h-3.5" /> AI Blurb{isFreeTier && " 🔒"}
                   </button>
                 </InfoTip>
               )}
               {isCover && (
-                <InfoTip text="Design your whole cover (front, spine and back) in the Cover Studio, already sized to this book. It comes back here when you send it.">
+                <InfoTip text="Pick a ready-made cover or design your own (front, spine and back) in the Cover Studio, already sized to this book. It comes back here when you send it.">
                   <button onClick={() => nav(`/cover-studio?book=${id}`)} className="px-3 py-2 border border-[#D8D8D8] text-[#D8D8D8] font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#D8D8D8] hover:text-black flex items-center gap-1.5 btn-industrial" data-testid="cover-studio-btn">
                     <PenTool className="w-3.5 h-3.5" /> Cover Studio
                   </button>
@@ -982,14 +980,7 @@ export default function Editor() {
                 </InfoTip>
               )}
               {isCover && (
-                <InfoTip text="Start from a typographic cover template — replaces the full cover wrap, fully editable after.">
-                  <button onClick={() => setCoverTemplateOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="cover-template-btn">
-                    <Palette className="w-3.5 h-3.5" /> Cover Templates
-                  </button>
-                </InfoTip>
-              )}
-              {isCover && (
-                <InfoTip text={isFreeTier ? (bookModel ? "AI Cover Generation is included with a book." : "AI Cover Generation requires the Author plan or higher.") : "Generate cover art from a text description (Google Imagen)."}>
+                <InfoTip text={isFreeTier ? (bookModel ? "AI Cover Generation is included with a book." : "AI Cover Generation requires the Author plan or higher.") : "Make cover art from a few words."}>
                   <button onClick={() => isFreeTier ? nav("/pricing") : setAiCoverOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="ai-cover-btn">
                     <ImageIcon className="w-3.5 h-3.5" /> AI Cover{isFreeTier && " 🔒"}
                   </button>
@@ -1579,7 +1570,6 @@ export default function Editor() {
 
         <BlurbDialog open={blurbOpen} onOpenChange={setBlurbOpen} defaultTitle={project.name} />
         <ManuscriptComposerDialog open={composerOpen} onOpenChange={setComposerOpen} defaultProject={project} />
-        <CoverTemplateDialog open={coverTemplateOpen} onOpenChange={setCoverTemplateOpen} projectId={id} onApplied={applySlotResult} />
         <AICoverDialog open={aiCoverOpen} onOpenChange={setAiCoverOpen} projectId={id} onGenerated={applySlotResult} />
         {bay && (
           <RepairBay

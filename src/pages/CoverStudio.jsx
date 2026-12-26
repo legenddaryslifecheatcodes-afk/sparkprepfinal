@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 const SAVE_KEY = "sp_cover_studio_v1";
-const DEFAULT_TEMPLATE = "classic-gold";
+const DEFAULT_TEMPLATE = "g-first-light";
 
 const TABS = [
   ["templates", "Templates", LayoutTemplate],
@@ -139,7 +139,7 @@ function PhotosPanel({ engine, onEdit }) {
     <div className="space-y-3">
       <Lbl>Where should it go?</Lbl>
       <div className="grid grid-cols-1 gap-1.5">
-        {[["front", "Front cover, edge to edge (or into the template's picture window)"], ["wrap", "Across the whole cover: back, spine and front"], ["back", "Back cover"]].map(([k, l]) => (
+        {[["front", "Front cover, edge to edge (takes the place of the design's picture)"], ["wrap", "Across the whole cover: back, spine and front"], ["back", "Back cover"]].map(([k, l]) => (
           <label key={k} className={`flex items-start gap-2 p-2 border text-xs cursor-pointer ${mode === k ? "border-black bg-[#FFF8EF]" : "border-neutral-300 bg-white"}`}>
             <input type="radio" checked={mode === k} onChange={() => setMode(k)} className="mt-0.5" /> {l}
           </label>
@@ -187,6 +187,13 @@ function ChecksPanel({ problems, engine, geo, onEdit }) {
 export default function CoverStudio() {
   const { user } = useAuth();
   const [params] = useSearchParams();
+  // Members get the members' cover designs. (Covers already made with one stay theirs either way.)
+  const [isMember, setIsMember] = useState(false);
+  useEffect(() => {
+    if (!user) { setIsMember(false); return; }
+    if (user.is_admin) { setIsMember(true); return; }
+    api.get("/me/books").then(({ data }) => setIsMember(!!data.is_member)).catch(() => {});
+  }, [user]);
   const canvasEl = useRef(null);
   const stage = useRef(null);
   const engineRef = useRef(null);
@@ -321,13 +328,14 @@ export default function CoverStudio() {
   // Save to this browser and re-run the print check whenever the design changes.
   useEffect(() => {
     if (!engine || !ready.current || !engine.geo) return undefined;
+    // The print check answers right away; saving waits for a pause.
+    const check = setTimeout(() => setProblems(engine.problems()), 40);
     const t = setTimeout(() => {
-      setProblems(engine.problems());
       const snap = engine.history[engine.history.length - 1];
       const base = { specs, words, genre, linkedBook };
       if (!writeSave({ ...base, snap: snap ? JSON.parse(snap) : null })) writeSave(base);
     }, 700);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(check); clearTimeout(t); };
   }, [tick, words, specs, genre, linkedBook, engine]);
 
   // Keyboard: delete, undo / redo, duplicate, nudge.
@@ -366,7 +374,7 @@ export default function CoverStudio() {
     setBusy(true);
     try {
       const tpl = await eng.applyTemplate(key, w || wordsRef.current);
-      if (!quiet) toast.success(`${tpl.name} applied. Your words carried over.`);
+      if (!quiet) toast.success(`${tpl.name} is on your book. Your words carried over.${tpl.swappedPicture ? " Want your old picture back? Press Undo." : ""}`);
     } finally {
       setBusy(false);
       refresh(null);
@@ -443,7 +451,7 @@ export default function CoverStudio() {
           </nav>
           <div className="flex-1 min-w-0 overflow-y-auto p-3">
             <div className="font-display font-bold text-lg mb-2">{TABS.find(([k]) => k === tab)[1]}</div>
-            {tab === "templates" && <TemplatesPanel geo={geo} words={words} onPick={applyTemplate} busy={busy} genre={genre} setGenre={setGenre} />}
+            {tab === "templates" && <TemplatesPanel geo={geo} words={words} onPick={applyTemplate} busy={busy} genre={genre} setGenre={setGenre} isMember={isMember} />}
             {tab === "ai" && engine && geo && <AIPanel engine={engine} geo={geo} words={words} setWords={setWords} genre={genre} setGenre={setGenre} applyTemplate={applyTemplate} />}
             {tab === "words" && <WordsPanel words={words} setWords={setWords} />}
             {tab === "text" && <TextPanel engine={engine} onEdit={refresh} />}

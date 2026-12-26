@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 // Trey's own explanation of SparkPrep (2026-11-21, from his write-up), cleaned up into plain English.
-// Every step matches a real feature: Interior Studio size lock, Cover Studio (224 templates + AI cover),
+// Every step matches a real feature: Interior Studio size lock, Cover Studio (cover designs + AI cover),
 // the print checks, the full-book scan, Auto-Fix with independent verification, and the final check.
 const STEPS = [
   {
@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     title: "Make your cover",
-    body: "Describe your idea and let the AI cover designer make it, or pick from 224 free templates. Enter your page count, paper type, and whether it's a paperback or hardcover (with or without a dust jacket), and SparkPrep sizes the full cover for you.",
+    body: "Describe your idea and let the AI cover designer make it, or pick one of our ready-made covers (30 are free). Enter your page count, paper type, and whether it's a paperback or hardcover (with or without a dust jacket), and SparkPrep sizes the full cover for you.",
     link: { to: "/cover-studio", label: "Open Cover Studio (free)" },
   },
   {

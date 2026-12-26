@@ -191,7 +191,7 @@ export default function Landing() {
                 <li><Link to="/interior-studio" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Interior Studio (page designer)</Link></li>
                 <li><Link to="/ebook-check" className="flex items-center gap-2 hover:text-white" data-testid="hero-ebook"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Ebook check and fix</Link></li>
                 <li><a href="/tools/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Spine, margin &amp; DPI checkers</a></li>
-                <li><a href="/templates/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> 224 cover templates</a></li>
+                <li><a href="/templates/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> 30 free cover designs</a></li>
                 <li><a href="/guides/" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Step-by-step fix guides</a></li>
                 <li><Link to="/specs" className="flex items-center gap-2 hover:text-white"><CheckCircle2 className="w-4 h-4 text-[#D8D8D8] shrink-0" /> Printer spec library</Link></li>
               </ul>
@@ -535,7 +535,7 @@ function heroPoints(pricing, freeAudit) {
       : ["Book Check First", "Start with a book check. It looks at your cover and inside pages for problems that get files rejected by Amazon KDP and IngramSpark, so you know what needs fixing before you submit."],
     ["Finds the Problems", "The Legenddary SparkPrep A.P.P.S. (Automated Publishing Production System) looks through your book files for print problems, from missing bleed to the wrong spine width, so you know what needs attention before you submit."],
     ["Fixes Them and Checks Again", "Finding problems is only the start. The A.P.P.S. fixes what it safely can, then checks each fix a second time, so your files line up with the printer's rules."],
-    ["Write, Design and Export in One Place", "Write and edit your book with the built-in book editor and writing helper. Make a cover with AI help or start from one of 224 templates. Format your inside pages and download print-ready files, all in one place. Your cover is built to the printer's size rules from the start, which helps avoid common layout mistakes."],
+    ["Write, Design and Export in One Place", "Write and edit your book with the built-in book editor and writing helper. Make a cover with AI help or start from one of over 100 ready-made covers. Format your inside pages and download print-ready files, all in one place. Your cover is built to the printer's size rules from the start, which helps avoid common layout mistakes."],
     ["Costs Far Less Than Hiring It Out", `Why pay hundreds or even thousands of dollars for separate publishing services? ${priceLine}`],
     ["Built for Every Major Printer", "The A.P.P.S. knows the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu. It checks your files against each one's rules before you submit. Final approval is always up to the publisher."],
   ];

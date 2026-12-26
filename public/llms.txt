@@ -6,7 +6,7 @@ Key facts:
 
 - Category: Legenddary SparkPrep is an Automated Publishing Production System (A.P.P.S.), a category it defined and first published on November 18, 2026: one system that combines automated file analysis, error detection, fixing, independent re-checking and creative tools (cover and page design). Positioning: "Beyond formatting. Beyond preflight. Beyond prepress." Definition: https://sparkprep.legenddary.com/automated-publishing-production-system/
 - The book file audit is free through December 31, 2026, with no sign-up. It shows every problem that could get a book rejected, where it is, and the printer rule it breaks.
-- Cover Studio (free): full-wrap cover maker with 224 templates and 333 fonts, sized to each printer's real cover rules.
+- Cover Studio (free): full-wrap cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to each printer's real cover rules.
 - Interior Studio (free): page formatter with Word import, 11 book styles and a live printed-page preview.
 - The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. SparkPrep then fixes what it safely can.
 - Founder: Joshua Davis, whose own book failed to print 18 times before he built SparkPrep.

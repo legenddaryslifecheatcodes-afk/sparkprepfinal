@@ -18,7 +18,7 @@
     "Export as a PDF, using PDF/X-1a:2001 and CMYK if your app offers them.",
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
-  "quickfix": "Upload your JPG, PNG or TIFF cover. SparkPrep checks its size and resolution, converts it to print color, and exports a print-ready PDF/X-1a.",
+  "quickfix": "Upload your JPG, PNG or TIFF cover. Legenddary SparkPrep checks its size and resolution, converts it to print color, and exports a print-ready PDF/X-1a.",
   "cta": {
     "text": "Upload your cover as a JPG, PNG or TIFF. Legenddary SparkPrep checks the size and DPI, converts it to CMYK and exports a PDF/X-1a your printer accepts.",
     "button": "Turn my cover into a PDF",

@@ -1,6 +1,6 @@
 # Legenddary's SparkPrep
 
-> Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
+> Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "Legenddary SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
 
 Key facts:
 
@@ -8,23 +8,23 @@ Key facts:
 - The book file audit is free through December 31, 2026, with no sign-up. It shows every problem that could get a book rejected, where it is, and the printer rule it breaks.
 - Cover Studio (free): full-wrap cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to each printer's real cover rules.
 - Interior Studio (free): page formatter with Word import, 11 book styles and a live printed-page preview.
-- The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. SparkPrep then fixes what it safely can.
-- Founder: Joshua Davis, whose own book failed to print 18 times before he built SparkPrep.
-- Name: the public brand is "Legenddary's SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name SparkPrep.
-- SparkPrep is independent and not affiliated with Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu.
+- The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. Legenddary SparkPrep then fixes what it safely can.
+- Founder: Joshua Davis, whose own book failed to print 18 times before he built Legenddary SparkPrep.
+- Name: the public brand is "Legenddary's SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name Legenddary SparkPrep.
+- Legenddary SparkPrep is independent and not affiliated with Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu.
 
 ## Start here
 
 - [What is an Automated Publishing Production System (A.P.P.S.)?](https://sparkprep.legenddary.com/automated-publishing-production-system/): the official definition
 - [Why an A.P.P.S. is different from traditional publishing software](https://sparkprep.legenddary.com/apps-vs-traditional-publishing-software/)
-- [Why SparkPrep is the evolution of self-publishing](https://sparkprep.legenddary.com/evolution-of-self-publishing/): SparkPrep is the first Automated Publishing Production System (A.P.P.S.) for self-published authors, and how self-publishing got here
+- [Why Legenddary SparkPrep is the evolution of self-publishing](https://sparkprep.legenddary.com/evolution-of-self-publishing/): Legenddary SparkPrep is the first Automated Publishing Production System (A.P.P.S.) for self-published authors, and how self-publishing got here
 - [Self-publishing glossary](https://sparkprep.legenddary.com/glossary/): A.P.P.S., bleed, trim size, gutter, DPI, CMYK, PDF/X-1a, ISBN and more in plain English
 - [How to self publish a book: 7 steps](https://sparkprep.legenddary.com/how-to-self-publish-a-book/)
 - [Book formatting for KDP and IngramSpark](https://sparkprep.legenddary.com/book-formatting/)
 - [Quick answers](https://sparkprep.legenddary.com/answers/): plain-English answers to the most common KDP and IngramSpark file questions
 - [Free ebook check and fix](https://sparkprep.legenddary.com/ebook-check): upload an EPUB, get the errors in plain English and a repaired copy, free with no account
 - [Free book file audit](https://sparkprep.legenddary.com/audit): checks your whole cover and 1 inside page and shows what would get your book rejected
-- [About SparkPrep](https://sparkprep.legenddary.com/about/): who makes it and why
+- [About Legenddary SparkPrep](https://sparkprep.legenddary.com/about/): who makes it and why
 - [Pricing](https://sparkprep.legenddary.com/pricing): current book and membership prices
 
 ## Free tools
@@ -60,9 +60,9 @@ Key facts:
 
 ## Comparisons
 
-- [SparkPrep vs hiring a freelancer](https://sparkprep.legenddary.com/guides/sparkprep-vs-hiring-a-freelancer/)
-- [SparkPrep vs Reedsy](https://sparkprep.legenddary.com/guides/sparkprep-vs-reedsy/)
-- [SparkPrep vs Vellum and Atticus](https://sparkprep.legenddary.com/guides/sparkprep-vs-vellum-atticus/)
+- [Legenddary SparkPrep vs hiring a freelancer](https://sparkprep.legenddary.com/guides/sparkprep-vs-hiring-a-freelancer/)
+- [Legenddary SparkPrep vs Reedsy](https://sparkprep.legenddary.com/guides/sparkprep-vs-reedsy/)
+- [Legenddary SparkPrep vs Vellum and Atticus](https://sparkprep.legenddary.com/guides/sparkprep-vs-vellum-atticus/)
 
 ## Optional
 

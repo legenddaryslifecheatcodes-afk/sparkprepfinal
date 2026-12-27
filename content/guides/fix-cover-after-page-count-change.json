@@ -18,8 +18,8 @@
     "Move the front to the right edge, re-center the spine text on the new spine, and keep the back in place. Re-export as a print PDF.",
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
-  "quickfix": "SparkPrep reads your page count, works out the new spine from your printer's own numbers, and tells you when your cover no longer fits.",
-  "spNote": "Made your cover in SparkPrep's Cover Studio? \"Re-fit my cover\" moves it onto the new spine for you. For a cover you uploaded, SparkPrep shows exactly how far off the size is.",
+  "quickfix": "Legenddary SparkPrep reads your page count, works out the new spine from your printer's own numbers, and tells you when your cover no longer fits.",
+  "spNote": "Made your cover in Legenddary SparkPrep's Cover Studio? \"Re-fit my cover\" moves it onto the new spine for you. For a cover you uploaded, Legenddary SparkPrep shows exactly how far off the size is.",
   "cta": {
     "text": "Legenddary SparkPrep spots a cover that no longer fits your page count, and Cover Studio designs re-fit to the new spine.",
     "button": "Check my cover still fits",

@@ -43,15 +43,15 @@ export default function ScreenOnlyGuard({ active, email, children }) {
   }, [active]);
 
   if (!active) return children;
-  const mark = email || "SparkPrep free audit";
+  const mark = email || "Legenddary SparkPrep free audit";
   return (
     <div className="relative screen-only-guard" style={{ userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none" }} data-testid="screen-only-guard">
       <style>{`@media print { .screen-only-guard { display: none !important; } .screen-only-print-note { display: block !important; } }`}</style>
-      <div className="screen-only-print-note hidden p-10 text-black">Your free SparkPrep audit is shown on screen only. A printable PDF report comes with a paid audit or a SparkPrep book.</div>
+      <div className="screen-only-print-note hidden p-10 text-black">Your free Legenddary SparkPrep audit is shown on screen only. A printable PDF report comes with a paid audit or a Legenddary SparkPrep book.</div>
       <div style={{ filter: hidden ? "blur(14px)" : "none", transition: "filter 0.1s" }}>{children}</div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none" style={{ zIndex: 5 }}>
         <div className="absolute -inset-1/2 flex flex-wrap content-start gap-x-24 gap-y-20 rotate-[-24deg] opacity-[0.07] text-white font-mono-spec text-sm whitespace-nowrap">
-          {Array.from({ length: 160 }).map((_, i) => <span key={i}>{mark} · SparkPrep</span>)}
+          {Array.from({ length: 160 }).map((_, i) => <span key={i}>{mark} · Legenddary SparkPrep</span>)}
         </div>
       </div>
       {hidden && (

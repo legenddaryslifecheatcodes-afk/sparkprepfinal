@@ -17,9 +17,9 @@
     "Put the new barcode in the barcode area and re-export as PDF/X-1a:2001.",
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
-  "spNote": "SparkPrep reads the ISBN on your cover and tells you if it doesn't match. Only you can confirm the right ISBN, so you swap in the correct barcode, re-scan, and you're ready.",
+  "spNote": "Legenddary SparkPrep reads the ISBN on your cover and tells you if it doesn't match. Only you can confirm the right ISBN, so you swap in the correct barcode, re-scan, and you're ready.",
   "cta": {
-    "text": "Catch an ISBN mismatch before the printer does. SparkPrep reads the barcode on your cover and checks it against your book.",
+    "text": "Catch an ISBN mismatch before the printer does. Legenddary SparkPrep reads the barcode on your cover and checks it against your book.",
     "button": "Check my ISBN",
     "href": "/audit"
   },
@@ -35,7 +35,7 @@
   ],
   "date": "2026-10-28",
   "diy": [],
-  "quickfix": "SparkPrep reads the ISBN on your cover, checks it against your book, and shows you exactly what to change.",
+  "quickfix": "Legenddary SparkPrep reads the ISBN on your cover, checks it against your book, and shows you exactly what to change.",
   "answer": {
     "q": "Why does the printer say my cover ISBN doesn't match?",
     "a": "Each edition (paperback, hardcover, ebook) has its own ISBN, and the barcode on your back cover must carry the exact ISBN entered for this edition. The error usually happens when a cover is reused from another edition. Fix it by making a new barcode with the right ISBN and replacing the old one."

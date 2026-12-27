@@ -6,10 +6,10 @@ QA = [
   "An Automated Publishing Production System (A.P.P.S.) is one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress: it builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It is the next step in the evolution of self-publishing, and Legenddary SparkPrep is the category pioneer.",
   [("/automated-publishing-production-system/#definition","The official A.P.P.S. definition"),("/glossary/#apps","A.P.P.S. in the glossary"),("/apps-vs-traditional-publishing-software/","Why an A.P.P.S. is different")]),
  ("check-before-kdp","How do I check my book file before I upload it to KDP?",
-  "Check five things before you upload: the page size matches your trim size, the cover art runs 0.125 inch past every edge (bleed), text stays inside the margins, every picture is 300 DPI, and every font is built into the PDF. SparkPrep's free audit checks all of this for you in minutes.",
+  "Check five things before you upload: the page size matches your trim size, the cover art runs 0.125 inch past every edge (bleed), text stays inside the margins, every picture is 300 DPI, and every font is built into the PDF. Legenddary SparkPrep's free audit checks all of this for you in minutes.",
   [("/audit","Free book file audit"),("/free-manuscript-checklist/","Free manuscript checklist")]),
  ("free-kdp-checker","Is there a free KDP file checker?",
-  "Yes. Through December 31, 2026, SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.",
+  "Yes. Through December 31, 2026, Legenddary SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.",
   [("/audit","Start the free audit")]),
  ("kdp-rejected","Why did KDP reject my book?",
   "Most KDP rejections come from a few file problems: art that doesn't reach into the bleed, text too close to the edge, a cover that's the wrong size for your page count, blurry pictures under 300 DPI, or fonts that aren't embedded. The rejection email names the problem; each one has a short fix.",
@@ -45,35 +45,35 @@ QA = [
   "IngramSpark's 240% ink limit means cyan, magenta, yellow and black added together can't go over 240% in any one spot. Very dark or rich black areas often break it. Files over the limit get rejected, because too much ink smears on the press.",
   [("/guides/fix-ink-coverage-240/","Fix the 240% ink limit")]),
  ("pdf-x1a","What is PDF/X-1a and do I need it?",
-  "PDF/X-1a is a print-safe kind of PDF: every font is embedded, colors are CMYK and see-through layers are flattened. IngramSpark asks for it. Word can't save it directly, so you convert a normal PDF with a tool like Adobe Acrobat Pro or SparkPrep.",
+  "PDF/X-1a is a print-safe kind of PDF: every font is embedded, colors are CMYK and see-through layers are flattened. IngramSpark asks for it. Word can't save it directly, so you convert a normal PDF with a tool like Adobe Acrobat Pro or Legenddary SparkPrep.",
   [("/guides/what-is-pdf-x-1a/","What is PDF/X-1a?"),("/guides/fix-pdf-not-pdf-x1a/","Fix a \"not PDF/X-1a\" error")]),
  ("word-print-ready","How do I make my Word file print-ready?",
   "Set Word's paper size to your trim size, use mirror margins with the right inside margin for your page count, turn off picture compression, and save as a PDF with fonts embedded. Then check the PDF against your printer's rules before you upload it.",
   [("/guides/export-print-ready-pdf-from-word/","Export a print-ready PDF from Word"),("/free-book-formatting-guide/","Free book formatting guide")]),
  ("cost","How much does it cost to get a book print-ready?",
-  "Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. SparkPrep's audit is free through December 31, 2026, and a full book with fixes and print-ready files costs far less than freelancers.",
-  [("/pricing","SparkPrep prices"),("/guides/sparkprep-vs-hiring-a-freelancer/","SparkPrep vs hiring a freelancer")]),
+  "Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. Legenddary SparkPrep's audit is free through December 31, 2026, and a full book with fixes and print-ready files costs far less than freelancers.",
+  [("/pricing","Legenddary SparkPrep prices"),("/guides/sparkprep-vs-hiring-a-freelancer/","Legenddary SparkPrep vs hiring a freelancer")]),
  ("free-cover","Can I make a book cover for free?",
-  "Yes. SparkPrep's Cover Studio is a free cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a SparkPrep book.",
+  "Yes. Legenddary SparkPrep's Cover Studio is a free cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a Legenddary SparkPrep book.",
   [("/cover-studio","Open Cover Studio"),("/templates/","Free book cover templates")]),
  ("kdp-vs-ingramspark","Can I use the same files for KDP and IngramSpark?",
   "Often not without changes. IngramSpark needs a 0.5 inch safety margin inside the pages, keeps total ink under 240%, and uses its own spine width, so the cover usually needs its own template. Check each file against each printer's own rules.",
   [("/guides/kdp-vs-ingramspark-vs-lulu-file-rules/","KDP vs IngramSpark vs Lulu file rules"),("/specs","IngramSpark and KDP trim sizes")]),
  ("all-in-one","What is an all-in-one self-publishing suite?",
-  "An all-in-one self-publishing suite lets you design your cover, format your inside pages, check both against printer rules, fix the problems and download print-ready files in one place. SparkPrep goes further: it is an Automated Publishing Production System (A.P.P.S.) that also double-checks every fix, for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.",
-  [("/automated-publishing-production-system/","What is an A.P.P.S.?"),("/","What SparkPrep does"),("/about/","About SparkPrep")]),
+  "An all-in-one self-publishing suite lets you design your cover, format your inside pages, check both against printer rules, fix the problems and download print-ready files in one place. Legenddary SparkPrep goes further: it is an Automated Publishing Production System (A.P.P.S.) that also double-checks every fix, for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.",
+  [("/automated-publishing-production-system/","What is an A.P.P.S.?"),("/","What Legenddary SparkPrep does"),("/about/","About Legenddary SparkPrep")]),
  ("self-publish","How do I self publish a book?",
   "Finish and edit your book, pick your trim size (6 x 9 inches is common), format the inside pages as a PDF, make a full wrap cover sized to your page count, check both files against your printer's rules, then upload them free to Amazon KDP or IngramSpark. Order a proof copy before you publish.",
   [("/how-to-self-publish-a-book/","How to self publish a book: 7 steps")]),
  ("book-formatting","What is book formatting?",
   "Book formatting means setting up your book file so a printer can print it: the right trim size, margins and gutter, embedded fonts, 300 DPI pictures, page numbers and chapter starts, plus a cover with the right spine width and bleed. If any of it is off, KDP or IngramSpark sends the book back.",
   [("/book-formatting/","Book formatting for KDP and IngramSpark")]),
- ("which-sparkprep","Is Legenddary's SparkPrep the same as other apps called SparkPrep?",
+ ("which-sparkprep","Is Legenddary's SparkPrep the same as other apps called Legenddary SparkPrep?",
   "No. Legenddary's SparkPrep, at sparkprep.legenddary.com, is the self-publishing tool for authors made by Legenddary in Sacramento, California. It designs, checks and fixes book covers and pages for KDP and IngramSpark. It isn't connected to test-prep, trade-license or other apps with a similar name.",
   [("/about/","About Legenddary's SparkPrep")]),
- ("what-is-sparkprep","What is SparkPrep?",
+ ("what-is-sparkprep","What is Legenddary SparkPrep?",
   "Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Its parts include a free cover designer, a free page formatter, AI writing help, a print check against KDP, IngramSpark, Barnes & Noble and Lulu rules, automatic fixes and print-ready PDF/X-1a export.",
-  [("/about/","About SparkPrep"),("/automated-publishing-production-system/","What is an A.P.P.S.?"),("/audit","Try the free audit")]),
+  [("/about/","About Legenddary SparkPrep"),("/automated-publishing-production-system/","What is an A.P.P.S.?"),("/audit","Try the free audit")]),
 ]
 def e(s): return html.escape(s, quote=True)
 title = "Self-Publishing File Questions, Answered in Plain English"
@@ -83,7 +83,7 @@ schema = {"@context":"https://schema.org","@graph":[
  {"@type":"FAQPage","@id":url+"#faq","url":url,"name":"Self-publishing file questions, answered","dateModified":"2026-11-18",
   "publisher":{"@type":"Organization","@id":B+"/#org","name":"Legenddary's SparkPrep","url":B+"/"},
   "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a,"url":url+"#"+i}} for i,q,a,_ in QA]},
- {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SparkPrep","item":B+"/"},{"@type":"ListItem","position":2,"name":"Answers","item":url}]}]}
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Legenddary SparkPrep","item":B+"/"},{"@type":"ListItem","position":2,"name":"Answers","item":url}]}]}
 toc = "\n".join(f'    <li><a href="#{i}">{e(q)}</a></li>' for i,q,_,_ in QA)
 body = []
 for i,q,a,links in QA:
@@ -119,7 +119,7 @@ page = f'''<!doctype html>
 <body>
 <header class="site">
   <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
-  <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
+  <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>
   <div class="eyebrow">Quick answers · Updated November 18, 2026</div>
@@ -133,11 +133,11 @@ page = f'''<!doctype html>
 {chr(10).join(body)}
   <section class="cta">
     <h2>Not sure if your book is ready?</h2>
-    <p>Upload your cover or pages and SparkPrep checks them against your printer's own rules, explains every problem in plain English and shows you where it is. Free through December 31, 2026. No sign-up.</p>
+    <p>Upload your cover or pages and Legenddary SparkPrep checks them against your printer's own rules, explains every problem in plain English and shows you where it is. Free through December 31, 2026. No sign-up.</p>
     <a class="btn" href="/audit">Check my book for free</a>
     <a class="btn ghost" href="/guides/">Read the fix guides</a>
   </section>
-  <p class="note">SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu. Printer numbers on this page come from each printer's own published rules; check their help pages if they change.</p>
+  <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu. Printer numbers on this page come from each printer's own published rules; check their help pages if they change.</p>
 </main>
 <footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
 </body>

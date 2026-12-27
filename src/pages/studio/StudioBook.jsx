@@ -51,7 +51,7 @@ export default function StudioBook() {
         <div className="min-w-0">
           <div className="st-eyebrow">{b.genre || "Book folder"}</div>
           <h2 className="st-serif text-3xl sm:text-4xl mt-2 leading-tight break-words">{b.title}</h2>
-          {b.project_name && <p className="st-muted text-sm mt-2">Linked to your SparkPrep book “{b.project_name}”</p>}
+          {b.project_name && <p className="st-muted text-sm mt-2">Linked to your Legenddary SparkPrep book “{b.project_name}”</p>}
         </div>
         <div className="grid grid-cols-2 gap-4 lg:w-[420px]">
           <div className="st-card px-5 py-4"><Progress label="Writing" value={b.writing_progress} ivory /></div>

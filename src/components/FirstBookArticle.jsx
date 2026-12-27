@@ -20,7 +20,7 @@ export const HOME_FAQ = [
     a: "An Automated Publishing Production System (A.P.P.S.) is one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress: it builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It is the next step in the evolution of self-publishing, and Legenddary SparkPrep is the category pioneer.",
   },
   {
-    q: "What is SparkPrep?",
+    q: "What is Legenddary SparkPrep?",
     a: "Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes & Noble Press and Lulu, and exports print-ready PDF/X-1a files.",
   },
   {
@@ -36,24 +36,24 @@ export const HOME_FAQ = [
     a: "Prepress is the step that gets book files ready for the printer. An A.P.P.S. does prepress together with formatting, typesetting, cover design and preflight checking, in one system.",
   },
   {
-    q: "Is the SparkPrep book file audit free?",
-    a: "Yes. Through December 31, 2026, the SparkPrep audit is free as a holiday gift. It checks your whole cover and 1 inside page. You see every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the printer rule it breaks. No sign-up and no card. Just type the email you want your results sent to.",
+    q: "Is the Legenddary SparkPrep book file audit free?",
+    a: "Yes. Through December 31, 2026, the Legenddary SparkPrep audit is free as a holiday gift. It checks your whole cover and 1 inside page. You see every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the printer rule it breaks. No sign-up and no card. Just type the email you want your results sent to.",
   },
   {
     q: "Is there a free KDP file checker?",
-    a: "Yes. SparkPrep's free audit checks your whole KDP or IngramSpark cover and 1 inside page for bleed, size, spine width, margins, picture sharpness (DPI), print colors, ink and fonts. Free tools like the spine width calculator, margin calculator and DPI checker are free for everyone, every day.",
+    a: "Yes. Legenddary SparkPrep's free audit checks your whole KDP or IngramSpark cover and 1 inside page for bleed, size, spine width, margins, picture sharpness (DPI), print colors, ink and fonts. Free tools like the spine width calculator, margin calculator and DPI checker are free for everyone, every day.",
   },
   {
     q: "What is a book preflight check?",
-    a: "A book preflight check looks at your cover and inside pages before you upload them, the same way the printer will. It checks size, bleed, margins, spine width, colors, picture sharpness and fonts, so Amazon KDP or IngramSpark doesn't reject your book. It's one of the tools built into SparkPrep.",
+    a: "A book preflight check looks at your cover and inside pages before you upload them, the same way the printer will. It checks size, bleed, margins, spine width, colors, picture sharpness and fonts, so Amazon KDP or IngramSpark doesn't reject your book. It's one of the tools built into Legenddary SparkPrep.",
   },
   {
     q: "Why did KDP or IngramSpark reject my book file?",
     a: "Most rejections come from a few file problems: art that doesn't reach past the trim edge (bleed), text too close to the edge, the wrong spine width for your page count, blurry pictures under 300 DPI, screen colors (RGB) instead of print colors, too much ink in dark areas, or fonts that aren't built into the PDF.",
   },
   {
-    q: "How much does SparkPrep cost?",
-    a: "SparkPrep costs $74.99 per book, or $49.99 per book with the $9.99/month membership. That one price covers the full cover check and fix, the full inside-page check and fix (every page up to 300), cover design, writing help, a PDF report of every repair, the SparkPrep Certified stamp when your files pass, and print-ready files. Hiring freelancers for the same work costs about $1,730.",
+    q: "How much does Legenddary SparkPrep cost?",
+    a: "Legenddary SparkPrep costs $74.99 per book, or $49.99 per book with the $9.99/month membership. That one price covers the full cover check and fix, the full inside-page check and fix (every page up to 300), cover design, writing help, a PDF report of every repair, the Legenddary SparkPrep Certified stamp when your files pass, and print-ready files. Hiring freelancers for the same work costs about $1,730.",
   },
   {
     q: "How much does it cost to hire someone to format a book for print?",
@@ -61,22 +61,22 @@ export const HOME_FAQ = [
   },
   {
     q: "How long does it take to get a book print-ready?",
-    a: "With freelancers it often takes several weeks: finding someone, waiting for their schedule and going through rounds of changes. Then KDP says it takes about 3 business days for a book, or each fix, to go live. SparkPrep checks and fixes your files in minutes.",
+    a: "With freelancers it often takes several weeks: finding someone, waiting for their schedule and going through rounds of changes. Then KDP says it takes about 3 business days for a book, or each fix, to go live. Legenddary SparkPrep checks and fixes your files in minutes.",
   },
   {
     q: "Do I need a preflight check if I made my cover in Canva or my book in Word?",
     a: "Yes. Canva and Word don't check printer rules. A file can look perfect on screen and still have no bleed, screen colors or the wrong spine width. A preflight check catches these before you upload.",
   },
   {
-    q: "Does SparkPrep work for KDP, IngramSpark, Barnes & Noble and Lulu?",
-    a: "Yes. SparkPrep checks your files against each printer's own rules: Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.",
+    q: "Does Legenddary SparkPrep work for KDP, IngramSpark, Barnes & Noble and Lulu?",
+    a: "Yes. Legenddary SparkPrep checks your files against each printer's own rules: Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.",
   },  {
-    q: "What does SparkPrep check in my book file?",
-    a: "SparkPrep checks your trim size, bleed, margins and gutter, the safe zone, spine width, embedded fonts, picture resolution (300 DPI), CMYK color, the 240% ink limit, PDF/X-1a, and the barcode and ISBN area. It checks the full wrap cover (back, spine and front) and every inside page, for paperback and hardcover books, before KDP's Print Previewer or IngramSpark sees them.",
+    q: "What does Legenddary SparkPrep check in my book file?",
+    a: "Legenddary SparkPrep checks your trim size, bleed, margins and gutter, the safe zone, spine width, embedded fonts, picture resolution (300 DPI), CMYK color, the 240% ink limit, PDF/X-1a, and the barcode and ISBN area. It checks the full wrap cover (back, spine and front) and every inside page, for paperback and hardcover books, before KDP's Print Previewer or IngramSpark sees them.",
   },
   {
     q: "Is my book file private?",
-    a: "Yes. SparkPrep never sells or shares your book files and never uses them to train AI. Your file is only used to run your check and make your print-ready files, nobody else can see it, and you can delete your projects at any time. Read the full privacy page for details.",
+    a: "Yes. Legenddary SparkPrep never sells or shares your book files and never uses them to train AI. Your file is only used to run your check and make your print-ready files, nobody else can see it, and you can delete your projects at any time. Read the full privacy page for details.",
   },
 ];
 
@@ -149,9 +149,9 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
         <h3 className="font-display font-bold text-2xl text-white mt-12 tracking-tight">Option 3: Do it yourself for free</h3>
         <p className="mt-4">Word and Canva are free, but they don't check printer rules. Most first-time authors find out about bleed, ink limits and spine width from a rejection email.</p>
 
-        <h3 className="font-display font-bold text-2xl text-white mt-12 tracking-tight">What SparkPrep does</h3>
+        <h3 className="font-display font-bold text-2xl text-white mt-12 tracking-tight">What Legenddary SparkPrep does</h3>
         <p className="mt-4">
-          SparkPrep was built by an author whose own book failed to print 18 times. It&apos;s an <a href="/automated-publishing-production-system/" className="text-[#D8D8D8] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>: one system where you design, format, check, fix and export your book. Our rule for every tool: power without complexity.
+          Legenddary SparkPrep was built by an author whose own book failed to print 18 times. It&apos;s an <a href="/automated-publishing-production-system/" className="text-[#D8D8D8] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>: one system where you design, format, check, fix and export your book. Our rule for every tool: power without complexity.
         </p>
         <ul className="mt-4 space-y-2 list-disc pl-6 marker:text-[#D8D8D8]">
           <li><strong className="text-white">Free design tools:</strong> make your cover in Cover Studio and your pages in Interior Studio, already sized for your printer.</li>
@@ -167,7 +167,7 @@ export function FirstBookArticle({ pricing, auditPrice, auditNote }) {
                 <th className="p-3 font-semibold"></th>
                 <th className="p-3 font-semibold">Freelancers</th>
                 <th className="p-3 font-semibold">Publishing package</th>
-                <th className="p-3 font-semibold text-[#D8D8D8]">SparkPrep</th>
+                <th className="p-3 font-semibold text-[#D8D8D8]">Legenddary SparkPrep</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-800">

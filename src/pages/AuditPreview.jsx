@@ -114,7 +114,7 @@ export default function AuditPreview() {
         {total > 0 ? (
           <div className="mt-8 marketing-surface p-8 border-white/30" data-testid="unlock-cta">
             <h1 className="font-display font-black text-3xl md:text-4xl tracking-tighter" data-testid="preview-title">
-              SparkPrep found {total} issue{total === 1 ? "" : "s"} that may stop this file from being accepted.
+              Legenddary SparkPrep found {total} issue{total === 1 ? "" : "s"} that may stop this file from being accepted.
             </h1>
             {advancedFirst && advancedOffer}
             <ul className="mt-6 space-y-2 text-sm text-neutral-300">
@@ -170,9 +170,9 @@ export default function AuditPreview() {
             )}
             {!advancedFirst && advancedOffer}
             <div className="mt-4 text-center text-xs text-neutral-400">
-              {canFree ? "Free audit: no sign-up, no card. We never sell your email. Paid audits are secure via Stripe." : <>{isBookModel(pricing) && "Whatever you pay is credited in full toward your SparkPrep book. "}Secure via Stripe · No account needed.</>}
+              {canFree ? "Free audit: no sign-up, no card. We never sell your email. Paid audits are secure via Stripe." : <>{isBookModel(pricing) && "Whatever you pay is credited in full toward your Legenddary SparkPrep book. "}Secure via Stripe · No account needed.</>}
             </div>
-            <p className="mt-6 text-sm text-neutral-400">Then let SparkPrep fix it for you — no need to go anywhere else.</p>
+            <p className="mt-6 text-sm text-neutral-400">Then let Legenddary SparkPrep fix it for you — no need to go anywhere else.</p>
           </div>
         ) : (
           <div className="mt-8 marketing-surface p-8 text-center" data-testid="audit-clean">
@@ -180,14 +180,14 @@ export default function AuditPreview() {
             <p className="font-display font-bold text-2xl mt-4 text-white">
               {isInterior ? "No problems found on page 1." : "No issues found."}
             </p>
-            <p className="text-neutral-400 text-sm mt-2">Your file passed SparkPrep's checks. Thank you for trying SparkPrep!</p>
+            <p className="text-neutral-400 text-sm mt-2">Your file passed Legenddary SparkPrep's checks. Thank you for trying Legenddary SparkPrep!</p>
             {advancedOffer && <div className="text-left">{advancedOffer}</div>}
           </div>
         )}
 
         {isInterior && (
           <p className="mt-6 text-xs text-neutral-500 leading-relaxed" data-testid="audit-page-one-note">
-            This audit checked <span className="text-neutral-300">1 inside page</span> (page 1). The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
+            This audit checked <span className="text-neutral-300">1 inside page</span> (page 1). The Advanced Audit checks every page (up to 300), and so does a Legenddary SparkPrep book.
           </p>
         )}
       </div>

@@ -6,7 +6,7 @@
 import { panelsOf } from "./specs";
 
 export const PREVIEW_DPI = 150;
-const LABEL = "SPARKPREP PREVIEW";
+const LABEL = "LEGENDDARY SPARKPREP PREVIEW";
 
 /** Draws one small tag centred on (x, y) px, rotated by `angle` radians, readable on light or dark art. */
 function tag(ctx, x, y, angle, size) {

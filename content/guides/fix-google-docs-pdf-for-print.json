@@ -18,8 +18,8 @@
     "Fix any pages that moved, then File → Save As → PDF, with fonts embedded.",
     "Upload it to your printer and check the previewer for margin and page size warnings."
   ],
-  "quickfix": "Download your Google Doc as Word (.docx) and import it into SparkPrep's Interior Studio. It lays out real book pages at your trim size with your printer's margins.",
-  "spNote": "Already have a PDF? SparkPrep checks its page size and margins against your printer's own numbers.",
+  "quickfix": "Download your Google Doc as Word (.docx) and import it into Legenddary SparkPrep's Interior Studio. It lays out real book pages at your trim size with your printer's margins.",
+  "spNote": "Already have a PDF? Legenddary SparkPrep checks its page size and margins against your printer's own numbers.",
   "cta": {
     "text": "Import your Google Doc (downloaded as .docx) into Legenddary SparkPrep's Interior Studio. It sets the trim size and your printer's margins for you.",
     "button": "Format my Google Doc",

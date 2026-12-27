@@ -38,7 +38,7 @@ export function money(cents) {
 
 export const isBookModel = (pricing) => pricing?.model === "book_pass";
 
-// The 99-Day Special line shown next to an audit price, e.g. "99-Day Special · regular price $9.99 from Jan 1".
+// The sale line shown next to an audit price, e.g. "Regular price $14.99 starting Jan 1".
 // Phrased as the price it goes to (not a "was" price the audit never actually sold at).
 export function specialNote(pricing, product) {
   const p = pricing?.[product];
@@ -46,7 +46,7 @@ export function specialNote(pricing, product) {
   if (!p || !s?.active || !p.regular_cents || p.regular_cents <= p.price_cents) return "";
   // In UTC: the special ends 23:59:59 UTC Dec 31, which is still Dec 31 in US time zones -- the new price starts Jan 1.
   const from = new Date(new Date(s.ends_at).getTime() + 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-  return `${s.name} · regular price ${money(p.regular_cents)} from ${from}`;
+  return `Regular price ${money(p.regular_cents)} starting ${from}`;
 }
 
 export function savePercent(pricing, product) {

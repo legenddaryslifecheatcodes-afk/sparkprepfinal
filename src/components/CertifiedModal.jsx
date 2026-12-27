@@ -25,15 +25,15 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
           <>
             <div className={`sp-seal mx-auto ${live ? "sp-seal-in" : "opacity-0"}`} data-testid="certified-seal">
               <div className="sp-seal-inner">
-                <div className="font-display font-black text-sm tracking-[0.25em] text-black/80">SPARKPREP</div>
+                <div className="font-display font-black text-[10px] tracking-[0.2em] text-black/80">LEGENDDARY SPARKPREP</div>
                 <div className="font-display font-black text-3xl text-[#3a3a3a] leading-none mt-1">CERTIFIED</div>
                 <div className="font-mono-spec text-[8px] tracking-[0.3em] text-black/70 mt-2">PUBLISHER PREFLIGHT</div>
               </div>
             </div>
-            <h1 className="font-display font-black text-3xl text-white mt-7 leading-tight">{title} is SparkPrep Certified.</h1>
+            <h1 className="font-display font-black text-3xl text-white mt-7 leading-tight">{title} is Legenddary SparkPrep Certified.</h1>
             <p className="text-neutral-400 mt-3 text-sm max-w-sm mx-auto leading-relaxed">
-              SparkPrep checked your final files — every page — and everything is clear. Your files include
-              <span className="text-white"> The SparkPrep Certified Complete Publisher Preflight Report</span>.
+              Legenddary SparkPrep checked your final files — every page — and everything is clear. Your files include
+              <span className="text-white"> The Legenddary SparkPrep Certified Complete Publisher Preflight Report</span>.
             </p>
             {result.certificate_id && (
               <div className="mt-3 font-mono-spec text-[11px] tracking-widest text-[#D8D8D8]" data-testid="certificate-id">
@@ -51,8 +51,8 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
               {(result?.still_open || []).map((t) => <li key={t}>• {t}</li>)}
             </ul>
             <p className="text-neutral-400 mt-4 text-sm max-w-md mx-auto leading-relaxed">
-              Your SparkPrep Preflight Report (below) shows how to fix each one, step by step.
-              Fix them, export again, and your book earns <span className="text-[#D8D8D8]">SparkPrep Certified</span>.
+              Your Legenddary SparkPrep Preflight Report (below) shows how to fix each one, step by step.
+              Fix them, export again, and your book earns <span className="text-[#D8D8D8]">Legenddary SparkPrep Certified</span>.
             </p>
           </>
         )}
@@ -63,7 +63,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
         <div className="mt-6 border border-neutral-800 bg-black/40 p-4 text-left max-w-md mx-auto" data-testid="download-box">
           <div className="text-sm text-white font-semibold">Your download</div>
           <div className="text-xs text-neutral-400 mt-1 leading-relaxed">
-            One file with your print-ready files and your {certified ? "SparkPrep Certified report" : "SparkPrep Preflight Report"} inside.
+            One file with your print-ready files and your {certified ? "Legenddary SparkPrep Certified report" : "Legenddary SparkPrep Preflight Report"} inside.
             {result?.downloaded === true && <span className="text-emerald-300"> It's in your Downloads folder.</span>}
             {result?.downloaded === false && <span className="text-amber-300"> Your browser didn't start it — press the button below.</span>}
             {result?.downloaded === null && <span> Starting now…</span>}
@@ -84,7 +84,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
 }
 
 /** Owner, 2026-11-27: files are kept 7 days only -- said plainly on the delivery screen, where it's seen. */
-export const SEVEN_DAY_NOTICE = "SparkPrep keeps your book files for 7 days after you upload them. A paid book's files are kept until its 14 days are up. After that they are erased for good and can't be brought back, so save your files now. SparkPrep isn't responsible for files that weren't saved in time. In special cases, if you tell us before your time is up, we may keep a file longer, at SparkPrep's choice.";
+export const SEVEN_DAY_NOTICE = "Legenddary SparkPrep keeps your book files for 7 days after you upload them. A paid book's files are kept until its 14 days are up. After that they are erased for good and can't be brought back, so save your files now. Legenddary SparkPrep isn't responsible for files that weren't saved in time. In special cases, if you tell us before your time is up, we may keep a file longer, at Legenddary SparkPrep's choice.";
 
 function SevenDayNotice() {
   return (

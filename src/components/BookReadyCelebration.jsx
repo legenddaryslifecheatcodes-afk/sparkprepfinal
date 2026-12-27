@@ -38,8 +38,8 @@ export default function BookReadyCelebration({ title = "your book", onExport, on
           </h1>
           <p className="text-neutral-400 mt-3 text-sm max-w-sm mx-auto leading-relaxed">
             Every check passed — cover, interior, whatever this book needed. Nothing left to fix.
-            Export now: SparkPrep checks every page of your final files and, when everything is clear,
-            stamps them <span className="text-[#D8D8D8]">SparkPrep Certified</span>.
+            Export now: Legenddary SparkPrep checks every page of your final files and, when everything is clear,
+            stamps them <span className="text-[#D8D8D8]">Legenddary SparkPrep Certified</span>.
           </p>
         </div>
 

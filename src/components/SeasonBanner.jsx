@@ -6,7 +6,7 @@ import { usePricing, money } from "@/lib/pricing";
 import { Flame, Timer } from "lucide-react";
 
 /**
- * 99-Day Audit Season banner
+ * Audit season banner
  * pre_launch → orange countdown chip
  * active     → prominent orange bar with days remaining
  * closed     → hidden
@@ -29,7 +29,7 @@ export default function SeasonBanner({ variant = "bar" }) {
       document.querySelector('[data-testid="audit-drop"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
       toast(freeAudit
         ? "Upload your cover below. We check all of it, plus 1 inside page, free. Then type your email to see every problem and where it is."
-        : "Upload your file below. SparkPrep tells you honestly whether it found problems. You only pay to see exactly what and where.");
+        : "Upload your file below. Legenddary SparkPrep tells you honestly whether it found problems. You only pay to see exactly what and where.");
     }
   };
 
@@ -42,8 +42,8 @@ export default function SeasonBanner({ variant = "bar" }) {
       <Link to="/audit" onClick={onAuditClick} className="inline-flex items-center gap-2 border border-[#FFE033] bg-[#FFE033]/10 text-[#FFE033] px-3 py-1.5 font-mono-spec text-[10px] tracking-widest uppercase hover:bg-[#FFE033]/20 transition-colors" data-testid="season-chip">
         <Flame className="w-3 h-3" />
         {isActive
-          ? <><span>99-Day Audit Season · </span><span>{season.days_remaining}d left</span></>
-          : <><span>99-Day Audit Season · </span><span>Launches in {season.days_until}d</span></>}
+          ? <><span>Book check · </span><span>{season.days_remaining}d left</span></>
+          : <><span>Book check · </span><span>Starts in {season.days_until}d</span></>}
       </Link>
     );
   }
@@ -56,13 +56,13 @@ export default function SeasonBanner({ variant = "bar" }) {
           <div className="font-mono-spec text-[10px] md:text-xs tracking-widest uppercase">
             {isActive ? (
               <>
-                <span className="font-bold">{freeAudit ? "Holiday gift: your first audit is free" : "99-Day Audit Season is live"}</span>
+                <span className="font-bold">{freeAudit ? "Holiday gift: your first audit is free" : "Check your book before you submit"}</span>
                 <span className="opacity-80">{freeAudit ? " · No sign-up, no card needed" : <> · The final {season.days_remaining} days of the year — audit any book{auditPrice}</>}</span>
               </>
             ) : (
               <>
-                <span className="font-bold">99-Day Audit Season launches Sept 23</span>
-                <span className="opacity-80"> · In {season.days_until} days · The last 99 days of 2026{auditPrice ? ` —${auditPrice} audits` : ""}</span>
+                <span className="font-bold">Book checks start soon</span>
+                <span className="opacity-80"> · In {season.days_until} days</span>
               </>
             )}
           </div>

@@ -413,7 +413,7 @@ export default function CoverStudio() {
     <div className="h-screen flex flex-col bg-[#F7F7F5] text-neutral-900" data-testid="cover-studio">
       {/* Top bar */}
       <header className="h-14 shrink-0 flex items-center gap-2 px-3 sm:px-4 bg-[#0D0D0D] text-white border-b border-neutral-800">
-        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to SparkPrep"><SparkPrepLogo height={52} /></Link>
+        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to Legenddary SparkPrep"><SparkPrepLogo height={52} /></Link>
         <div className="mr-auto min-w-0">
           <div className="font-display font-black text-base leading-none tracking-tight">Cover Studio</div>
           <div className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 truncate">
@@ -432,7 +432,7 @@ export default function CoverStudio() {
         <div className="shrink-0 px-4 py-2.5 bg-[#FFF8EF] border-b border-[#F3D9B8] text-xs flex flex-wrap items-center gap-2" data-testid="studio-refit-note">
           <span className="mr-auto">
             Your book is now <b>{refit.to_page_count} pages</b>, so its spine changed from {refit.from_spine_width}" to <b>{refit.to_spine_width}"</b>.
-            SparkPrep moved your design onto the new size. Check the spine, then send it back to your book.
+            Legenddary SparkPrep moved your design onto the new size. Check the spine, then send it back to your book.
           </span>
           <button onClick={() => setShowSend(true)} className="px-3 py-1.5 btn-gold font-mono-spec text-[10px] tracking-widest uppercase" data-testid="studio-refit-send" data-next-step="Send the re-fit cover">Send to my book</button>
           <button onClick={() => setRefit(null)} className="underline">Hide</button>

@@ -67,7 +67,7 @@ export default function SendToBookDialog({ open, onOpenChange, engine, specs, wo
         setBusy("Saving your design with the book…");
         await api.put(`/projects/${id}/cover-studio`, d, { timeout: 120000 }).catch(() => {});
       }
-      toast.success("Your cover is in your book. SparkPrep is checking it against the printer's rules now.");
+      toast.success("Your cover is in your book. Legenddary SparkPrep is checking it against the printer's rules now.");
       onOpenChange(false);
       nav(`/editor/${id}`);
     } catch (e) {
@@ -81,9 +81,9 @@ export default function SendToBookDialog({ open, onOpenChange, engine, specs, wo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg" data-testid="studio-send-dialog">
         <DialogHeader>
-          <DialogTitle className="font-display font-black text-2xl tracking-tighter">Send to my SparkPrep book</DialogTitle>
+          <DialogTitle className="font-display font-black text-2xl tracking-tighter">Send to my Legenddary SparkPrep book</DialogTitle>
           <DialogDescription className="text-sm text-neutral-600">
-            Your cover goes straight into the book as one full-wrap file (back, spine and front). SparkPrep then checks it against the printer's rules and gets it print-ready.
+            Your cover goes straight into the book as one full-wrap file (back, spine and front). Legenddary SparkPrep then checks it against the printer's rules and gets it print-ready.
           </DialogDescription>
         </DialogHeader>
 
@@ -116,7 +116,7 @@ export default function SendToBookDialog({ open, onOpenChange, engine, specs, wo
             )}
             {problems?.length > 0 && (
               <div className="p-3 pill-warn text-xs">
-                {problems.length === 1 ? "One thing" : `${problems.length} things`} on your cover may get cut off or rejected. You can still send it; SparkPrep's checks will show them too.
+                {problems.length === 1 ? "One thing" : `${problems.length} things`} on your cover may get cut off or rejected. You can still send it; Legenddary SparkPrep's checks will show them too.
               </div>
             )}
             <TitleLockNotice title={own("title")} author={own("author")} lock={target?.title_lock} checked={namesOk} onChange={setNamesOk} testid="studio-send-names" />

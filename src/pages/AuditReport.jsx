@@ -151,7 +151,7 @@ export default function AuditReport() {
               Fix all of this now.
             </div>
             <p className="text-neutral-300 mt-3 max-w-2xl mx-auto">
-              SparkPrep fixes {findings.length === 1 ? "this problem" : `these ${findings.length} problems`} for you and gives you print-ready files.
+              Legenddary SparkPrep fixes {findings.length === 1 ? "this problem" : `these ${findings.length} problems`} for you and gives you print-ready files.
               {pricing?.book && pricing?.membership && <> One book is {money(pricing.book.price_cents)}, or {money(pricing.book.member_price_cents)} with a {money(pricing.membership?.price_cents)}/month membership.</>}
             </p>
             {!(audit?.credit_cents > 0) && <Book10Offer pricing={pricing} />}
@@ -165,7 +165,7 @@ export default function AuditReport() {
 
         {!advanced && ["interior", "combined"].includes(audit?.file_type) && (
           <p className="mt-4 text-xs text-neutral-500" data-testid="audit-page-one-note">
-            This audit checked <span className="text-neutral-300">1 inside page</span> (page 1). The Advanced Audit checks every page (up to 300), and so does a SparkPrep book.
+            This audit checked <span className="text-neutral-300">1 inside page</span> (page 1). The Advanced Audit checks every page (up to 300), and so does a Legenddary SparkPrep book.
           </p>
         )}
         {audit?.can_upgrade && upgradeCents > 0 && (
@@ -182,7 +182,7 @@ export default function AuditReport() {
         {creditCta && findings.length > 0 && (
           <div className="mt-4 border border-emerald-700/60 bg-emerald-950/30 p-5 flex items-center justify-between gap-4 flex-wrap" data-testid="audit-credit-cta">
             <div>
-              <div className="font-display font-black text-xl text-white">SparkPrep can fix {findings.length === 1 ? "this issue" : "these issues"} for you right now.</div>
+              <div className="font-display font-black text-xl text-white">Legenddary SparkPrep can fix {findings.length === 1 ? "this issue" : "these issues"} for you right now.</div>
               <p className="text-sm text-emerald-200 mt-1">
                 No need to go anywhere else.{audit?.credit_cents > 0 && <> Your {money(audit.credit_cents)} audit is credited in full toward your book — {money(pricing.book.price_cents - audit.credit_cents)} for one book, cover, interior, or both.</>}
               </p>
@@ -241,7 +241,7 @@ export default function AuditReport() {
               {/* The audit detects; SparkPrep's book fixes. No repair tutorial here (owner's rule). */}
               {f.one_click_fix && (
                 <div className="mt-5 pt-4 border-t border-neutral-800 font-mono-spec text-[10px] tracking-widest uppercase text-emerald-400 flex items-center gap-1.5">
-                  <Wrench className="w-3 h-3" /> SparkPrep fixes this for you automatically
+                  <Wrench className="w-3 h-3" /> Legenddary SparkPrep fixes this for you automatically
                 </div>
               )}
             </div>
@@ -250,14 +250,14 @@ export default function AuditReport() {
             <div className="marketing-surface p-8 text-center">
               <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-400" />
               <p className="font-display font-bold text-2xl mt-4 text-white">Your file passes every check.</p>
-              <p className="text-neutral-400 text-sm mt-2">Ready for submission. Thank you for using SparkPrep!</p>
+              <p className="text-neutral-400 text-sm mt-2">Ready for submission. Thank you for using Legenddary SparkPrep!</p>
             </div>
           )}
         </div>
 
         </ScreenOnlyGuard>
         {screenOnly && (
-          <p className="mt-4 text-xs text-neutral-500" data-testid="screen-only-note">Your free audit is shown on screen only. A printable PDF report comes with a paid audit or a SparkPrep book.</p>
+          <p className="mt-4 text-xs text-neutral-500" data-testid="screen-only-note">Your free audit is shown on screen only. A printable PDF report comes with a paid audit or a Legenddary SparkPrep book.</p>
         )}
 
         {/* Upsell to the product: the audit only finds problems; the book fixes them */}
@@ -265,9 +265,9 @@ export default function AuditReport() {
           <div className="mt-10 marketing-surface p-6 text-center">
             <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">[ Want us to fix it? ]</span>
             <h3 className="font-display font-black text-2xl md:text-3xl tracking-tighter mt-3">Skip the manual work.</h3>
-            <p className="text-neutral-400 mt-3 max-w-xl mx-auto text-sm">SparkPrep can fix every issue above for you right now — no need to go anywhere else. With a SparkPrep book, Repair Bay fixes your files and exports them print-ready (CMYK, 300 DPI, flattened, PDF/X-1a).</p>
+            <p className="text-neutral-400 mt-3 max-w-xl mx-auto text-sm">Legenddary SparkPrep can fix every issue above for you right now — no need to go anywhere else. With a Legenddary SparkPrep book, Repair Bay fixes your files and exports them print-ready (CMYK, 300 DPI, flattened, PDF/X-1a).</p>
             <Link to={creditCta ? `/pricing?audit=${id}` : "/register"} className="mt-6 inline-block bg-white text-black px-6 py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-200 btn-industrial" data-testid="upsell-signup">
-              {creditCta ? "Fix It With SparkPrep" : "Start Free Account"}
+              {creditCta ? "Fix It With Legenddary SparkPrep" : "Start Free Account"}
             </Link>
           </div>
         )}

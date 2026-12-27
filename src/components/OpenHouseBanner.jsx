@@ -85,7 +85,7 @@ export default function OpenHouseBanner() {
           <PartyPopper className="w-4 h-4 shrink-0" />
           <div className="font-mono-spec text-[10px] md:text-xs tracking-widest uppercase">
             <span className="font-bold">Free open house</span>
-            <span className="opacity-80"> · Everything in SparkPrep is free, no sign-up, until {endsLabel(openHouse.ends_at)}</span>
+            <span className="opacity-80"> · Everything in Legenddary SparkPrep is free, no sign-up, until {endsLabel(openHouse.ends_at)}</span>
           </div>
         </div>
         {isGuest ? (

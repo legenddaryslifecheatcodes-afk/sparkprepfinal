@@ -19,7 +19,7 @@ export default function GuaranteeSeal({ size = 168, className = "" }) {
       height={size}
       className={className}
       role="img"
-      aria-label="SparkPrep Guarantee: if we miss a real compliance issue, we fix it and re-export free"
+      aria-label="Legenddary SparkPrep Guarantee: if we miss a real compliance issue, we fix it and re-export free"
       data-testid="guarantee-seal"
     >
       <defs>
@@ -53,9 +53,9 @@ export default function GuaranteeSeal({ size = 168, className = "" }) {
       <circle cx={cx} cy={cy} r="86" fill={`url(#${uid}-bg)`} stroke={`url(#${uid}-gold)`} strokeWidth="2" />
       <circle cx={cx} cy={cy} r="78" fill="none" stroke="#D8D8D8" strokeWidth="1" opacity="0.5" />
 
-      <text fill="#D8D8D8" fontSize="11.5" fontWeight="700" letterSpacing="2.2" fontFamily="'JetBrains Mono', monospace">
+      <text fill="#D8D8D8" fontSize="9.5" fontWeight="700" letterSpacing="1.2" fontFamily="'JetBrains Mono', monospace">
         <textPath href={`#${uid}-top`} startOffset="50%" textAnchor="middle">
-          SPARKPREP GUARANTEE
+          LEGENDDARY SPARKPREP GUARANTEE
         </textPath>
       </text>
       <text fill="#D8D8D8" fontSize="10" fontWeight="700" letterSpacing="1.6" fontFamily="'JetBrains Mono', monospace" opacity="0.9">

@@ -40,7 +40,7 @@ export default function PagesPreview({ preview, busy, error, trim }) {
             <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0 text-green-700" />
             <span>
               Margins: inside {fmt(m.inside)}, outside {fmt(m.outside)}, top {fmt(m.top)}, bottom {fmt(m.bottom)}.
-              {" "}Never below {preview.margin_source} for {n} pages ({fmt(own.inside)} inside, {fmt(Math.min(own.outside, own.top))} elsewhere), or SparkPrep's {fmt(preview.safe_margin)} safe margin.
+              {" "}Never below {preview.margin_source} for {n} pages ({fmt(own.inside)} inside, {fmt(Math.min(own.outside, own.top))} elsewhere), or Legenddary SparkPrep's {fmt(preview.safe_margin)} safe margin.
             </span>
           </div>
           {(preview.notes || []).map((note) => (

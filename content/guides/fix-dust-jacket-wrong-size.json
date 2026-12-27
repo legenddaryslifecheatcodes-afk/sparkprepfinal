@@ -18,7 +18,7 @@
     "Hide the template layer, flatten, and export as PDF/X-1a:2001.",
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
-  "quickfix": "SparkPrep checks your dust jacket against your printer's own jacket size, flaps and folds, and shows exactly what's off.",
+  "quickfix": "Legenddary SparkPrep checks your dust jacket against your printer's own jacket size, flaps and folds, and shows exactly what's off.",
   "cta": {
     "text": "Legenddary SparkPrep checks your jacket against IngramSpark's or B&N Press's own jacket numbers (they differ) and flags text sitting on the folds.",
     "button": "Check my dust jacket",

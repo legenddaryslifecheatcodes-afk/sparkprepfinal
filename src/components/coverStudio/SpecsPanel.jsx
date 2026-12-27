@@ -47,7 +47,7 @@ export default function SpecsPanel({ specs, setSpecs, geo, linkedBook, onLinkBoo
     <div className="space-y-3" data-testid="studio-specs">
       {user && books && books.length > 0 && (
         <div className="p-3 bg-[#FFF8EF] border border-[#F3D9B8]">
-          <Lbl>Already have a book in SparkPrep?</Lbl>
+          <Lbl>Already have a book in Legenddary SparkPrep?</Lbl>
           <Select value={linkedBook?.id || ""} onValueChange={(id) => { const b = books.find((x) => x.id === id); if (b) onLinkBook(b); }}>
             <SelectTrigger className="h-9 bg-white" data-testid="studio-link-book"><SelectValue placeholder="Use my book's exact specs" /></SelectTrigger>
             <SelectContent>
@@ -85,8 +85,8 @@ export default function SpecsPanel({ specs, setSpecs, geo, linkedBook, onLinkBoo
           {fc.flap_width > 0 && <div className="flex justify-between"><span className="text-neutral-500">Flaps</span><b>{fmtIn(fc.flap_width)} each</b></div>}
           <div className="flex justify-between"><span className="text-neutral-500">Print size</span><b>{Math.round(fc.total_width * 300)} x {Math.round(fc.total_height * 300)} px at 300 DPI</b></div>
           {geo.spine_text_allowed === false && <p className="text-amber-700 pt-1">At this page count the spine is too thin for words, so templates leave it plain.</p>}
-          {geo.spine_is_estimate && <p className="text-neutral-500 pt-1">Hardcover spines come from the printer's own template. If you have it, SparkPrep's Editor can read your exact number.</p>}
-          {geo.offline && <p className="text-amber-700 pt-1">Couldn't reach SparkPrep's spec calculator, so this is a paperback estimate. Check it before printing.</p>}
+          {geo.spine_is_estimate && <p className="text-neutral-500 pt-1">Hardcover spines come from the printer's own template. If you have it, Legenddary SparkPrep's Editor can read your exact number.</p>}
+          {geo.offline && <p className="text-amber-700 pt-1">Couldn't reach Legenddary SparkPrep's spec calculator, so this is a paperback estimate. Check it before printing.</p>}
         </div>
       )}
     </div>

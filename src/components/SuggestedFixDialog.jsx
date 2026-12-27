@@ -54,7 +54,7 @@ export default function SuggestedFixDialog({ open, onOpenChange, projectId, slot
     try {
       const { data } = await api.post(`/projects/${projectId}/suggested-fix/${state.fix.fix_id}/accept`);
       onAccepted?.(data);
-      toast.success("Fix kept. SparkPrep checked your cover again.");
+      toast.success("Fix kept. Legenddary SparkPrep checked your cover again.");
       onOpenChange(false);
     } catch (e) {
       toast.error(fmtErr(e.response?.data?.detail));
@@ -70,7 +70,7 @@ export default function SuggestedFixDialog({ open, onOpenChange, projectId, slot
             <Wand2 className="w-5 h-5 text-[#525252]" /> {TITLES[issueId] || "Suggested fix"}
           </DialogTitle>
           <DialogDescription className="text-xs text-neutral-400">
-            SparkPrep's best try. You decide: keep it, or upload your own fix. Either way, we check your cover again.
+            Legenddary SparkPrep's best try. You decide: keep it, or upload your own fix. Either way, we check your cover again.
           </DialogDescription>
         </DialogHeader>
 

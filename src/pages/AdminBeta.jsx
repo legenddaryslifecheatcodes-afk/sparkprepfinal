@@ -276,10 +276,10 @@ function Backups() {
 
   return (
     <div className="mt-12" data-testid="backups">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Keep SparkPrep safe ]</span>
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Keep Legenddary SparkPrep safe ]</span>
       <h2 className="font-display font-black text-2xl tracking-tight mt-1">Backups</h2>
       <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
-        Every customer account, book project and payment record. SparkPrep saves a backup every night and keeps the last 7.
+        Every customer account, book project and payment record. Legenddary SparkPrep saves a backup every night and keeps the last 7.
         Download one regularly and copy it to your USB drive at home — then no lockout or accident can cost you your customers.
       </p>
       <button

@@ -18,7 +18,7 @@
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
   "cta": {
-    "text": "Not sure if your book is thick enough for spine text? SparkPrep checks your page count against your printer's rule and tells you before you upload.",
+    "text": "Not sure if your book is thick enough for spine text? Legenddary SparkPrep checks your page count against your printer's rule and tells you before you upload.",
     "button": "Check my spine",
     "href": "/audit"
   },

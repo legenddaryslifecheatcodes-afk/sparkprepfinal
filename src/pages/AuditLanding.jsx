@@ -180,7 +180,7 @@ export default function AuditLanding() {
             </p>
             {/* A.P.P.S. framing (2026-11-21, Trey): the audit is the entry point into the system. */}
             <p className="mt-4 text-sm text-neutral-300 max-w-xl" data-testid="audit-apps-line">
-              This audit is your first step into the SparkPrep <a href="/automated-publishing-production-system/" className="text-[#D8D8D8] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>. When you're ready, the same system fixes what it finds.
+              This audit is your first step into the Legenddary SparkPrep <a href="/automated-publishing-production-system/" className="text-[#D8D8D8] underline underline-offset-2 hover:text-white">Automated Publishing Production System (A.P.P.S.)</a>. When you're ready, the same system fixes what it finds.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 text-xs font-mono-spec tracking-widest text-neutral-500 uppercase">
               <span className="border border-neutral-700 px-2 py-1">✓ Every problem found</span>
@@ -191,9 +191,9 @@ export default function AuditLanding() {
             <div className="mt-6 flex items-start gap-3 max-w-xl text-sm text-neutral-300 bg-white/5 border border-neutral-800 px-4 py-3" data-testid="audit-how-it-works">
               <span className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 shrink-0 mt-0.5">How it works</span>
               {freeAudit ? (
-                <span>Upload your file. SparkPrep scans it and tells you how many problems it found. Then type your email to see every problem, where it is, and which printer rule it breaks. No sign-up, no card.</span>
+                <span>Upload your file. Legenddary SparkPrep scans it and tells you how many problems it found. Then type your email to see every problem, where it is, and which printer rule it breaks. No sign-up, no card.</span>
               ) : (
-                <span>Upload your file first. It's free. SparkPrep scans it and tells you honestly whether it found problems. Then pay{auditPrice ? ` ${auditPrice}` : ""} to see exactly what failed, where, and which printer rule it breaks.</span>
+                <span>Upload your file first. It's free. Legenddary SparkPrep scans it and tells you honestly whether it found problems. Then pay{auditPrice ? ` ${auditPrice}` : ""} to see exactly what failed, where, and which printer rule it breaks.</span>
               )}
             </div>
             {wantsAdvanced && pricing?.advanced_audit && (
@@ -366,7 +366,7 @@ export default function AuditLanding() {
                 ) : (
                   <>
                     The scan is free. See exactly what it found for <span className="text-white">{auditPrice}</span>. No subscription, no account.
-                    {isBookModel(pricing) && <> The full amount is credited toward your book if you fix it with SparkPrep.</>}
+                    {isBookModel(pricing) && <> The full amount is credited toward your book if you fix it with Legenddary SparkPrep.</>}
                   </>
                 )}
               </p>
@@ -381,7 +381,7 @@ export default function AuditLanding() {
           {[
             { icon: FileSearch, title: "Every problem, found", body: "We check picture sharpness, print colors, see-through effects, bleed, the print file format and spine width, and flag exactly which ones will get your book rejected." },
             { icon: ShieldAlert, title: "The exact printer rule it breaks", body: "Each problem shows the IngramSpark, KDP or Barnes & Noble rule behind it, so you know it's real, not a guess." },
-            { icon: Zap, title: "SparkPrep can fix it for you", body: "The audit shows what's wrong and where. When you're ready, SparkPrep fixes it and gives you print-ready files. Your audit fee counts toward your book. No need to go anywhere else." },
+            { icon: Zap, title: "Legenddary SparkPrep can fix it for you", body: "The audit shows what's wrong and where. When you're ready, Legenddary SparkPrep fixes it and gives you print-ready files. Your audit fee counts toward your book. No need to go anywhere else." },
           ].map((f, i) => (
             <div key={i} className="marketing-surface p-6" data-testid={`audit-feature-${i}`}>
               <f.icon className="w-5 h-5 text-white" />

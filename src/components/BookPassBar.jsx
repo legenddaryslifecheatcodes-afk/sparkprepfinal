@@ -85,7 +85,7 @@ export default function BookPassBar({ projectId, bookRequiredAt, onStarted, cred
           <BookOpen className="w-4 h-4 text-[#D8D8D8] shrink-0 mt-0.5" />
           <div className="text-sm text-neutral-200">
             <span className="font-bold text-white">You have {book.available_books} book{book.available_books === 1 ? "" : "s"} ready.</span>{" "}
-            Start this one to unlock {book.window_days} days of unlimited exports and the SparkPrep Standard Check of every page.
+            Start this one to unlock {book.window_days} days of unlimited exports and the Legenddary SparkPrep Standard Check of every page.
             <div className="text-[11px] text-neutral-400 mt-0.5">The {book.window_days}-day clock starts when you press Start.</div>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function BookPassBar({ projectId, bookRequiredAt, onStarted, cred
         <BookOpen className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
         <div className="text-sm text-neutral-300">
           {book.active ? "This book's export window has ended. " : ""}
-          Let SparkPrep fix everything and hand you print-ready files — get a book for <span className="text-white font-semibold">{money(book.book_price_cents)}</span>
+          Let Legenddary SparkPrep fix everything and hand you print-ready files — get a book for <span className="text-white font-semibold">{money(book.book_price_cents)}</span>
           {sub && <> or <span className="text-white font-semibold">{money(sub.price_cents)}/month</span></>}
           {membership && !book.is_member && <> ({money(membership.book_price_cents)} with a <span className="text-white font-semibold">{money(membership.price_cents)}/month membership</span>)</>}. Cover, interior, or both — same price.
           {creditAuditId && <> Your audit fee is credited.</>}

@@ -116,7 +116,7 @@
     ctx.textAlign = "left"; ctx.font = Math.round(dpi * 0.12) + "px Segoe UI, Arial"; ctx.fillStyle = "#b03a33";
     ctx.fillText("Red = bleed (gets cut off)   Gold = spine   Black = trim line   Blue dashes = keep text inside (a safe 0.25\" margin)", u(0.2), u(0.07) + dpi * 0.08);
     ctx.fillStyle = "#555"; ctx.textAlign = "right";
-    ctx.fillText("Made with SparkPrep — sparkprep.legenddary.com", W - u(0.2), H - u(0.04) - dpi * 0.03);
+    ctx.fillText("Made with Legenddary SparkPrep — sparkprep.legenddary.com", W - u(0.2), H - u(0.04) - dpi * 0.03);
   }
 
   function download() {

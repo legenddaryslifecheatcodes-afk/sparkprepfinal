@@ -18,7 +18,7 @@
     "Hide the template layer, flatten, and export as a print PDF (PDF/X-1a:2001 if you can).",
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
-  "quickfix": "Upload your front, spine and back as separate pieces. SparkPrep sizes the spine from your page count and joins them into one full wrap for paperbacks.",
+  "quickfix": "Upload your front, spine and back as separate pieces. Legenddary SparkPrep sizes the spine from your page count and joins them into one full wrap for paperbacks.",
   "spNote": "Joining separate pieces works for paperbacks today. For a hardcover, upload one full wrap.",
   "cta": {
     "text": "Upload your front, spine and back as separate pieces. For paperbacks, Legenddary SparkPrep joins them into one correctly sized wrap.",

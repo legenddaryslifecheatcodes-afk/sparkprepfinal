@@ -1,6 +1,6 @@
 # Legenddary's SparkPrep
 
-> Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
+> Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "Legenddary SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
 
 Key facts:
 
@@ -8,10 +8,10 @@ Key facts:
 - The book file audit is free through December 31, 2026, with no sign-up. It shows every problem that could get a book rejected, where it is, and the printer rule it breaks.
 - Cover Studio (free): full-wrap cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to each printer's real cover rules.
 - Interior Studio (free): page formatter with Word import, 11 book styles and a live printed-page preview.
-- The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. SparkPrep then fixes what it safely can.
-- Founder: Joshua Davis, whose own book failed to print 18 times before he built SparkPrep.
-- Name: the public brand is "Legenddary's SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name SparkPrep.
-- SparkPrep is independent and not affiliated with Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu.
+- The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. Legenddary SparkPrep then fixes what it safely can.
+- Founder: Joshua Davis, whose own book failed to print 18 times before he built Legenddary SparkPrep.
+- Name: the public brand is "Legenddary's SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name Legenddary SparkPrep.
+- Legenddary SparkPrep is independent and not affiliated with Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu.
 
 ## Common questions, answered
 
@@ -23,11 +23,11 @@ An Automated Publishing Production System (A.P.P.S.) is one system that does the
 
 ### How do I check my book file before I upload it to KDP?
 
-Check five things before you upload: the page size matches your trim size, the cover art runs 0.125 inch past every edge (bleed), text stays inside the margins, every picture is 300 DPI, and every font is built into the PDF. SparkPrep's free audit checks all of this for you in minutes.
+Check five things before you upload: the page size matches your trim size, the cover art runs 0.125 inch past every edge (bleed), text stays inside the margins, every picture is 300 DPI, and every font is built into the PDF. Legenddary SparkPrep's free audit checks all of this for you in minutes.
 
 ### Is there a free KDP file checker?
 
-Yes. Through December 31, 2026, SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.
+Yes. Through December 31, 2026, Legenddary SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.
 
 ### Why did KDP reject my book?
 
@@ -67,7 +67,7 @@ IngramSpark's 240% ink limit means cyan, magenta, yellow and black added togethe
 
 ### What is PDF/X-1a and do I need it?
 
-PDF/X-1a is a print-safe kind of PDF: every font is embedded, colors are CMYK and see-through layers are flattened. IngramSpark asks for it. Word can't save it directly, so you convert a normal PDF with a tool like Adobe Acrobat Pro or SparkPrep.
+PDF/X-1a is a print-safe kind of PDF: every font is embedded, colors are CMYK and see-through layers are flattened. IngramSpark asks for it. Word can't save it directly, so you convert a normal PDF with a tool like Adobe Acrobat Pro or Legenddary SparkPrep.
 
 ### How do I make my Word file print-ready?
 
@@ -75,11 +75,11 @@ Set Word's paper size to your trim size, use mirror margins with the right insid
 
 ### How much does it cost to get a book print-ready?
 
-Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. SparkPrep's audit is free through December 31, 2026, and a full book with fixes and print-ready files costs far less than freelancers.
+Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. Legenddary SparkPrep's audit is free through December 31, 2026, and a full book with fixes and print-ready files costs far less than freelancers.
 
 ### Can I make a book cover for free?
 
-Yes. SparkPrep's Cover Studio is a free cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a SparkPrep book.
+Yes. Legenddary SparkPrep's Cover Studio is a free cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a Legenddary SparkPrep book.
 
 ### Can I use the same files for KDP and IngramSpark?
 
@@ -87,7 +87,7 @@ Often not without changes. IngramSpark needs a 0.5 inch safety margin inside the
 
 ### What is an all-in-one self-publishing suite?
 
-An all-in-one self-publishing suite lets you design your cover, format your inside pages, check both against printer rules, fix the problems and download print-ready files in one place. SparkPrep goes further: it is an Automated Publishing Production System (A.P.P.S.) that also double-checks every fix, for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.
+An all-in-one self-publishing suite lets you design your cover, format your inside pages, check both against printer rules, fix the problems and download print-ready files in one place. Legenddary SparkPrep goes further: it is an Automated Publishing Production System (A.P.P.S.) that also double-checks every fix, for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.
 
 ### How do I self publish a book?
 
@@ -97,11 +97,11 @@ Finish and edit your book, pick your trim size (6 x 9 inches is common), format 
 
 Book formatting means setting up your book file so a printer can print it: the right trim size, margins and gutter, embedded fonts, 300 DPI pictures, page numbers and chapter starts, plus a cover with the right spine width and bleed. If any of it is off, KDP or IngramSpark sends the book back.
 
-### Is Legenddary's SparkPrep the same as other apps called SparkPrep?
+### Is Legenddary's SparkPrep the same as other apps called Legenddary SparkPrep?
 
 No. Legenddary's SparkPrep, at sparkprep.legenddary.com, is the self-publishing tool for authors made by Legenddary in Sacramento, California. It designs, checks and fixes book covers and pages for KDP and IngramSpark. It isn't connected to test-prep, trade-license or other apps with a similar name.
 
-### What is SparkPrep?
+### What is Legenddary SparkPrep?
 
 Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Its parts include a free cover designer, a free page formatter, AI writing help, a print check against KDP, IngramSpark, Barnes & Noble and Lulu rules, automatic fixes and print-ready PDF/X-1a export.
 

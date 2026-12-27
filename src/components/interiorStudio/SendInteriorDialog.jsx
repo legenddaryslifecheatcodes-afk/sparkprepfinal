@@ -42,7 +42,7 @@ export default function SendInteriorDialog({ open, onOpenChange, buildBody, spec
       setBusy("Typesetting your book at print quality…");
       const { data } = await api.post(`/projects/${id}/interior-studio`, buildBody(), { timeout: 300000 });
       const pages = data.interior_studio?.page_count;
-      toast.success(`Your ${pages ? `${pages}-page ` : ""}interior is in your book. SparkPrep is checking it against the printer's rules now.`);
+      toast.success(`Your ${pages ? `${pages}-page ` : ""}interior is in your book. Legenddary SparkPrep is checking it against the printer's rules now.`);
       onSent?.({ id, name: target?.name || details.title || "Untitled Book" });
       onOpenChange(false);
       nav(`/editor/${id}`);
@@ -57,9 +57,9 @@ export default function SendInteriorDialog({ open, onOpenChange, buildBody, spec
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg" data-testid="interior-send-dialog">
         <DialogHeader>
-          <DialogTitle className="font-display font-black text-2xl tracking-tighter">Send to my SparkPrep book</DialogTitle>
+          <DialogTitle className="font-display font-black text-2xl tracking-tighter">Send to my Legenddary SparkPrep book</DialogTitle>
           <DialogDescription className="text-sm text-neutral-600">
-            SparkPrep typesets your pages at full print quality and puts them in your book as its interior. Your writing is saved with the book, so you can come back here and keep editing.
+            Legenddary SparkPrep typesets your pages at full print quality and puts them in your book as its interior. Your writing is saved with the book, so you can come back here and keep editing.
           </DialogDescription>
         </DialogHeader>
 

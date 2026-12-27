@@ -248,7 +248,7 @@ export default function EbookCheck() {
           <h2 className="font-display font-black text-3xl">Quick answers</h2>
           <div><h3 className="font-bold text-lg">How do you check it?</h3><p className="mt-1 text-neutral-300 leading-relaxed">We use EPUBCheck, the official free checker the ebook industry uses. We run it before our fixes and again after, so you know it worked.</p></div>
           <div><h3 className="font-bold text-lg">Will stores accept my ebook if it passes?</h3><p className="mt-1 text-neutral-300 leading-relaxed">Passing means the file follows the ebook rules, which clears up the file errors stores send books back for. Each store still makes its own decision and looks at other things too, like your cover and what's in the book.</p></div>
-          <div><h3 className="font-bold text-lg">Is it really free?</h3><p className="mt-1 text-neutral-300 leading-relaxed">Yes, all of it. The check, the fix and the download. No account, no card, no email, and nothing to buy afterward. We made it so more authors get to know SparkPrep.</p></div>
+          <div><h3 className="font-bold text-lg">Is it really free?</h3><p className="mt-1 text-neutral-300 leading-relaxed">Yes, all of it. The check, the fix and the download. No account, no card, no email, and nothing to buy afterward. We made it so more authors get to know Legenddary SparkPrep.</p></div>
         </section>
 
         <section className="mt-16 border border-neutral-700 p-7 md:p-9 flex flex-col md:flex-row md:items-center gap-6 justify-between">

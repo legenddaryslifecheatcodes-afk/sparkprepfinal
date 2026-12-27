@@ -178,7 +178,8 @@ export default function NextStepPointer() {
   }, [pathname]);
 
   // A new next step brings the card back out, even if it was shrunk for the last one.
-  useEffect(() => { setSmall(false); }, [target, info.label]);
+  // On the home page's first screen it starts as the small orb, so it never covers the headline (Trey, 2026-12-26).
+  useEffect(() => { setSmall(pathname === "/" && (window.scrollY || 0) < 400); }, [target, info.label, pathname]);
 
   // The glow on the button itself.
   useEffect(() => {

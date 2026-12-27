@@ -6,11 +6,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import { Sparkles, Copy, RefreshCw } from "lucide-react";
+import AiCreditsNote from "@/components/ai/AiCreditsNote";
+import { refreshAiCredits } from "@/lib/aiCredits";
 
 export default function BlurbDialog({ open, onOpenChange, defaultTitle = "" }) {
   const [form, setForm] = useState({ title: defaultTitle, genre: "", page_count: "", themes: "", audience: "" });
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [blocked, setBlocked] = useState(null);   // "credits" once the server says the AI credits ran out
+  const [blockedMsg, setBlockedMsg] = useState("");
 
   const generate = async () => {
     if (!form.title.trim()) { toast.error("Add a title first"); return; }
@@ -25,7 +29,12 @@ export default function BlurbDialog({ open, onOpenChange, defaultTitle = "" }) {
         audience: form.audience || null,
       });
       setResult(data);
-    } catch (e) { toast.error(fmtErr(e.response?.data?.detail) || "AI failed"); }
+      refreshAiCredits();
+    } catch (e) {
+      const d = e.response?.data?.detail;
+      if (e.response?.status === 402) { setBlocked("credits"); setBlockedMsg(typeof d === "object" && d?.msg ? d.msg : ""); refreshAiCredits(); }
+      toast.error(fmtErr(d) || "AI failed");
+    }
     finally { setBusy(false); }
   };
 
@@ -41,8 +50,10 @@ export default function BlurbDialog({ open, onOpenChange, defaultTitle = "" }) {
           <DialogTitle className="font-display font-black text-2xl tracking-tighter flex items-center gap-2">
             <Sparkles className="w-5 h-5" /> AI Blurb Writer
           </DialogTitle>
-          <DialogDescription className="text-xs text-neutral-500 font-mono-spec tracking-widest uppercase">Claude Sonnet · 3 tones per generation</DialogDescription>
+          <DialogDescription className="text-xs text-neutral-500 font-mono-spec tracking-widest uppercase">3 tones per generation · 5 AI credits</DialogDescription>
         </DialogHeader>
+        {/* Owner, 2026-12-27: free accounts use this on their free AI credits (the cover editor's credits). */}
+        <div className="mt-2"><AiCreditsNote pool="cover" blocked={blocked} message={blockedMsg} /></div>
 
         <div className="grid grid-cols-2 gap-3 mt-3">
           <div className="col-span-2">

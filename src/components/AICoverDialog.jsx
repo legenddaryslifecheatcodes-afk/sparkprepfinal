@@ -6,12 +6,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { api, fmtErr } from "@/lib/api";
 import { toast } from "sonner";
 import { Sparkles, ImageIcon } from "lucide-react";
+import AiCreditsNote from "@/components/ai/AiCreditsNote";
+import { refreshAiCredits } from "@/lib/aiCredits";
 
 export default function AICoverDialog({ open, onOpenChange, projectId, onGenerated }) {
   const [prompt, setPrompt] = useState("");
   const [genre, setGenre] = useState("");
   const slot = "full_wrap";
   const [busy, setBusy] = useState(false);
+  const [blocked, setBlocked] = useState(null);   // "credits" once the server says the AI credits ran out
+  const [blockedMsg, setBlockedMsg] = useState("");
 
   const generate = async () => {
     if (!prompt.trim()) { toast.error("Describe the cover art you want first"); return; }
@@ -19,9 +23,14 @@ export default function AICoverDialog({ open, onOpenChange, projectId, onGenerat
     try {
       const { data } = await api.post(`/projects/${projectId}/ai-cover`, { prompt, genre: genre || null, slot });
       toast.success("AI cover generated — run Auto-Fix to prep it for print.");
+      refreshAiCredits();
       onGenerated?.(data);
       onOpenChange(false);
-    } catch (e) { toast.error(fmtErr(e.response?.data?.detail)); }
+    } catch (e) {
+      const d = e.response?.data?.detail;
+      if (e.response?.status === 402) { setBlocked("credits"); setBlockedMsg(typeof d === "object" && d?.msg ? d.msg : ""); refreshAiCredits(); }
+      toast.error(fmtErr(d));
+    }
     finally { setBusy(false); }
   };
 
@@ -37,6 +46,8 @@ export default function AICoverDialog({ open, onOpenChange, projectId, onGenerat
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 mt-2">
+          {/* Owner, 2026-12-27: free accounts use this on their free AI credits (25 a picture, the cover editor's credits). */}
+          <AiCreditsNote pool="cover" blocked={blocked} message={blockedMsg} />
           <div>
             <Label className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500">Describe the cover art</Label>
             <Textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} className="mt-1" placeholder="A lone lighthouse on a storm-lit cliff, moody teal and orange palette, oil painting style" data-testid="ai-cover-prompt" />
@@ -53,7 +64,7 @@ export default function AICoverDialog({ open, onOpenChange, projectId, onGenerat
           className="mt-4 w-full bg-black text-white py-3 font-mono-spec text-xs tracking-widest uppercase hover:bg-neutral-800 disabled:opacity-50 flex items-center justify-center gap-2 btn-industrial"
           data-testid="ai-cover-generate"
         >
-          <Sparkles className="w-4 h-4" /> {busy ? "Generating…" : "Generate Cover Art"}
+          <Sparkles className="w-4 h-4" /> {busy ? "Generating…" : "Generate Cover Art · 25 AI credits"}
         </button>
       </DialogContent>
     </Dialog>

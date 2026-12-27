@@ -85,7 +85,7 @@ const EXTRA = {
     text: [
       "Pick your printer and book size, then upload your cover or your inside pages. PDF, JPG, PNG, TIFF and WebP files work, up to 50 MB.",
       "The check looks at page size, bleed, margins, spine width, picture sharpness (DPI), ink and color, fonts and the barcode area. It shows what is wrong, where it is, and which printer rule it breaks.",
-      "The standard check covers your whole cover, or page 1 of your inside pages. The Advanced Audit checks every page. The audit only finds problems. Fixing them is part of getting your book made print-ready.",
+      "The standard check covers your whole cover and 1 inside page. The Advanced Audit checks every page. The audit only finds problems. Fixing them is part of getting your book made print-ready.",
       "Free check files are erased 7 days after upload.",
     ],
     schema: [breadcrumb("Print Failure Audit", "/audit")] },

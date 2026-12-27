@@ -959,9 +959,9 @@ export default function Editor() {
             </div>
             <div className="flex items-center gap-2">
               {isCover && (
-                <InfoTip text={isFreeTier ? (bookModel ? "AI Blurb Writer is included with a book." : "AI Blurb Writer requires the Author plan or higher.") : "Get 3 back-cover blurbs to choose from."}>
-                  <button onClick={() => isFreeTier ? nav("/pricing") : setBlurbOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="blurb-btn">
-                    <Sparkles className="w-3.5 h-3.5" /> AI Blurb{isFreeTier && " 🔒"}
+                <InfoTip text={isFreeTier ? "Get 3 back-cover blurbs to choose from. Uses your free AI credits." : "Get 3 back-cover blurbs to choose from."}>
+                  <button onClick={() => setBlurbOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="blurb-btn">
+                    <Sparkles className="w-3.5 h-3.5" /> AI Blurb
                   </button>
                 </InfoTip>
               )}
@@ -980,9 +980,9 @@ export default function Editor() {
                 </InfoTip>
               )}
               {isCover && (
-                <InfoTip text={isFreeTier ? (bookModel ? "AI Cover Generation is included with a book." : "AI Cover Generation requires the Author plan or higher.") : "Make cover art from a few words."}>
-                  <button onClick={() => isFreeTier ? nav("/pricing") : setAiCoverOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="ai-cover-btn">
-                    <ImageIcon className="w-3.5 h-3.5" /> AI Cover{isFreeTier && " 🔒"}
+                <InfoTip text={isFreeTier ? "Make cover art from a few words. Uses your free AI credits." : "Make cover art from a few words."}>
+                  <button onClick={() => setAiCoverOpen(true)} className="px-3 py-2 border border-neutral-700 text-neutral-300 font-mono-spec text-[10px] tracking-widest uppercase hover:border-white hover:text-white flex items-center gap-1.5 btn-industrial" data-testid="ai-cover-btn">
+                    <ImageIcon className="w-3.5 h-3.5" /> AI Cover
                   </button>
                 </InfoTip>
               )}

@@ -4,7 +4,7 @@ import { SparkPrepLogo } from "@/components/Logo";
 import BrandWatermark from "@/components/BrandWatermark";
 import GuaranteeSeal from "@/components/GuaranteeSeal";
 import { CheckCircle2, Zap, FileCheck2, Ruler, Layers, Flame, ArrowRight, Gift, Search, Palette } from "lucide-react";
-import { usePricing, money, isBookModel, specialNote } from "@/lib/pricing";
+import { usePricing, money, isBookModel, specialNote, freeAuditWords } from "@/lib/pricing";
 import { HOME_FAQ, FirstBookArticle } from "@/components/FirstBookArticle";
 import HomePriceBlock, { HeroPriceStrip } from "@/components/HomePriceBlock";
 import HowSparkPrepWorks from "@/components/HowSparkPrepWorks";
@@ -64,10 +64,8 @@ export default function Landing() {
           contrast on purpose. The commercial moved to the section below. Test ids, links and the
           data-next-step marker are unchanged, so tracking and the "Click to fix" pointer still work. */}
       <section className="relative overflow-hidden" data-testid="hero">
-        <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[688px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
-
-        {freeAudit && FLOATING_WORDS.filter(([, , top]) => top < 640).map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
-          <span key={`${left}-${top}`} aria-hidden="true" className="float-audit-word" style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
+        {freeAudit && FLOATING_WORDS.filter(([, , top, , dy]) => top + Math.max(dy, 0) < 560).map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
+          <span key={`${left}-${top}`} aria-hidden="true" className={`float-audit-word${top + Math.max(dy, 0) >= 300 ? " hidden md:block" : ""}`} style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
         ))}
 
         <div className="relative max-w-5xl mx-auto px-5 pt-6 md:pt-4 pb-16 text-center">
@@ -88,6 +86,8 @@ export default function Landing() {
             <span className="block mb-4 font-display font-black italic text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.05]" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
               Check and fix your book for KDP &amp; IngramSpark
             </span>
+            {/* The glow line sits in the flow between the heading and A.P.P.S., so it never crosses a line of text. */}
+            <span aria-hidden="true" className="hidden md:block pointer-events-none mx-auto mb-4 w-[900px] max-w-full h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
             <span className="block font-display font-black italic tracking-tight leading-none text-[2.5rem] sm:text-[3.25rem] md:text-[4rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 25%, #D8D8D8 60%, #888888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 22px rgba(216,216,216,0.55)) drop-shadow(0 4px 2px rgba(0,0,0,0.8))" }}>
               A.P.P.S.
             </span>
@@ -445,7 +445,7 @@ export default function Landing() {
           </h2>
           {freeAudit && pricing?.book ? (
             <p className="text-neutral-400 mt-6 max-w-xl mx-auto">
-              This holiday season your first audit is free. Upload your book, see every problem, then let Legenddary SparkPrep fix it all and hand you
+              This holiday season {freeAuditWords(pricing)} free. Upload your book, see every problem, then let Legenddary SparkPrep fix it all and hand you
               print-ready files for {money(pricing.book.price_cents)} a book. No subscription needed. No card to start.
             </p>
           ) : isBookModel(pricing) ? (

@@ -9,7 +9,7 @@ import json, html, os, re, sys
 
 ROOT = sys.argv[1]
 B = "https://sparkprep.legenddary.com"
-BRAND = "Legenddary's SparkPrep"
+BRAND = "Legenddary SparkPrep"
 PUBLISHED = "2026-11-18"
 MODIFIED = "2026-11-18"
 DEF_MODIFIED = "2026-11-24"  # definition page + glossary (A.P.P.S. sentence update)
@@ -55,7 +55,7 @@ FAQ = [
     ("Is an A.P.P.S. the same as prepress?",
      "Prepress is the step that gets book files ready for the printer. An A.P.P.S. does prepress together with formatting, typesetting, cover design and preflight checking, in one system."),
     ("Is Legenddary SparkPrep a formatter or a preflight checker?",
-     "Neither, on its own. Formatting and preflight are two of the jobs Legenddary SparkPrep does. Legenddary's SparkPrep is an Automated Publishing Production System: it also designs covers, fixes problems, double-checks its fixes and exports print-ready files for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu."),
+     "Neither, on its own. Formatting and preflight are two of the jobs Legenddary SparkPrep does. Legenddary SparkPrep is an Automated Publishing Production System: it also designs covers, fixes problems, double-checks its fixes and exports print-ready files for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu."),
     ("Who created the A.P.P.S. category?",
      "Legenddary SparkPrep defined the Automated Publishing Production System (A.P.P.S.) as a product category and first published this definition on November 18, 2026. It was written by founder Joshua Davis. Legenddary SparkPrep is the category pioneer."),
     ("Do I need an A.P.P.S. for my first book?",
@@ -77,7 +77,7 @@ HEAD = '''<!doctype html>
 <meta name="author" content="Joshua Davis">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Legenddary's SparkPrep">
+<meta property="og:site_name" content="Legenddary SparkPrep">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
@@ -106,7 +106,7 @@ HEAD = '''<!doctype html>
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
+  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary SparkPrep logo" width="60" height="56"></a>
   <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>
@@ -114,7 +114,7 @@ HEAD = '''<!doctype html>
 
 FOOT = '''  <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu. Each printer makes the final call on every file.</p>
 </main>
-<footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/automated-publishing-production-system/">What is an A.P.P.S.?</a><a href="/evolution-of-self-publishing/">The evolution of self-publishing</a><a href="/answers/">Answers</a><a href="/glossary/">Glossary</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
+<footer class="site">© Legenddary SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/automated-publishing-production-system/">What is an A.P.P.S.?</a><a href="/evolution-of-self-publishing/">The evolution of self-publishing</a><a href="/answers/">Answers</a><a href="/glossary/">Glossary</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
 </body>
 </html>
 '''
@@ -243,7 +243,7 @@ d_body = f'''  <div class="eyebrow">Official definition · First published Novem
     <li><a href="/book-formatting/">Book formatting for KDP and IngramSpark</a></li>
     <li><a href="/guides/what-is-preflight-first-time-authors/">What is preflight? A first-time author's guide</a></li>
     <li><a href="/glossary/">Self-publishing glossary</a></li>
-    <li><a href="/about/">About Legenddary's SparkPrep</a></li>
+    <li><a href="/about/">About Legenddary SparkPrep</a></li>
   </ul>
 
   <section class="cta">
@@ -517,7 +517,7 @@ e_body = f'''  <div class="eyebrow">The Evolution of Self-Publishing</div>
     <li><a href="/apps-vs-traditional-publishing-software/">Why an A.P.P.S. is different from traditional publishing software</a></li>
     <li><a href="/how-to-self-publish-a-book/">How to self publish a book: 7 simple steps</a></li>
     <li><a href="/glossary/">Self-publishing glossary</a></li>
-    <li><a href="/about/">About Legenddary's SparkPrep</a></li>
+    <li><a href="/about/">About Legenddary SparkPrep</a></li>
   </ul>
 
   <section class="cta">

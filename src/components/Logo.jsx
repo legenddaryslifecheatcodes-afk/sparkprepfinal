@@ -33,7 +33,7 @@ export function SparkPrepLogo({ height = 40, className = "", dark = true }) {
   return (
     <img
       src={height > 110 ? "/brand/sparkprep-logo-platinum-clear.webp" : "/brand/sparkprep-logo-platinum-small.webp"}
-      alt="Legenddary's SparkPrep: The Evolution of Self-Publishing"
+      alt="Legenddary SparkPrep: The Evolution of Self-Publishing"
       className={`block object-contain max-w-none ${className}`}
       style={{ height, width: "auto", filter: dark ? undefined : "brightness(0.45)" }}
       draggable={false}

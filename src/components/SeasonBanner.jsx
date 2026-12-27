@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
-import { usePricing, money } from "@/lib/pricing";
+import { usePricing, money, freeAuditWords } from "@/lib/pricing";
 import { Flame, Timer } from "lucide-react";
 
 /**
@@ -15,7 +15,7 @@ export default function SeasonBanner({ variant = "bar" }) {
   const [season, setSeason] = useState(null);
   const pricing = usePricing();
   const location = useLocation();
-  const freeAudit = !!pricing?.free_audit?.active;   // Holiday Free Audit: first audit free, one per account
+  const freeAudit = !!pricing?.free_audit?.active;   // Holiday Free Audit: the first audits are free (how many comes from /api/pricing, 2 per person today)
   const auditPrice = freeAudit ? " free (your first one)" : pricing ? ` for ${money(pricing.audit.price_cents)}` : "";
   useEffect(() => {
     api.get("/season").then(({ data }) => setSeason(data)).catch(() => {});
@@ -56,7 +56,7 @@ export default function SeasonBanner({ variant = "bar" }) {
           <div className="font-mono-spec text-[10px] md:text-xs tracking-widest uppercase">
             {isActive ? (
               <>
-                <span className="font-bold">{freeAudit ? "Holiday gift: your first audit is free" : "Check your book before you submit"}</span>
+                <span className="font-bold">{freeAudit ? `Holiday gift: ${freeAuditWords(pricing)} free` : "Check your book before you submit"}</span>
                 <span className="opacity-80">{freeAudit ? " · No sign-up, no card needed" : <> · The final {season.days_remaining} days of the year — audit any book{auditPrice}</>}</span>
               </>
             ) : (

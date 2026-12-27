@@ -25,7 +25,7 @@ export default function CertifiedModal({ result, title = "Your book", onClose, o
           <>
             <div className={`sp-seal mx-auto ${live ? "sp-seal-in" : "opacity-0"}`} data-testid="certified-seal">
               <div className="sp-seal-inner">
-                <div className="font-display font-black text-sm tracking-[0.25em] text-black/80">SPARKPREP</div>
+                <div className="font-display font-black text-[10px] tracking-[0.2em] text-black/80">LEGENDDARY SPARKPREP</div>
                 <div className="font-display font-black text-3xl text-[#3a3a3a] leading-none mt-1">CERTIFIED</div>
                 <div className="font-mono-spec text-[8px] tracking-[0.3em] text-black/70 mt-2">PUBLISHER PREFLIGHT</div>
               </div>

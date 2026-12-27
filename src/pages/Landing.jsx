@@ -66,7 +66,7 @@ export default function Landing() {
       <section className="relative overflow-hidden" data-testid="hero">
         <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-1/2 top-[688px] -translate-x-1/2 w-[900px] max-w-[140%] h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
 
-        {freeAudit && FLOATING_WORDS.map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
+        {freeAudit && FLOATING_WORDS.filter(([, , top]) => top < 640).map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
           <span key={`${left}-${top}`} aria-hidden="true" className="float-audit-word" style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
         ))}
 
@@ -81,17 +81,17 @@ export default function Landing() {
             The Evolution of Self Publishing
           </p>
           <Link to="/audit" className="mt-9 md:mt-12 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 audit-glow cursor-pointer hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
-            {freeAudit ? "Free Book Audit" : "Book Audit"}
+            {freeAudit ? "Check my book free" : "Check my book"}
           </Link>
 
           <h1 className="relative z-10 mt-4" data-testid="hero-title">
-            <span className="block mb-3 font-display font-black italic text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
-              {freeAudit ? "Free " : ""}KDP &amp; IngramSpark Book Check
+            <span className="block mb-4 font-display font-black italic text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.05]" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
+              Check and fix your book for KDP &amp; IngramSpark
             </span>
-            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 25%, #D8D8D8 60%, #888888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 22px rgba(216,216,216,0.55)) drop-shadow(0 4px 2px rgba(0,0,0,0.8))" }}>
+            <span className="block font-display font-black italic tracking-tight leading-none text-[2.5rem] sm:text-[3.25rem] md:text-[4rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 25%, #D8D8D8 60%, #888888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 22px rgba(216,216,216,0.55)) drop-shadow(0 4px 2px rgba(0,0,0,0.8))" }}>
               A.P.P.S.
             </span>
-            <span className="block mt-1 font-display font-black italic text-2xl sm:text-3xl md:text-4xl tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
+            <span className="block mt-1 font-display font-black italic text-xl sm:text-2xl md:text-3xl tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
               <span className="text-[#F0F0F0]">Automated Publishing</span> <span className="text-white">Production System</span>
             </span>
           </h1>
@@ -101,21 +101,23 @@ export default function Landing() {
             <strong className="text-[#F0F0F0]">Legenddary SparkPrep A.P.P.S.</strong> checks, fixes and prepares print-ready books to meet KDP, IngramSpark, Lulu and Barnes &amp; Noble Press specifications.
           </p>
 
-          <ol className="mt-12 grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
-            {heroPoints(pricing, freeAudit).map(([title, body], i) => (
-              <li key={title} className="flex gap-4 rounded-2xl border border-[#D8D8D8]/40 bg-black/70 p-5 md:p-6">
-                <span className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-black text-xl md:text-2xl text-black" style={{ background: "linear-gradient(180deg, #F0F0F0, #D8D8D8 60%, #9A9A9A)" }} aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h2 className="font-display font-black italic text-xl md:text-2xl text-[#F0F0F0] leading-tight">{title}</h2>
-                  <p className="mt-2 text-base md:text-lg text-neutral-100 leading-relaxed">{body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          {/* The 41-second commercial right under the intro (Trey, 2026-12-26: "incorporate all the fixes"). Click to play, nothing loads until pressed. */}
+          <div className="mt-10 flex flex-col items-center" data-testid="hero-commercial">
+            <video
+              className="w-full max-w-[300px] aspect-[9/16] bg-black border border-[#D8D8D8]/40 rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+              src="/media/sparkprep-commercial.mp4"
+              poster="/media/sparkprep-commercial-poster.jpg"
+              controls
+              playsInline
+              preload="none"
+              aria-label="Legenddary SparkPrep commercial: a rejected book file, fixed by Legenddary SparkPrep"
+            />
+            <p className="mt-3 text-sm text-neutral-300 max-w-[320px]">Watch: a rejected book, fixed in 41 seconds. Dramatization with AI-generated actors.</p>
+          </div>
 
           {/* The main action sells the whole book (2026-11-24, Trey: the hero advertises what pays; the free check
               lives in the banner above and in one small link here). Prices come from /api/pricing. */}
-          <div className="mt-12 max-w-3xl mx-auto border-2 border-[#F0F0F0] rounded-2xl bg-gradient-to-b from-[#D8D8D8]/[0.16] to-black/80 px-5 md:px-10 py-8 shadow-[0_0_50px_rgba(216,216,216,0.28)]" data-testid="hero-book-box">
+          <div className="mt-10 max-w-3xl mx-auto border-2 border-[#F0F0F0] rounded-2xl bg-gradient-to-b from-[#D8D8D8]/[0.16] to-black/80 px-5 md:px-10 py-8 shadow-[0_0_50px_rgba(216,216,216,0.28)]" data-testid="hero-book-box">
             <h2 className="font-display font-black italic text-3xl md:text-5xl text-white tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-book-title">
               Your Whole Book, <span className="text-[#F0F0F0]">Print-Ready.</span>
             </h2>
@@ -131,13 +133,25 @@ export default function Landing() {
                 ) : null}
               </p>
             ) : null}
-            <Link to="/register" className="mt-6 btn-gold w-full justify-center rounded-xl px-6 py-5 md:py-6 font-display font-black italic text-xl md:text-3xl tracking-wide uppercase flex items-center gap-3 btn-industrial shadow-[0_0_30px_rgba(216,216,216,0.5)]" data-testid="hero-cta-primary" data-next-step="Go straight to repairs">
+            <Link to="/register" className="mt-6 btn-gold w-full justify-center rounded-xl px-6 py-5 md:py-6 font-display font-black italic text-xl md:text-3xl tracking-wide uppercase flex items-center gap-3 btn-industrial shadow-[0_0_30px_rgba(216,216,216,0.5)]" data-testid="hero-cta-primary" data-next-step="Fix my book now">
               <Zap className="w-7 h-7" strokeWidth={3} /> Start my book <ArrowRight className="w-7 h-7" strokeWidth={3} />
             </Link>
             <p className="mt-4 text-base md:text-lg text-white">
               Not ready yet? <Link to="/audit" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white" data-testid="hero-cta-audit">{freeAudit ? "Check your book free first" : "Get a book audit first"}</Link>.
             </p>
           </div>
+
+          <ol className="mt-12 grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
+            {heroPoints(pricing, freeAudit).map(([title, body], i) => (
+              <li key={title} className="flex gap-4 rounded-2xl border border-[#D8D8D8]/40 bg-black/70 p-5 md:p-6">
+                <span className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-black text-xl md:text-2xl text-black" style={{ background: "linear-gradient(180deg, #F0F0F0, #D8D8D8 60%, #9A9A9A)" }} aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h2 className="font-display font-black italic text-xl md:text-2xl text-[#F0F0F0] leading-tight">{title}</h2>
+                  <p className="mt-2 text-base md:text-lg text-neutral-100 leading-relaxed">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
           {/* Trey's story (2026-11-25), lightly smoothed. Deep navy panel = trust color (Trey, 2026-11-28): navy behind founder story, FAQ and guarantee; gold buttons stay gold. */}
           <article className="mt-14 max-w-3xl mx-auto text-left border-l-4 border-[#D8D8D8] bg-gradient-to-br from-[#1A1A1E] to-[#0A0A0A] rounded-r-2xl px-5 md:px-10 py-8 shadow-[0_10px_40px_rgba(0,0,0,0.55)]" aria-labelledby="hero-story-title" data-testid="hero-story">
@@ -264,7 +278,7 @@ export default function Landing() {
             </div>
             <div className="md:col-span-5">
               <div className="border-l-2 border-[#D8D8D8] bg-[#D8D8D8]/[0.06] px-5 py-4" data-testid="suite-definition">
-                <h3 className="font-display font-bold text-lg text-white tracking-tight">What is Legenddary SparkPrep?</h3>
+                <h3 className="font-display font-bold text-lg text-white tracking-tight">The short version</h3>
                 <p className="mt-2 text-neutral-300 leading-relaxed">
                   Legenddary&apos;s SparkPrep is an <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D8D8D8]/60 underline-offset-2 hover:text-[#D8D8D8]">Automated Publishing Production System (A.P.P.S.)</a>: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes &amp; Noble Press and Lulu, and exports print-ready PDF/X-1a files.
                 </p>
@@ -448,7 +462,7 @@ export default function Landing() {
               hero above. Repeating both choices again here just re-opens a decision
               someone visiting this far down the page has usually already made. */}
           <div className="mt-10 flex justify-center">
-            <Link to="/register" className="btn-gold px-8 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="footer-cta" data-next-step="Go straight to repairs">
+            <Link to="/register" className="btn-gold px-8 py-4 font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="footer-cta" data-next-step="Fix my book now">
               Get Started — It's Free
             </Link>
           </div>
@@ -527,16 +541,16 @@ function heroPoints(pricing, freeAudit) {
   const member = pricing?.membership?.book_price_cents ? money(pricing.membership.book_price_cents) : null;
   const monthly = pricing?.membership?.price_cents ? money(pricing.membership.price_cents) : null;
   const priceLine = book
-    ? `Legenddary SparkPrep gives you the tools, the checks and the fixes for ${book} per book. Members pay ${member || book} per book${monthly ? ` (membership is ${monthly} a month)` : ""}.`
-    : "Legenddary SparkPrep gives you the tools, the checks and the fixes for one low price per book.";
+    ? `Everything for ${book} per book, or ${member || book} for members${monthly ? ` (${monthly} a month)` : ""}, instead of hundreds or thousands of dollars.`
+    : "One low price per book, instead of hundreds or thousands of dollars.";
   return [
     freeAudit
-      ? ["Free Book Check", "Use our free book check before December 31. It checks your whole cover and 1 inside page for problems that get files rejected by Amazon KDP and IngramSpark. No account and no credit card, just your email. It's a smart first step before you submit."]
-      : ["Book Check First", "Start with a book check. It looks at your cover and inside pages for problems that get files rejected by Amazon KDP and IngramSpark, so you know what needs fixing before you submit."],
-    ["Finds the Problems", "The Legenddary SparkPrep A.P.P.S. (Automated Publishing Production System) looks through your book files for print problems, from missing bleed to the wrong spine width, so you know what needs attention before you submit."],
-    ["Fixes Them and Checks Again", "Finding problems is only the start. The A.P.P.S. fixes what it safely can, then checks each fix a second time, so your files line up with the printer's rules."],
-    ["Write, Design and Export in One Place", "Write and edit your book with the built-in book editor and writing helper. Make a cover with AI help or start from one of over 100 ready-made covers. Format your inside pages and download print-ready files, all in one place. Your cover is built to the printer's size rules from the start, which helps avoid common layout mistakes."],
-    ["Costs Far Less Than Hiring It Out", `Why pay hundreds or even thousands of dollars for separate publishing services? ${priceLine}`],
-    ["Built for Every Major Printer", "The A.P.P.S. knows the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu. It checks your files against each one's rules before you submit. Final approval is always up to the publisher."],
+      ? ["Free Book Check", "Check your whole cover and 1 inside page free through December 31. No account, no card, just your email."]
+      : ["Book Check First", "Check your cover and inside pages for the problems that get books sent back."],
+    ["Finds the Problems", "It finds print problems like missing bleed or the wrong spine width before you submit."],
+    ["Fixes Them and Checks Again", "It fixes what it safely can, then checks each fix a second time."],
+    ["Write, Design and Export in One Place", "Write your book, make your cover and download print-ready files, all in one place."],
+    ["Costs Far Less Than Hiring It Out", priceLine],
+    ["Built for Every Major Printer", "Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, each checked against its own rules. Final approval is always up to the publisher."],
   ];
 }

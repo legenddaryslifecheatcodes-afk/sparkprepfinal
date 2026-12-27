@@ -280,7 +280,7 @@ export default function Landing() {
               <div className="border-l-2 border-[#D8D8D8] bg-[#D8D8D8]/[0.06] px-5 py-4" data-testid="suite-definition">
                 <h3 className="font-display font-bold text-lg text-white tracking-tight">The short version</h3>
                 <p className="mt-2 text-neutral-300 leading-relaxed">
-                  Legenddary&apos;s SparkPrep is an <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D8D8D8]/60 underline-offset-2 hover:text-[#D8D8D8]">Automated Publishing Production System (A.P.P.S.)</a>: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes &amp; Noble Press and Lulu, and exports print-ready PDF/X-1a files.
+                  Legenddary SparkPrep is an <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D8D8D8]/60 underline-offset-2 hover:text-[#D8D8D8]">Automated Publishing Production System (A.P.P.S.)</a>: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes &amp; Noble Press and Lulu, and exports print-ready PDF/X-1a files.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-6 text-xs font-mono-spec tracking-widest text-neutral-500 uppercase">
@@ -527,7 +527,7 @@ export default function Landing() {
         <div className="mb-4 normal-case tracking-normal text-neutral-300" data-testid="footer-help">
           Need help? <a href="/faq/" className="text-[#D8D8D8] underline hover:text-white">Questions &amp; help</a> · <a href="mailto:support@legenddary.com?subject=Help%20with%20SparkPrep" className="text-[#D8D8D8] underline hover:text-white" data-track="Footer: contact support">Contact support</a>
         </div>
-        <div className="mb-2 text-[#D8D8D8]">Legenddary&apos;s SparkPrep · The Evolution of Self-Publishing · Power Without Complexity</div>
+        <div className="mb-2 text-[#D8D8D8]">Legenddary SparkPrep · The Evolution of Self-Publishing · Power Without Complexity</div>
         <div className="mb-2 normal-case tracking-normal text-neutral-500">Legenddary SparkPrep is a <a href="https://www.legenddary.com/" className="text-neutral-300 underline hover:text-white">Legenddary</a> product.</div>
         © <a href="https://www.legenddary.com/" className="hover:text-white">Legenddary</a> — Publish · Automate · Elevate · We Build. You Legenddary.
       </footer>

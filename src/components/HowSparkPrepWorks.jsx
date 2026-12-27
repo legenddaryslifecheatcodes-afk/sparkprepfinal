@@ -7,12 +7,12 @@ import { ArrowRight } from "lucide-react";
 const STEPS = [
   {
     title: "Write and format your pages",
-    body: "Tell SparkPrep which printer you're using, like Amazon KDP or IngramSpark. It locks in that printer's rules, so your page size and margins are right from the start. AI helpers are there at every step.",
+    body: "Tell Legenddary SparkPrep which printer you're using, like Amazon KDP or IngramSpark. It locks in that printer's rules, so your page size and margins are right from the start. AI helpers are there at every step.",
     link: { to: "/interior-studio", label: "Open Interior Studio (free)" },
   },
   {
     title: "Make your cover",
-    body: "Describe your idea and let the AI cover designer make it, or pick one of our ready-made covers (30 are free). Enter your page count, paper type, and whether it's a paperback or hardcover (with or without a dust jacket), and SparkPrep sizes the full cover for you.",
+    body: "Describe your idea and let the AI cover designer make it, or pick one of our ready-made covers (30 are free). Enter your page count, paper type, and whether it's a paperback or hardcover (with or without a dust jacket), and Legenddary SparkPrep sizes the full cover for you.",
     link: { to: "/cover-studio", label: "Open Cover Studio (free)" },
   },
   {
@@ -63,7 +63,7 @@ export default function HowSparkPrepWorks() {
             Our founder's book was rejected by the printer 18 times, and he almost quit. That's why Legenddary SparkPrep exists: so no other author has to go through that. (The story in our video is acted out with AI, but it really happened.)
           </p>
           <p className="mt-3 text-neutral-200 leading-relaxed">
-            Don't worry about the confusing printing terms. SparkPrep learned them so you can focus on what matters: publishing your book. Congratulations on finishing it. We promise to make getting it print-ready painless.
+            Don't worry about the confusing printing terms. Legenddary SparkPrep learned them so you can focus on what matters: publishing your book. Congratulations on finishing it. We promise to make getting it print-ready painless.
           </p>
           <p className="mt-3 font-display font-bold italic text-[#D8D8D8]">The evolution of self-publishing. Power without complexity.</p>
         </div>

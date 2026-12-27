@@ -18,8 +18,8 @@
     "On KDP, tick that your cover already includes a barcode if it does, so it isn't added twice.",
     "Re-upload the cover and check the printer's preview or proof for exactly one barcode."
   ],
-  "quickfix": "SparkPrep makes your barcode from your ISBN and places it in your printer's barcode area. If your art already has one, it leaves it alone.",
-  "spNote": "SparkPrep also reads the ISBN printed on your cover and flags it if it doesn't match your book.",
+  "quickfix": "Legenddary SparkPrep makes your barcode from your ISBN and places it in your printer's barcode area. If your art already has one, it leaves it alone.",
+  "spNote": "Legenddary SparkPrep also reads the ISBN printed on your cover and flags it if it doesn't match your book.",
   "cta": {
     "text": "Enter your ISBN and Legenddary SparkPrep adds one barcode in the right spot for your printer, or skips it if your art already has one.",
     "button": "Fix my barcode",

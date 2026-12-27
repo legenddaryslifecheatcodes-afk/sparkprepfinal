@@ -100,7 +100,7 @@ function AuditCard({ pricing, bookModel }) {
           <p className="text-neutral-400 mt-3 max-w-xl leading-relaxed">
             Pay once. See every problem: what failed, exactly where, and which printer rule it breaks.
             {pricing.advanced_audit ? " We check your whole cover and 1 inside page." : ""}
-            {bookModel && <> <span className="text-white">Whatever you pay is credited toward your book</span> if you fix it with SparkPrep.</>}
+            {bookModel && <> <span className="text-white">Whatever you pay is credited toward your book</span> if you fix it with Legenddary SparkPrep.</>}
           </p>
           {specialNote(pricing, "audit") && (
             <p className="mt-2 text-sm text-emerald-300" data-testid="pricing-audit-special">
@@ -185,7 +185,7 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
           <div className="marketing-surface p-8 flex flex-col border-[#D8D8D8]/50 ring-1 ring-[#D8D8D8]/30 relative" data-testid="plan-membership">
             <div className="absolute top-0 right-0 bg-[#D8D8D8] text-black font-mono-spec text-[10px] tracking-widest uppercase px-2 py-1">Best value</div>
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5" /> For more than one book</div>
-            <h3 className="font-display font-black text-3xl mt-2 tracking-tight">SparkPrep Membership</h3>
+            <h3 className="font-display font-black text-3xl mt-2 tracking-tight">Legenddary SparkPrep Membership</h3>
             <div className="flex items-baseline gap-2 mt-4">
               <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(membership.price_cents)}</span>
               <span className="text-neutral-500 text-xs">/month</span>
@@ -267,8 +267,8 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
         <div>
           <div className="font-display font-black text-xl">Just looking?</div>
           <p className="text-sm text-neutral-400 mt-1">
-            Free account: upload your book and SparkPrep runs a real scan of it. See exactly what it found for {money(pricing.audit.price_cents)} (credited toward your book).
-            Get a book when you want SparkPrep to fix everything and hand you print-ready files.
+            Free account: upload your book and Legenddary SparkPrep runs a real scan of it. See exactly what it found for {money(pricing.audit.price_cents)} (credited toward your book).
+            Get a book when you want Legenddary SparkPrep to fix everything and hand you print-ready files.
           </p>
         </div>
         <button onClick={() => nav(user ? "/dashboard" : "/register")} className="px-5 py-2.5 border border-neutral-700 hover:border-white font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="start-free">

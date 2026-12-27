@@ -15,7 +15,7 @@ export const CATEGORIES = [
   { key: "interior", name: "Interior Formatting", blurb: "Page size, margins and gutters, safety areas and fonts." },
   { key: "color", name: "Color & Resolution", blurb: "300 DPI images, CMYK vs RGB and ink limits." },
   { key: "platform", name: "Platform Specifics", blurb: "KDP, IngramSpark, Barnes & Noble Press and Lulu rules, translated." },
-  { key: "compare", name: "Compare Your Options", blurb: "SparkPrep vs freelancers, Reedsy and formatting software: real prices and real time." },
+  { key: "compare", name: "Compare Your Options", blurb: "Legenddary SparkPrep vs freelancers, Reedsy and formatting software: real prices and real time." },
 ];
 
 // Freelancer prices, from Reedsy's own published data (checked 2026-10-28). Update the date when re-checked.
@@ -39,7 +39,7 @@ function costBox(g) {
   return `
   <h2>${g.category === "compare" ? "The bottom line: price and time" : "What it costs to get this fixed"}</h2>
   <div class="table-wrap"><table>
-    <tr><th></th><th>Hire ${what}</th><th>SparkPrep</th></tr>
+    <tr><th></th><th>Hire ${what}</th><th>Legenddary SparkPrep</th></tr>
     <tr><td>Price</td><td>${proLine}</td><td><strong class="sp-book-price">One price per book</strong> for the cover, the inside pages, or both</td></tr>
     <tr><td>Time</td><td>Book a freelancer, wait for their schedule, then go back and forth on changes</td><td>Upload and get your fixed, print-ready files <strong>in minutes</strong></td></tr>
     <tr><td>Printer check</td><td>Depends on the freelancer</td><td>Checked against your printer's own rules, every time</td></tr>
@@ -53,7 +53,7 @@ var c=p&&p.book&&p.book.price_cents;if(!c)return;var d="$"+(c/100).toFixed(2);
 document.querySelectorAll(".sp-book-price").forEach(function(e){e.textContent=d+" per book";});
 var m=p.book.member_price_cents,f=p.membership&&p.membership.price_cents;
 if(m&&f)document.querySelectorAll(".sp-member-price").forEach(function(e){e.textContent="$"+(m/100).toFixed(2)+" per book with the $"+(f/100).toFixed(2)+"/month membership";});
-document.querySelectorAll(".sp-times").forEach(function(e){var x=Math.floor(Number(e.dataset.pro)/(c/100));if(x>=2)e.textContent=" That's about "+x+" times what SparkPrep costs.";});
+document.querySelectorAll(".sp-times").forEach(function(e){var x=Math.floor(Number(e.dataset.pro)/(c/100));if(x>=2)e.textContent=" That's about "+x+" times what Legenddary SparkPrep costs.";});
 }).catch(function(){});})();
 </script>`;
 
@@ -118,13 +118,13 @@ ${extra}
 <body>
 <header class="site">
   <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
-  <nav><a href="/guides/">Guides</a><a class="hide-sm" href="/tools/">Free tools</a><a href="/">SparkPrep</a></nav>
+  <nav><a href="/guides/">Guides</a><a class="hide-sm" href="/tools/">Free tools</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>`;
 }
 
 const FOOT = `
-  <p class="note">SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
+  <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
 </main>
 <footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/pricing">Pricing</a></footer>
 </body>
@@ -168,7 +168,7 @@ function treyFormat(g, diy) {
   return `${eh ? `  <h2>The error: ${q(eh)}</h2>
 ` : ""}  <blockquote>${esc(g.error)}</blockquote>
   ${g.errorNote ? `<p class="note">${g.errorNote}</p>` : ""}${akaList(g)}
-  <div class="card"><p style="margin:0"><strong>Quick fix:</strong> ${g.quickfix || "SparkPrep scans your cover and interior against the exact platform rules, pinpoints the issue, and fixes it for you with one click."}</p>
+  <div class="card"><p style="margin:0"><strong>Quick fix:</strong> ${g.quickfix || "Legenddary SparkPrep scans your cover and interior against the exact platform rules, pinpoints the issue, and fixes it for you with one click."}</p>
     <p style="margin:10px 0 0">👉 <a href="${g.cta.href || "/audit"}">Fix your file instantly at sparkprep.legenddary.com</a></p></div>
 
   <h2>${eh ? `Why you get ${q(eh)}` : "Why did your file get rejected?"}</h2>
@@ -181,8 +181,8 @@ ${diy ? `  <h3 style="margin-top:28px">Step by step in your app</h3>${diy.replac
 ${checkFixed(g)}
 
   <section class="cta">
-    <h2>How to fix it instantly (the SparkPrep way)</h2>
-    <p>No design software? Upload your file to SparkPrep, an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.). It checks it against the printer's own rules, explains each problem in plain English, fixes what it safely can and exports a print-ready PDF.</p>
+    <h2>How to fix it instantly (the Legenddary SparkPrep way)</h2>
+    <p>No design software? Upload your file to Legenddary SparkPrep, an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.). It checks it against the printer's own rules, explains each problem in plain English, fixes what it safely can and exports a print-ready PDF.</p>
     ${g.spNote ? `<p>${g.spNote}</p>` : ""}
     <a class="btn" href="${g.cta.href || "/audit"}">${esc(g.cta.button)}</a>
   </section>
@@ -228,7 +228,7 @@ function article(g, all) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "SparkPrep", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: "Legenddary SparkPrep", item: `${SITE}/` },
           { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE}/guides/` },
           { "@type": "ListItem", position: 3, name: g.h1, item: url },
         ],
@@ -310,11 +310,11 @@ ${links.map(([, href, text, note]) => `    <li><a href="${href}">${text}</a>: ${
 function hub(all) {
   const url = `${SITE}/guides/`;
   const title = "Print Book Rejection Fixes: KDP, IngramSpark & Lulu Guides";
-  const description = "Plain-English guides to every common print book rejection: the error, why it happens, how to fix it yourself in Word, Acrobat or InDesign, and the fast fix with SparkPrep.";
+  const description = "Plain-English guides to every common print book rejection: the error, why it happens, how to fix it yourself in Word, Acrobat or InDesign, and the fast fix with Legenddary SparkPrep.";
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", name: "SparkPrep Guides", url, description },
+      { "@type": "CollectionPage", name: "Legenddary SparkPrep Guides", url, description },
       { "@type": "ItemList", itemListElement: all.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/guides/${g.slug}/`, name: g.h1 })) },
     ],
   };
@@ -328,9 +328,9 @@ ${list.map((g) => `  <div class="card"><h3 style="margin-top:0"><a href="/guides
     <p>${esc(g.description)}</p></div>`).join("\n")}`;
   }).join("\n");
   return `${head({ title, description, url, type: "website", extra: ld(schema) })}
-  <div class="eyebrow">SparkPrep Guides</div>
+  <div class="eyebrow">Legenddary SparkPrep Guides</div>
   <h1>Fix Your Print Book Rejection</h1>
-  <p class="lead">Got a rejection from KDP, IngramSpark, Barnes &amp; Noble Press or Lulu? Find your error below. Every guide shows the error, why it happened, how to fix it yourself, and the fast fix with SparkPrep.</p>
+  <p class="lead">Got a rejection from KDP, IngramSpark, Barnes &amp; Noble Press or Lulu? Find your error below. Every guide shows the error, why it happened, how to fix it yourself, and the fast fix with Legenddary SparkPrep.</p>
   <p>${CATEGORIES.filter((c) => all.some((g) => g.category === c.key)).map((c) => `<a href="#${c.key}">${esc(c.name)}</a>`).join(" · ")}</p>
 ${sections}
 
@@ -346,7 +346,7 @@ ${sections}
 
   <section class="cta">
     <h2>Rather not fix it by hand?</h2>
-    <p>Upload your cover and interior. SparkPrep, an A.P.P.S. (one system that makes, checks and fixes your book), checks them against your printer's rules, explains every problem in plain English and fixes it for you.</p>
+    <p>Upload your cover and interior. Legenddary SparkPrep, an A.P.P.S. (one system that makes, checks and fixes your book), checks them against your printer's rules, explains every problem in plain English and fixes it for you.</p>
     <a class="btn" href="/">Check my book files</a>
   </section>
 ${FOOT}`;

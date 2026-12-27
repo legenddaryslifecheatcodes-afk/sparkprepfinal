@@ -19,7 +19,7 @@ export default function GuaranteeSeal({ size = 168, className = "" }) {
       height={size}
       className={className}
       role="img"
-      aria-label="SparkPrep Guarantee: if we miss a real compliance issue, we fix it and re-export free"
+      aria-label="Legenddary SparkPrep Guarantee: if we miss a real compliance issue, we fix it and re-export free"
       data-testid="guarantee-seal"
     >
       <defs>

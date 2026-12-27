@@ -18,8 +18,8 @@
     "Open the PDF in Acrobat Pro and check Print Production → Output Preview for RGB and for areas over 240% total ink.",
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
-  "quickfix": "SparkPrep finds the RGB color and over-limit ink in your Canva file, converts it to print color within the 240% limit, and exports a PDF/X-1a.",
-  "spNote": "For black-and-white interiors, SparkPrep makes text black-ink only and exports the pages as true grayscale.",
+  "quickfix": "Legenddary SparkPrep finds the RGB color and over-limit ink in your Canva file, converts it to print color within the 240% limit, and exports a PDF/X-1a.",
+  "spNote": "For black-and-white interiors, Legenddary SparkPrep makes text black-ink only and exports the pages as true grayscale.",
   "cta": {
     "text": "Upload your Canva PDF. Legenddary SparkPrep converts it to CMYK, keeps ink under 240%, makes B&W pages black-only and exports a PDF/X-1a.",
     "button": "Fix my Canva file",

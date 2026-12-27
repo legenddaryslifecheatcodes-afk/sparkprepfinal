@@ -20,15 +20,15 @@ const studioApp = (name, category, description, features) => ({
   operatingSystem: "Web browser",
   description,
   featureList: features,
-  isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary's SparkPrep", alternateName: "SparkPrep", url: `${SITE}/` },
-  publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary's SparkPrep", alternateName: "SparkPrep", url: `${SITE}/`, parentOrganization: { "@type": "Organization", name: "Legenddary", url: "https://legenddary.com/" } },
+  isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary's SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/` },
+  publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary's SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/`, parentOrganization: { "@type": "Organization", name: "Legenddary", url: "https://legenddary.com/" } },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Designing is free. The print-ready file comes with the book." },
 });
 
 const breadcrumb = (name, path) => ({
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "SparkPrep", item: `${SITE}/` },
+    { "@type": "ListItem", position: 1, name: "Legenddary SparkPrep", item: `${SITE}/` },
     { "@type": "ListItem", position: 2, name, item: SITE + path },
   ],
 });
@@ -52,7 +52,7 @@ const INTERIOR_FEATURES = [
   "Chapters, scene breaks, title page and table of contents",
   "Free spell check",
   "AI spelling, grammar and wording suggestions you accept or skip one by one",
-  "Send the pages straight into your SparkPrep book for checking and export",
+  "Send the pages straight into your Legenddary SparkPrep book for checking and export",
 ];
 
 // Extra content per route: readable summary for the <div id="root"> placeholder and structured data.
@@ -61,7 +61,7 @@ const EXTRA = {
     h1: "Free book cover maker for KDP, IngramSpark, Barnes & Noble and Lulu",
     features: COVER_FEATURES,
     schema: [
-      studioApp("SparkPrep Cover Studio", "DesignApplication", PAGES["/cover-studio"].description, COVER_FEATURES),
+      studioApp("Legenddary SparkPrep Cover Studio", "DesignApplication", PAGES["/cover-studio"].description, COVER_FEATURES),
       breadcrumb("Cover Studio", "/cover-studio"),
     ],
   },
@@ -69,7 +69,7 @@ const EXTRA = {
     h1: "Free book formatting tool: write or import Word, get print-ready pages",
     features: INTERIOR_FEATURES,
     schema: [
-      studioApp("SparkPrep Interior Studio", "DesignApplication", PAGES["/interior-studio"].description, INTERIOR_FEATURES),
+      studioApp("Legenddary SparkPrep Interior Studio", "DesignApplication", PAGES["/interior-studio"].description, INTERIOR_FEATURES),
       breadcrumb("Interior Studio", "/interior-studio"),
     ],
   },
@@ -90,7 +90,7 @@ const EXTRA = {
     ],
     schema: [breadcrumb("Print Failure Audit", "/audit")] },
   "/pricing": {
-    h1: "SparkPrep pricing",
+    h1: "Legenddary SparkPrep pricing",
     text: [
       "One price covers one book: the cover, the inside pages, or both. You can start with a book check, and what you pay for an audit is credited toward your book.",
       "Members pay less per book. The membership fee does not include a book, and there is nothing to install.",
@@ -101,14 +101,14 @@ const EXTRA = {
   "/ebook-check": {
     h1: "Free ebook check and fix",
     text: [
-      "Upload your EPUB. SparkPrep finds what's broken, fixes what it safely can, and gives you the repaired file. No sign-up, no card.",
+      "Upload your EPUB. Legenddary SparkPrep finds what's broken, fixes what it safely can, and gives you the repaired file. No sign-up, no card.",
       "It uses EPUBCheck, the official free checker the ebook industry uses, before and after the fixes. You get a plain list of what changed and anything only you can fix. Your words are never changed.",
       "It repairs missing tables of contents, broken pages, special characters that stop a page from opening, links that go nowhere, file names that don't match, old formatting, and missing title, author or language details.",
       "What is an EPUB file? It's the standard file for ebooks. Google Docs, Apple Pages, LibreOffice and most book programs can save one. Word can't on its own, but you can open your Word file in Google Docs and save it from there. A PDF is for printing, so it's a different file.",
       "Your ebook is not kept. It is erased as soon as the check is done.",
     ],
     schema: [
-      { "@type": "WebApplication", name: "SparkPrep Ebook Check and Fix", url: SITE + "/ebook-check", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      { "@type": "WebApplication", name: "Legenddary SparkPrep Ebook Check and Fix", url: SITE + "/ebook-check", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
       breadcrumb("Free ebook check and fix", "/ebook-check"),
     ],
   },
@@ -116,7 +116,7 @@ const EXTRA = {
     h1: "The Founders' Wall",
     text: [
       "The first 100 members of Legenddary SparkPrep each get their own stone on this wall, in the order they joined, with their name carved into it.",
-      "Founding members get 20% off everything on SparkPrep while they are members. After three paid months the discount is theirs for life.",
+      "Founding members get 20% off everything on Legenddary SparkPrep while they are members. After three paid months the discount is theirs for life.",
     ],
     schema: [breadcrumb("The Founders' Wall", "/founders")],
   },
@@ -183,7 +183,7 @@ for (const [path, page] of Object.entries(PAGES)) {
           <p>${esc(page.description)}</p>
           ${(extra.text || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}
           ${features}
-          <h2>More from SparkPrep</h2>
+          <h2>More from Legenddary SparkPrep</h2>
           <ul>
             ${NAV}
           </ul>

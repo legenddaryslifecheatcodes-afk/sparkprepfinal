@@ -17,7 +17,7 @@ export default function Register() {
     setBusy(true);
     try {
       await register(email, pw, name);
-      toast.success("Welcome to SparkPrep");
+      toast.success("Welcome to Legenddary SparkPrep");
       // Back to where they came from (e.g. the Cover Studio), only ever a page on this site.
       const next = new URLSearchParams(window.location.search).get("next");
       nav(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");

@@ -109,7 +109,7 @@ export default function AIPanel({ engine, geo, words, setWords, genre, setGenre,
   return (
     <div className="space-y-3" data-testid="studio-ai">
       <p className="text-[11px] text-neutral-600">
-        Tell SparkPrep about your book and it designs the whole cover: front, spine and back, sized to your book. You can change everything after.
+        Tell Legenddary SparkPrep about your book and it designs the whole cover: front, spine and back, sized to your book. You can change everything after.
       </p>
       {/* AI credits (owner, 2026-11-27): the cover editor is free; the AI helpers run on credits. */}
       <AiCreditsNote pool="cover" blocked={blocked} message={blockedMsg} next="/cover-studio" />

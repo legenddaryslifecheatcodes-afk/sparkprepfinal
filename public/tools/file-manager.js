@@ -216,7 +216,7 @@
         used[path] = 1;
         zip.file(path, it.kind === "note" ? it.text || "" : it.blob);
       });
-      zip.file("Read me.txt", "Backup from the SparkPrep File Manager for Authors, " + new Date().toDateString() +
+      zip.file("Read me.txt", "Backup from the Legenddary SparkPrep File Manager for Authors, " + new Date().toDateString() +
         ".\r\n\r\nWhen your book is ready, check it free before you upload it to KDP or IngramSpark:\r\nhttps://sparkprep.legenddary.com/audit?utm_source=file-manager-backup\r\n\r\nSparkPrep: the evolution of self-publishing. Power without complexity.\r\n");
       return zip.generateAsync({ type: "blob" });
     }).then(function (blob) {

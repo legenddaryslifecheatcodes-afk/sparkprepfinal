@@ -176,7 +176,7 @@ export default function Landing() {
         <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-12 gap-10 items-start">
           <div className="md:col-span-7">
             <div className="max-w-xl border-l-2 border-[#D8D8D8] bg-[#D8D8D8]/[0.06] px-5 py-4" data-testid="hero-what-is">
-              <h2 className="font-display font-bold text-xl text-white tracking-tight">What is SparkPrep?</h2>
+              <h2 className="font-display font-bold text-xl text-white tracking-tight">What is Legenddary SparkPrep?</h2>
               <p className="mt-2 text-neutral-200 leading-relaxed">
                 Legenddary SparkPrep is an <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D8D8D8]/60 underline-offset-4 hover:text-[#D8D8D8]">Automated Publishing Production System (A.P.P.S.)</a>: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print.
               </p>
@@ -201,7 +201,7 @@ export default function Landing() {
             <div className="mt-10 max-w-xl border-l-2 border-[#D8D8D8] bg-[#D8D8D8]/[0.06] px-5 py-4" data-testid="hero-definition">
               <h2 className="font-display font-bold text-lg text-white tracking-tight">What is a book file audit?</h2>
               <p className="mt-2 text-neutral-300 leading-relaxed">
-                A book file audit is the first step of the SparkPrep A.P.P.S. It checks your cover and inside pages against the printer's rules before you upload. It finds problems like missing bleed, the wrong size or spine width, blurry pictures, screen colors and missing fonts, shows where each one is, and names the Amazon KDP or IngramSpark rule it breaks.
+                A book file audit is the first step of the Legenddary SparkPrep A.P.P.S. It checks your cover and inside pages against the printer's rules before you upload. It finds problems like missing bleed, the wrong size or spine width, blurry pictures, screen colors and missing fonts, shows where each one is, and names the Amazon KDP or IngramSpark rule it breaks.
               </p>
               <Link to="/audit" className="mt-3 inline-flex items-center gap-2 text-[#F0F0F0] font-semibold hover:text-white" data-testid="audit-box-cta">{freeAudit ? "Check my book free" : "Get my book audit"} <ArrowRight className="w-4 h-4" /></Link>
             </div>
@@ -228,11 +228,11 @@ export default function Landing() {
                 controls
                 playsInline
                 preload="none"
-                aria-label="Animated SparkPrep ad for first-time authors: what a freelancer costs, the risks, and what SparkPrep does"
+                aria-label="Animated Legenddary SparkPrep ad for first-time authors: what a freelancer costs, the risks, and what Legenddary SparkPrep does"
                 data-testid="home-commercial"
               />
             </div>
-            <p className="mt-3 text-sm text-neutral-300 text-center max-w-[320px]">Watch the 72-second story: what publishing your first book really costs, and how SparkPrep does it for less. <a href="/video/" className="underline text-[#D8D8D8] hover:text-white">See our other ad</a></p>
+            <p className="mt-3 text-sm text-neutral-300 text-center max-w-[320px]">Watch the 72-second story: what publishing your first book really costs, and how Legenddary SparkPrep does it for less. <a href="/video/" className="underline text-[#D8D8D8] hover:text-white">See our other ad</a></p>
           </div>
         </div>
       </section>
@@ -252,7 +252,7 @@ export default function Landing() {
               </h2>
               <p className="mt-6 font-display font-bold italic text-2xl text-[#D8D8D8]">Power without complexity.</p>
               <p className="mt-6 text-lg text-neutral-300 max-w-xl leading-relaxed">
-                Formatting, preflight and prepress used to be separate tools and separate people. In the SparkPrep A.P.P.S. they are parts of one system: design your cover, write and format your pages, check them against Amazon KDP and IngramSpark's print rules, fix what it safely can, and download print-ready files. <span className="text-white font-semibold">Everything you need to publish, in one place</span>, in plain English. Legenddary SparkPrep is the only company that can automate your entire book project, from idea to print-ready.
+                Formatting, preflight and prepress used to be separate tools and separate people. In the Legenddary SparkPrep A.P.P.S. they are parts of one system: design your cover, write and format your pages, check them against Amazon KDP and IngramSpark's print rules, fix what it safely can, and download print-ready files. <span className="text-white font-semibold">Everything you need to publish, in one place</span>, in plain English. Legenddary SparkPrep is the only company that can automate your entire book project, from idea to print-ready.
               </p>
               {/* A.P.P.S. positioning (2026-11-18, Trey's wording). */}
               <div className="mt-8 max-w-xl border border-[#D8D8D8]/30 px-5 py-4" data-testid="apps-positioning">
@@ -264,7 +264,7 @@ export default function Landing() {
             </div>
             <div className="md:col-span-5">
               <div className="border-l-2 border-[#D8D8D8] bg-[#D8D8D8]/[0.06] px-5 py-4" data-testid="suite-definition">
-                <h3 className="font-display font-bold text-lg text-white tracking-tight">What is SparkPrep?</h3>
+                <h3 className="font-display font-bold text-lg text-white tracking-tight">What is Legenddary SparkPrep?</h3>
                 <p className="mt-2 text-neutral-300 leading-relaxed">
                   Legenddary&apos;s SparkPrep is an <a href="/automated-publishing-production-system/" className="text-white underline decoration-[#D8D8D8]/60 underline-offset-2 hover:text-[#D8D8D8]">Automated Publishing Production System (A.P.P.S.)</a>: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes &amp; Noble Press and Lulu, and exports print-ready PDF/X-1a files.
                 </p>
@@ -298,7 +298,7 @@ export default function Landing() {
             <ul className="mt-8 space-y-4 text-neutral-300 text-lg leading-relaxed max-w-xl">
               <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-[#D8D8D8] shrink-0 mt-1" /> Before printing, KDP and IngramSpark check your files by machine. If one thing is off, your book is sent back.</li>
               <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-[#D8D8D8] shrink-0 mt-1" /> They check things like bleed, colors, picture sharpness, margins and spine width. Most first-time authors have never heard of them.</li>
-              <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-[#D8D8D8] shrink-0 mt-1" /> Checking your files before you upload is called <span className="text-white font-semibold">preflight</span>. It's one part of the SparkPrep A.P.P.S., which also fixes what it finds.</li>
+              <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-[#D8D8D8] shrink-0 mt-1" /> Checking your files before you upload is called <span className="text-white font-semibold">preflight</span>. It's one part of the Legenddary SparkPrep A.P.P.S., which also fixes what it finds.</li>
             </ul>
             <a href="/guides/what-is-preflight-first-time-authors/" className="inline-flex items-center gap-2 mt-8 text-[#D8D8D8] hover:text-white font-mono-spec text-xs tracking-widest uppercase">New here? Start with this guide <ArrowRight className="w-4 h-4" /></a>
           </div>
@@ -343,14 +343,14 @@ export default function Landing() {
       {/* Feature Bento */}
       <section className="border-t border-neutral-900">
         <div className="max-w-7xl mx-auto px-6 py-24">
-          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">[ What SparkPrep Checks For You ]</span>
+          <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">[ What Legenddary SparkPrep Checks For You ]</span>
           <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3 max-w-3xl">Every reason books get<br />sent back, <span className="text-[#D8D8D8]">checked</span>.</h2>
 
           <div className="grid md:grid-cols-12 gap-4 mt-14">
             {[
-              { icon: Ruler, title: "Sharp Pictures", desc: "Printing needs 300 DPI (dots per inch). SparkPrep shows which pictures will print blurry, in green, yellow or red.", span: "md:col-span-5", accent: true, link: ["/image-dpi-checker/", "Check a picture free"] },
-              { icon: Palette, title: "Print-Safe Colors", desc: "Screens make color with light (RGB). Printers use ink (CMYK). SparkPrep switches your colors over in one click.", span: "md:col-span-4" },
-              { icon: Layers, title: "No Print Surprises", desc: "See-through effects and stacked layers can print wrong. SparkPrep merges them into one flat picture for you.", span: "md:col-span-3" },
+              { icon: Ruler, title: "Sharp Pictures", desc: "Printing needs 300 DPI (dots per inch). Legenddary SparkPrep shows which pictures will print blurry, in green, yellow or red.", span: "md:col-span-5", accent: true, link: ["/image-dpi-checker/", "Check a picture free"] },
+              { icon: Palette, title: "Print-Safe Colors", desc: "Screens make color with light (RGB). Printers use ink (CMYK). Legenddary SparkPrep switches your colors over in one click.", span: "md:col-span-4" },
+              { icon: Layers, title: "No Print Surprises", desc: "See-through effects and stacked layers can print wrong. Legenddary SparkPrep merges them into one flat picture for you.", span: "md:col-span-3" },
               { icon: Zap, title: "The Right Spine Size", desc: "Type your page count. Get the exact spine width for your paper.", span: "md:col-span-4", link: ["/book-spine-width-calculator/", "Spine width calculator"] },
               { icon: FileCheck2, title: "A File Printers Accept", desc: "Your finished PDF has every font built in, sharp pictures, and the exact size and bleed (the extra edge printers trim off). It's saved the way printers ask for (PDF/X-1a).", span: "md:col-span-5", accent: true },
               { icon: CheckCircle2, title: "Built for 4 Printers", desc: "Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, each checked against its own rules.", span: "md:col-span-3" },
@@ -412,7 +412,7 @@ export default function Landing() {
             ))}
           </div>
           <p className="mt-8 text-neutral-200" data-testid="faq-cta">
-            Still not sure? <Link to="/audit" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">{freeAudit ? "Check your book free" : "Get a book audit"}</Link> and see what SparkPrep finds, or <a href="/automated-publishing-production-system/" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">read what an A.P.P.S. does</a>.
+            Still not sure? <Link to="/audit" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">{freeAudit ? "Check your book free" : "Get a book audit"}</Link> and see what Legenddary SparkPrep finds, or <a href="/automated-publishing-production-system/" className="text-[#F0F0F0] font-semibold underline underline-offset-4 hover:text-white">read what an A.P.P.S. does</a>.
           </p>
         </div>
       </section>
@@ -431,15 +431,15 @@ export default function Landing() {
           </h2>
           {freeAudit && pricing?.book ? (
             <p className="text-neutral-400 mt-6 max-w-xl mx-auto">
-              This holiday season your first audit is free. Upload your book, see every problem, then let SparkPrep fix it all and hand you
+              This holiday season your first audit is free. Upload your book, see every problem, then let Legenddary SparkPrep fix it all and hand you
               print-ready files for {money(pricing.book.price_cents)} a book. No subscription needed. No card to start.
             </p>
           ) : isBookModel(pricing) ? (
             <p className="text-neutral-400 mt-6 max-w-xl mx-auto">
-              Try SparkPrep free: create an account, upload your book, and watch SparkPrep run a real scan of your file.
-              Want to see exactly what it found? Unlock your complete audit for {auditPrice.trim()}. When SparkPrep fixes your book and hands you
+              Try Legenddary SparkPrep free: create an account, upload your book, and watch Legenddary SparkPrep run a real scan of your file.
+              Want to see exactly what it found? Unlock your complete audit for {auditPrice.trim()}. When Legenddary SparkPrep fixes your book and hands you
               print-ready files, that {auditPrice.trim()} is credited toward your {money(pricing.book.price_cents)} book.
-              No subscription. No credit card required to try SparkPrep.
+              No subscription. No credit card required to try Legenddary SparkPrep.
             </p>
           ) : (
             <p className="text-neutral-400 mt-6 max-w-xl mx-auto">Create a free account for unlimited previews & compliance checks in the Editor — upgrade anytime to export. No credit card to start.</p>
@@ -498,7 +498,7 @@ export default function Landing() {
           <a href="/free-book-formatting-guide/" className="hover:text-white">Free formatting guide</a>
           <a href="/free-manuscript-checklist/" className="hover:text-white">Free manuscript checklist</a>
           <a href="/free-indie-author-templates/" className="hover:text-white">Free author templates</a>
-          <a href="/about/" className="hover:text-white">About SparkPrep</a>
+          <a href="/about/" className="hover:text-white">About Legenddary SparkPrep</a>
           <a href="/author-file-manager/" className="hover:text-white">Author file manager</a>
           <a href="/partners/" className="hover:text-white">Partners</a>
           <a href="/privacy/" className="hover:text-white">Privacy</a>
@@ -514,7 +514,7 @@ export default function Landing() {
           Need help? <a href="/faq/" className="text-[#D8D8D8] underline hover:text-white">Questions &amp; help</a> · <a href="mailto:support@legenddary.com?subject=Help%20with%20SparkPrep" className="text-[#D8D8D8] underline hover:text-white" data-track="Footer: contact support">Contact support</a>
         </div>
         <div className="mb-2 text-[#D8D8D8]">Legenddary&apos;s SparkPrep · The Evolution of Self-Publishing · Power Without Complexity</div>
-        <div className="mb-2 normal-case tracking-normal text-neutral-500">SparkPrep is a <a href="https://www.legenddary.com/" className="text-neutral-300 underline hover:text-white">Legenddary</a> product.</div>
+        <div className="mb-2 normal-case tracking-normal text-neutral-500">Legenddary SparkPrep is a <a href="https://www.legenddary.com/" className="text-neutral-300 underline hover:text-white">Legenddary</a> product.</div>
         © <a href="https://www.legenddary.com/" className="hover:text-white">Legenddary</a> — Publish · Automate · Elevate · We Build. You Legenddary.
       </footer>
     </div>

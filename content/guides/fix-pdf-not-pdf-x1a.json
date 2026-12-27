@@ -23,7 +23,7 @@
     "Re-upload it to your printer and wait for the file review again. If it fails, you start over."
   ],
   "cta": {
-    "text": "No InDesign or Acrobat Pro? SparkPrep converts your file to CMYK, embeds the fonts, flattens it, and exports a real PDF/X-1a, in minutes.",
+    "text": "No InDesign or Acrobat Pro? Legenddary SparkPrep converts your file to CMYK, embeds the fonts, flattens it, and exports a real PDF/X-1a, in minutes.",
     "button": "Make my PDF/X-1a",
     "href": "/audit"
   },
@@ -34,7 +34,7 @@
     },
     {
       "q": "Can Word export PDF/X-1a?",
-      "a": "No. Word's PDF export isn't PDF/X-1a. You need a tool like Acrobat Pro, InDesign or SparkPrep to make one."
+      "a": "No. Word's PDF export isn't PDF/X-1a. You need a tool like Acrobat Pro, InDesign or Legenddary SparkPrep to make one."
     }
   ],
   "date": "2026-10-28",

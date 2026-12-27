@@ -38,7 +38,7 @@ PAGES = [
   ("How long does it take to self publish a book?", "Once your book is written and edited, you can be ready to upload in a day or two if your files pass the printer's checks. KDP says about 3 business days to go live. Rejections and fixes are what stretch it into weeks."),
   ("What is the easiest way to self publish a book?", "Upload to Amazon KDP, and check your cover and pages against KDP's rules before you upload so they don't get sent back. Legenddary's SparkPrep, an Automated Publishing Production System (A.P.P.S.), was built to make that part simple."),
  ],
- "cta": ("Check your book before you upload", "Upload your cover or pages. SparkPrep checks them against KDP and IngramSpark rules and explains every problem in plain English. Free through December 31, 2026. No sign-up.", "/audit", "Check my book for free"),
+ "cta": ("Check your book before you upload", "Upload your cover or pages. Legenddary SparkPrep checks them against KDP and IngramSpark rules and explains every problem in plain English. Free through December 31, 2026. No sign-up.", "/audit", "Check my book for free"),
 },
 {
  "slug": "book-formatting",
@@ -60,13 +60,13 @@ PAGES = [
  ],
  "faq": [
   ("How much does book formatting cost?", "Reedsy reports an average of about $800 for professional interior formatting. Doing it yourself is free. Legenddary's SparkPrep's audit is free through December 31, 2026, and full checks and fixes cost $74.99 per book, or $49.99 per book with the $9.99/month membership."),
-  ("Can I format my book for free?", "Yes, with Word, Google Docs, Amazon's free Kindle Create or SparkPrep's free Interior Studio. The hard part is knowing if it will pass the printer's checks, which is what a free audit tells you."),
+  ("Can I format my book for free?", "Yes, with Word, Google Docs, Amazon's free Kindle Create or Legenddary SparkPrep's free Interior Studio. The hard part is knowing if it will pass the printer's checks, which is what a free audit tells you."),
   ("Do I need a book formatter?", "Not always. A mostly-text book can often be formatted yourself and then checked. If you want it handled for you, hire a formatter, or let Legenddary SparkPrep format, check and fix your files in minutes."),
   ("What is the difference between book formatting and typesetting?", "Typesetting is the look of your pages: fonts, spacing and line breaks. Book formatting is the whole setup a printer needs, which includes typesetting plus trim size, margins, embedded fonts, picture resolution, and a cover with the right spine and bleed."),
   ("How long does book formatting take?", "With a freelancer it often takes a few weeks, from booking to back-and-forth changes. Doing it yourself takes as long as it takes to learn the printer's rules. Legenddary SparkPrep checks and fixes your files in minutes."),
   ("Does book formatting work the same for KDP and IngramSpark?", "Mostly, but not exactly. IngramSpark asks for a 0.5 inch safety margin, a 240% ink limit and PDF/X-1a files, and its spine width differs from KDP's. Check each file against each printer's own rules."),
  ],
- "cta": ("See if your formatting will pass", "Upload your pages or cover and SparkPrep checks them against KDP and IngramSpark rules, then shows you exactly what to fix. Free through December 31, 2026. No sign-up.", "/audit", "Check my formatting for free"),
+ "cta": ("See if your formatting will pass", "Upload your pages or cover and Legenddary SparkPrep checks them against KDP and IngramSpark rules, then shows you exactly what to fix. Free through December 31, 2026. No sign-up.", "/audit", "Check my formatting for free"),
 },
 ]
 
@@ -120,7 +120,7 @@ def build(p):
 <body>
 <header class="site">
   <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="{e(BRAND)} logo" width="60" height="56"></a>
-  <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
+  <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>
   <div class="eyebrow">{e(p["eyebrow"])}</div>
@@ -156,7 +156,7 @@ def build(p):
     <li><a href="/book-spine-width-calculator/">Book spine width calculator</a></li>
     <li><a href="/guides/">Fix guides for KDP and IngramSpark rejections</a></li>
   </ul>
-  <p class="note">{e(BRAND)}: the evolution of self-publishing. Power without complexity. SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
+  <p class="note">{e(BRAND)}: the evolution of self-publishing. Power without complexity. Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
 </main>
 <footer class="site">© {e(BRAND)}, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
 </body>

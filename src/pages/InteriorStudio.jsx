@@ -126,7 +126,7 @@ function SizePanel({ lists, specs, setSpecs, linkedBook, books, onLinkBook }) {
     <div className="space-y-3">
       {books && books.length > 0 && (
         <div className="p-3 bg-[#FFF8EF] border border-[#F3D9B8]">
-          <Lbl>Already have a book in SparkPrep?</Lbl>
+          <Lbl>Already have a book in Legenddary SparkPrep?</Lbl>
           <select value={linkedBook?.id || ""} onChange={(e) => { const b = books.find((x) => x.id === e.target.value); if (b) onLinkBook(b); }} className="w-full h-9 px-2 border border-neutral-300 bg-white text-sm" data-testid="interior-link-book">
             <option value="">Use my book's size and printer</option>
             {books.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
@@ -241,7 +241,7 @@ export default function InteriorStudio() {
         const { data } = await api.post("/interior/preview", buildBody(), { timeout: 120000 });
         if (id === reqId.current) { setPreview(data); setPreviewError(null); }
       } catch (e) {
-        if (id === reqId.current) setPreviewError(fmtErr(e.response?.data?.detail) || "Couldn't reach SparkPrep to lay out the pages. Your writing is safe here; it will try again when you type.");
+        if (id === reqId.current) setPreviewError(fmtErr(e.response?.data?.detail) || "Couldn't reach Legenddary SparkPrep to lay out the pages. Your writing is safe here; it will try again when you type.");
       } finally {
         if (id === reqId.current) setPreviewBusy(false);
       }
@@ -346,7 +346,7 @@ export default function InteriorStudio() {
       `}</style>
 
       <header className="h-14 shrink-0 flex items-center gap-2 px-3 sm:px-4 bg-[#0D0D0D] text-white border-b border-neutral-800">
-        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to SparkPrep"><SparkPrepLogo height={52} /></Link>
+        <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 mr-1" title="Back to Legenddary SparkPrep"><SparkPrepLogo height={52} /></Link>
         <div className="mr-auto min-w-0">
           <div className="font-display font-black text-base leading-none tracking-tight">Interior Studio</div>
           <div className="font-mono-spec text-[9px] tracking-widest uppercase text-neutral-500 truncate">

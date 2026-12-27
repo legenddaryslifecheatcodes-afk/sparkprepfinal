@@ -109,7 +109,7 @@ export async function loadGeometry(specs) {
     g = { ...data, offline: false };
   } catch {
     if (specs.binding !== "paperback") {
-      throw new Error("SparkPrep's spine calculator couldn't be reached, and hardcover sizes can't be guessed. Try again in a moment.");
+      throw new Error("Legenddary SparkPrep's spine calculator couldn't be reached, and hardcover sizes can't be guessed. Try again in a moment.");
     }
     g = localPaperbackGeometry(specs, lists);
   }

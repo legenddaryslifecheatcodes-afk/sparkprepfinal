@@ -45,7 +45,7 @@ export default function HomePriceBlock({ pricing }) {
     "Cover design (Cover Studio + AI cover help)",
     "Writing and editing help (spelling, grammar, wording)",
     "A PDF report of every problem found and every repair made",
-    "SparkPrep Certified stamp when your files pass every check",
+    "Legenddary SparkPrep Certified stamp when your files pass every check",
     `Print-ready files for KDP, IngramSpark, Barnes & Noble and Lulu${days ? `, with ${days} days of unlimited downloads` : ""}`,
   ];
 
@@ -60,7 +60,7 @@ export default function HomePriceBlock({ pricing }) {
         <p className="mt-6 text-lg text-neutral-300 max-w-3xl leading-relaxed">
           Hiring freelancers for a cover and inside pages costs about <span className="text-white font-semibold">$1,730</span> on average
           (<a href={REEDSY} target="_blank" rel="nofollow noopener noreferrer" className="underline decoration-neutral-600 hover:text-white">Reedsy's figures</a>), and it often takes weeks.
-          SparkPrep checks and fixes both, for one price per book.
+          Legenddary SparkPrep checks and fixes both, for one price per book.
         </p>
 
         <div className="mt-10 grid md:grid-cols-2 gap-4">

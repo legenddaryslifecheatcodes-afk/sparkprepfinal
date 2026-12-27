@@ -63,7 +63,7 @@ export function TroubleList({ trouble, background, days }) {
   const count = (k) => trouble.filter((g) => g.plain.whose === k).reduce((n, g) => n + g.count, 0);
   const list = all ? trouble : trouble.filter((g) => g.plain.whose !== "normal");
   const hidden = trouble.length - list.length;
-  const text = () => [`SparkPrep trouble list, last ${days} day(s)`, ...trouble.map(troubleText),
+  const text = () => [`Legenddary SparkPrep trouble list, last ${days} day(s)`, ...trouble.map(troubleText),
     ...(background.length ? ["Behind the scenes:"] : []),
     ...background.map((f) => `- ${f.plain?.title} (${f.stage} ${f.error_type}: ${f.message}) ${f.timestamp} ${f.request_id}`)].join("\n");
   if (!trouble.length && !background.length) return <p className="text-sm text-emerald-400 mt-3">No trouble in this time. Nothing to do.</p>;
@@ -104,7 +104,7 @@ export function TroubleList({ trouble, background, days }) {
           Show the {hidden} kind{hidden === 1 ? "" : "s"} where nothing is broken
         </button>
       )}
-      {!list.length && <p className="text-sm text-emerald-400 mt-2">None of it was SparkPrep breaking.</p>}
+      {!list.length && <p className="text-sm text-emerald-400 mt-2">None of it was Legenddary SparkPrep breaking.</p>}
       {background.length > 0 && (
         <div className="mt-6" data-testid="background-failures">
           <h3 className="font-semibold text-white">Behind the scenes</h3>
@@ -152,21 +152,21 @@ export function UnsolvedCases() {
 
   return (
     <div className="mt-12" data-testid="unsolved-cases">
-      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Goal: nothing SparkPrep can't fix ]</span>
+      <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#D8D8D8]">[ Goal: nothing Legenddary SparkPrep can't fix ]</span>
       <h2 className="font-display font-black text-2xl tracking-tight mt-1">Unsolved cases</h2>
       <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
-        Every time SparkPrep got stuck on a book. You see what was wrong, why SparkPrep couldn't fix it, and what would solve it.
+        Every time Legenddary SparkPrep got stuck on a book. You see what was wrong, why Legenddary SparkPrep couldn't fix it, and what would solve it.
         The authors' files are never kept here.
       </p>
       {cases === null ? (
         <div className="mt-4 text-xs text-neutral-500">Loading…</div>
       ) : cases.length === 0 ? (
-        <div className="mt-4 text-sm text-emerald-400">Nothing open. SparkPrep fixed everything it has seen.</div>
+        <div className="mt-4 text-sm text-emerald-400">Nothing open. Legenddary SparkPrep fixed everything it has seen.</div>
       ) : (
         <>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <span className="text-sm text-white font-semibold">{cases.length} case{cases.length === 1 ? "" : "s"} open</span>
-            <CopyButton text={() => [`SparkPrep unsolved cases (${cases.length})`, ...cases.map(caseText)].join("\n")} testid="copy-cases" />
+            <CopyButton text={() => [`Legenddary SparkPrep unsolved cases (${cases.length})`, ...cases.map(caseText)].join("\n")} testid="copy-cases" />
           </div>
           <div className="mt-4 space-y-3">
             {cases.map((c) => (
@@ -179,7 +179,7 @@ export function UnsolvedCases() {
                     <li key={i} className="border-l-2 border-neutral-600 pl-3 text-sm text-neutral-200 space-y-1">
                       <div className="font-semibold text-white">{c.plain.problems.length > 1 ? `${i + 1}. ` : ""}{p.what}</div>
                       {p.matters && <div><b className="text-white">Why it matters:</b> {p.matters}</div>}
-                      {p.stuck && <div><b className="text-white">Why SparkPrep got stuck:</b> {p.stuck}</div>}
+                      {p.stuck && <div><b className="text-white">Why Legenddary SparkPrep got stuck:</b> {p.stuck}</div>}
                       <div><b className="text-white">What solves it:</b> {p.todo}</div>
                     </li>
                   ))}

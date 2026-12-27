@@ -63,7 +63,7 @@ export default function AdminEmail() {
                 data-testid="email-from" />
             </div>
             <p className="text-xs text-neutral-500">
-              Keep the address on your own domain, for example SparkPrep &lt;support@legenddary.com&gt;.
+              Keep the address on your own domain, for example Legenddary SparkPrep &lt;support@legenddary.com&gt;.
               The domain must be verified in Resend first.
             </p>
             <button type="submit" disabled={busy}

@@ -26,7 +26,7 @@ function Bolt({ mood = "idle", size = 28 }) {
   return (
     <img
       src="/brand/sparkprep-mascot.png"
-      alt="SparkPrep Assistant"
+      alt="Legenddary SparkPrep Assistant"
       width={size}
       height={size}
       className={`sp-bolt sp-bolt-${mood}`}
@@ -39,7 +39,7 @@ function Bolt({ mood = "idle", size = 28 }) {
 // one, so "no message yet" always reads as "still thinking", never as "stuck".
 function TypingDots() {
   return (
-    <span className="sp-typing" aria-label="SparkPrep Assistant is thinking">
+    <span className="sp-typing" aria-label="Legenddary SparkPrep Assistant is thinking">
       <span /><span /><span />
     </span>
   );
@@ -101,7 +101,7 @@ function AssistantPanel({ onClose }) {
       <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800">
         <span className="flex items-center gap-2 font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">
           <Bolt mood={busy ? "thinking" : "idle"} size={20} />
-          SparkPrep Assistant
+          Legenddary SparkPrep Assistant
         </span>
         <button onClick={onClose} className="text-neutral-400 hover:text-white text-lg leading-none" aria-label="Close">
           &times;
@@ -173,7 +173,7 @@ function LaunchHint({ onDismiss }) {
       >
         &times;
       </button>
-      👋 Stuck on anything? I'm the SparkPrep Assistant — just tap my picture.
+      👋 Stuck on anything? I'm the Legenddary SparkPrep Assistant — just tap my picture.
       <div className="sp-hint-arrow" aria-hidden="true" />
     </div>
   );
@@ -219,7 +219,7 @@ export default function AssistantWidget() {
       <button
         onClick={() => { setOpen((o) => !o); if (showHint) dismissHint(); }}
         className={`fixed bottom-6 right-6 z-[70] btn-platinum w-14 h-14 rounded-full flex items-center justify-center shadow-2xl text-xl ${showHint && !open ? "sp-launcher-nudge" : ""}`}
-        aria-label="Open SparkPrep Assistant"
+        aria-label="Open Legenddary SparkPrep Assistant"
         data-testid="assistant-launcher"
       >
         {open ? "×" : <Bolt mood="idle" size={30} />}

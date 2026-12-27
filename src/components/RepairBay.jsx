@@ -226,7 +226,7 @@ export default function RepairBay({ projectId, slot, fileLabel = "your file", on
         {/* header */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-800">
           <div className="flex items-center gap-2 font-mono-spec text-[10px] tracking-[0.25em] uppercase text-neutral-400">
-            <ShieldCheck className="w-4 h-4 text-[#D8D8D8]" /> SparkPrep Repair Bay
+            <ShieldCheck className="w-4 h-4 text-[#D8D8D8]" /> Legenddary SparkPrep Repair Bay
             <span className="text-neutral-600 normal-case tracking-normal">· {fileLabel}</span>
           </div>
           {finished && <button onClick={onClose} className="text-neutral-400 hover:text-white text-xs font-mono-spec uppercase tracking-widest" data-testid="repair-close">Close ✕</button>}

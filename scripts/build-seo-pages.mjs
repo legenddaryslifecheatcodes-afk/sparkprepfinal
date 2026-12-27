@@ -36,7 +36,7 @@ const COPY = {
     slug: "thriller-book-covers", noun: "thriller and mystery", label: "Thriller & Mystery",
     intro: "Thriller and mystery readers decide fast. They look for dark backgrounds, one strong color, and a big, tight title they can read from across the room. Your cover has to say \"danger\" in under a second.",
     tips: ["Use a heavy, condensed title font in all caps.", "Keep to two or three colors: black or deep blue, plus one alarm color like red or gold.", "One image (a figure, a door, a road) beats a busy collage.", "Make the author name big if this is a series."],
-    faq: [["What colors work best on a thriller cover?", "Dark backgrounds with one bright accent, like black with red, or navy with gold. High contrast makes the title readable as a small thumbnail."], ["What font should I use for a thriller book cover?", "A bold, condensed sans-serif in capitals, like Bebas Neue or Oswald. Both are free and come with SparkPrep's Cover Studio."]],
+    faq: [["What colors work best on a thriller cover?", "Dark backgrounds with one bright accent, like black with red, or navy with gold. High contrast makes the title readable as a small thumbnail."], ["What font should I use for a thriller book cover?", "A bold, condensed sans-serif in capitals, like Bebas Neue or Oswald. Both are free and come with Legenddary SparkPrep's Cover Studio."]],
   },
   romance: {
     slug: "romance-book-covers", noun: "romance", phrase: "romance novel",
@@ -54,7 +54,7 @@ const COPY = {
     slug: "sci-fi-book-covers", noun: "science fiction",
     intro: "Sci-fi covers look clean, bright and futuristic. Glowing colors on dark space, or cool blues and whites, tell readers to expect technology, space or the future.",
     tips: ["Geometric fonts like Orbitron or Space Grotesk feel futuristic.", "Neon pinks and cyans on near-black feel like space or cyberpunk.", "Cool icy blues feel like hard sci-fi or near-future.", "Simple shapes and glows beat busy detail at thumbnail size."],
-    faq: [["What colors work for a sci-fi cover?", "Dark space backgrounds with neon accents, or clean icy blues and whites. Both read as science fiction at a glance."], ["Are these sci-fi templates free?", "The ones marked Free are free for everybody, and so are all the fonts and design tools in SparkPrep's Cover Studio. The ones marked Members come with SparkPrep membership."]],
+    faq: [["What colors work for a sci-fi cover?", "Dark space backgrounds with neon accents, or clean icy blues and whites. Both read as science fiction at a glance."], ["Are these sci-fi templates free?", "The ones marked Free are free for everybody, and so are all the fonts and design tools in Legenddary SparkPrep's Cover Studio. The ones marked Members come with Legenddary SparkPrep membership."]],
   },
   horror: {
     slug: "horror-book-covers", noun: "horror",
@@ -96,7 +96,7 @@ const COPY = {
     slug: "poetry-book-covers", noun: "poetry",
     intro: "Poetry covers are often quiet and beautiful. Soft colors, delicate type and lots of space let the title breathe, like a good poem.",
     tips: ["Delicate serif or script fonts suit poetry.", "Soft, muted colors feel thoughtful.", "Minimal designs with one small image work beautifully.", "Short collection titles look great set large."],
-    faq: [["What should a poetry book cover look like?", "Usually simple and elegant, with soft colors and graceful type. It should match the feeling of your poems."], ["Are these poetry cover templates free?", "The ones marked Free are free for everybody. The ones marked Members come with SparkPrep membership. You can change anything on any of them."]],
+    faq: [["What should a poetry book cover look like?", "Usually simple and elegant, with soft colors and graceful type. It should match the feeling of your poems."], ["Are these poetry cover templates free?", "The ones marked Free are free for everybody. The ones marked Members come with Legenddary SparkPrep membership. You can change anything on any of them."]],
   },
   business: {
     slug: "business-book-covers", noun: "business",
@@ -173,11 +173,11 @@ ${ld({ "@context": "https://schema.org", "@graph": schema })}
 <body>
 <header class="site">
   <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
-  <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">SparkPrep</a></nav>
+  <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>
 ${body}
-  <p class="note">SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
+  <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
 </main>
 <footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/templates/">Templates</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
 </body>
@@ -196,7 +196,7 @@ const inGenre = (g) => DESIGNS.filter((d) => d.genres.includes(g));
 const genreCount = (g) => inGenre(g).length;
 const freeCount = (g) => inGenre(g).filter((d) => d.tier === "free").length;
 // "12 designs: 5 free for everybody, 7 for members" (says it straight, so nobody opens the page expecting them all free)
-const split = (n, free) => `${free} free for everybody${n > free ? ` and ${n - free} more for SparkPrep members` : ""}`;
+const split = (n, free) => `${free} free for everybody${n > free ? ` and ${n - free} more for Legenddary SparkPrep members` : ""}`;
 const genreUrl = (g) => `/templates/${COPY[g].slug}/`;
 const realGenres = GENRES.filter(([k]) => k !== "all" && COPY[k] && genreCount(k) > 0);
 
@@ -205,8 +205,8 @@ const STUDIO_FACTS = `<ul>
     <li>Works for Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu.</li>
     <li>Text stays inside the safe area, nothing sits in the barcode box, and spine text stays on the spine.</li>
     <li>${FONT_COUNT ? `${FONT_COUNT} free fonts` : "Hundreds of free fonts"}, your own photos, and an optional AI cover designer.</li>
-    <li>Designing is free. A free preview download is included. The full-size print-ready file comes with a SparkPrep book.</li>
-    <li>${FREE} designs are free for everybody. SparkPrep members get ${TOTAL - FREE} more.</li>
+    <li>Designing is free. A free preview download is included. The full-size print-ready file comes with a Legenddary SparkPrep book.</li>
+    <li>${FREE} designs are free for everybody. Legenddary SparkPrep members get ${TOTAL - FREE} more.</li>
   </ul>`;
 
 function genrePage(g, label) {
@@ -223,18 +223,18 @@ function genrePage(g, label) {
   const others = realGenres.filter(([k]) => k !== g).map(([k, l]) => `<a href="${genreUrl(k)}">${esc(COPY[k].label || l)}</a>`).join("");
   const schema = [
     { "@type": "CollectionPage", name: `Free ${nice} book cover templates`, url: `${SITE}${path}`, description, numberOfItems: n,
-      isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary's SparkPrep", alternateName: "SparkPrep", url: `${SITE}/` } },
-    crumbs([["SparkPrep", `${SITE}/`], ["Cover templates", `${SITE}/templates/`], [`${nice} covers`, `${SITE}${path}`]]),
+      isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary's SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/` } },
+    crumbs([["Legenddary SparkPrep", `${SITE}/`], ["Cover templates", `${SITE}/templates/`], [`${nice} covers`, `${SITE}${path}`]]),
     faqLd(faq),
   ];
   const body = `  <div class="eyebrow"><a href="/templates/" style="color:inherit">Cover templates</a> · ${esc(nice)}</div>
   <h1>Free ${esc(nice)} Book Cover Templates</h1>
-  <p class="lead">${n} ${esc(c.noun)} book cover templates, ready for print: ${split(n, free)}. Browse the ${esc(c.phrase || c.noun)} cover layout examples below, pick one, type your title, and SparkPrep sizes the whole cover (front, spine and back) to your book.</p>
-  <div class="card" id="what"><p style="margin:0"><strong>What is a ${esc(c.noun)} book cover template?</strong> It's a ready-made ${esc(c.noun)} cover design with the fonts, colors and layout already set. You type your title and author name, add a picture if you want, and SparkPrep sizes the front, spine and back to your book's trim size and page count, so it's ready to print on KDP or IngramSpark.</p></div>
+  <p class="lead">${n} ${esc(c.noun)} book cover templates, ready for print: ${split(n, free)}. Browse the ${esc(c.phrase || c.noun)} cover layout examples below, pick one, type your title, and Legenddary SparkPrep sizes the whole cover (front, spine and back) to your book.</p>
+  <div class="card" id="what"><p style="margin:0"><strong>What is a ${esc(c.noun)} book cover template?</strong> It's a ready-made ${esc(c.noun)} cover design with the fonts, colors and layout already set. You type your title and author name, add a picture if you want, and Legenddary SparkPrep sizes the front, spine and back to your book's trim size and page count, so it's ready to print on KDP or IngramSpark.</p></div>
   <a class="btn" href="/cover-studio?genre=${g}">Open the ${esc(nice)} templates</a>
 
   <h2>${esc((c.phrase || c.noun).charAt(0).toUpperCase() + (c.phrase || c.noun).slice(1))} cover layout examples</h2>
-  <p class="note">Shown with a sample title. In Cover Studio every template shows your own title and author name. &quot;Free&quot; designs are for everybody. &quot;Members&quot; designs come with <a href="/pricing">SparkPrep membership</a>.</p>
+  <p class="note">Shown with a sample title. In Cover Studio every template shows your own title and author name. &quot;Free&quot; designs are for everybody. &quot;Members&quot; designs come with <a href="/pricing">Legenddary SparkPrep membership</a>.</p>
   <div class="mocks">
     ${shown.join("\n    ")}
   </div>
@@ -255,7 +255,7 @@ ${designs.map((d) => `    <tr><td>${esc(d.name)}</td><td>${esc(d.title)}</td><td
 
   <section class="cta">
     <h2>Make your ${esc(c.noun)} cover now</h2>
-    <p>Open Cover Studio with the ${esc(nice)} templates ready. Enter your trim size and page count, pick a template, and change anything you like. When your book is ready, SparkPrep, the A.P.P.S. behind Cover Studio, checks the cover and inside pages against your printer's rules.</p>
+    <p>Open Cover Studio with the ${esc(nice)} templates ready. Enter your trim size and page count, pick a template, and change anything you like. When your book is ready, Legenddary SparkPrep, the A.P.P.S. behind Cover Studio, checks the cover and inside pages against your printer's rules.</p>
     <a class="btn" href="/cover-studio?genre=${g}">Design my cover free</a>
     <a class="btn ghost" href="/book-spine-width-calculator/">Check my spine width</a>
   </section>
@@ -283,7 +283,7 @@ function templatesHub() {
   const title = "Free Book Cover Templates for KDP & IngramSpark";
   const description = `${TOTAL} book cover templates in ${realGenres.length} genres, ${FREE} of them free, sized for your exact book: front, spine and back. For Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu.`;
   const faq = [
-    ["Are SparkPrep's book cover templates really free?", `${FREE} of them are free for everybody, and so is every font and design tool in Cover Studio. SparkPrep members get ${TOTAL - FREE} more designs. A free preview download is included; the full-size print-ready file comes with a SparkPrep book.`],
+    ["Are Legenddary SparkPrep's book cover templates really free?", `${FREE} of them are free for everybody, and so is every font and design tool in Cover Studio. Legenddary SparkPrep members get ${TOTAL - FREE} more designs. A free preview download is included; the full-size print-ready file comes with a Legenddary SparkPrep book.`],
     ["Do the templates work for KDP and IngramSpark?", "Yes. Each template is built on your book's real cover size for Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu, so the spine and bleed are right."],
     ["Can I change the fonts and colors?", "Yes. Click any word or shape to change it, swap fonts, add your own photo, or start from a blank cover."],
   ];
@@ -297,12 +297,12 @@ function templatesHub() {
   const schema = [
     { "@type": "CollectionPage", name: "Free book cover templates", url: `${SITE}${path}`, description, numberOfItems: TOTAL },
     { "@type": "ItemList", itemListElement: realGenres.map(([k, l], i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${genreUrl(k)}`, name: `${COPY[k].label || l} book cover templates` })) },
-    crumbs([["SparkPrep", `${SITE}/`], ["Cover templates", `${SITE}${path}`]]),
+    crumbs([["Legenddary SparkPrep", `${SITE}/`], ["Cover templates", `${SITE}${path}`]]),
     faqLd(faq),
   ];
   const body = `  <div class="eyebrow">Free cover templates</div>
   <h1>Free Book Cover Templates</h1>
-  <p class="lead">${TOTAL} real cover designs: ${split(TOTAL, FREE)}. Pick your genre, pick a template, type your title. SparkPrep's Cover Studio sizes the whole cover (front, spine and back) to your exact book, ready for KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
+  <p class="lead">${TOTAL} real cover designs: ${split(TOTAL, FREE)}. Pick your genre, pick a template, type your title. Legenddary SparkPrep's Cover Studio sizes the whole cover (front, spine and back) to your exact book, ready for KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
   <a class="btn" href="/cover-studio">Open Cover Studio</a>
 
 ${cards}
@@ -312,7 +312,7 @@ ${cards}
 
   <section class="cta">
     <h2>Already have a cover?</h2>
-    <p>SparkPrep is an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.): it checks your cover and inside pages against your printer's own rules (size, bleed, spine, fonts, image quality and ink), explains any problem in plain English and fixes it.</p>
+    <p>Legenddary SparkPrep is an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.): it checks your cover and inside pages against your printer's own rules (size, bleed, spine, fonts, image quality and ink), explains any problem in plain English and fixes it.</p>
     <a class="btn" href="/audit">Check my book files</a>
   </section>
 
@@ -346,24 +346,24 @@ function formattingGuide() {
     ["Check it before you upload", "Printers check page size, margins, fonts, image resolution and ink. A rejection costs you days. Run your files through a preflight check first, so you fix problems once instead of waiting on the printer again and again."],
   ];
   const faq = [
-    ["How do I format a book for KDP for free?", "Set your trim size and mirror margins in Word, use one readable serif font, start chapters with page breaks, add page numbers with section breaks, and save a PDF with fonts embedded. SparkPrep's Interior Studio does this layout for you, free."],
+    ["How do I format a book for KDP for free?", "Set your trim size and mirror margins in Word, use one readable serif font, start chapters with page breaks, add page numbers with section breaks, and save a PDF with fonts embedded. Legenddary SparkPrep's Interior Studio does this layout for you, free."],
     ["What font size should a printed book use?", "Most printed books use 10.5 to 12 point serif type. 11 point is a safe middle for a 6 by 9 inch book."],
-    ["Do I need special software to format a book?", "No. Word can do it with the steps above. SparkPrep's free Interior Studio lets you import a Word file and see real printed pages as you go."],
+    ["Do I need special software to format a book?", "No. Word can do it with the steps above. Legenddary SparkPrep's free Interior Studio lets you import a Word file and see real printed pages as you go."],
   ];
   const schema = [
     { "@type": "HowTo", name: "How to format a book for print (KDP and IngramSpark)", description, totalTime: "PT3H",
       step: steps.map(([n, t], i) => ({ "@type": "HowToStep", position: i + 1, name: n, text: t.replace(/<[^>]+>/g, "") })) },
-    crumbs([["SparkPrep", `${SITE}/`], ["Free book formatting guide", `${SITE}${path}`]]),
+    crumbs([["Legenddary SparkPrep", `${SITE}/`], ["Free book formatting guide", `${SITE}${path}`]]),
     faqLd(faq),
   ];
   const body = `  <div class="eyebrow">Free guide · Print book formatting</div>
   <h1>Free Book Formatting Guide: Get Your Book Ready to Print</h1>
   <p class="lead">Formatting turns your manuscript into real book pages: the right size, margins, fonts and page numbers, saved as a PDF your printer accepts. Here's how to do it yourself, step by step, for free.</p>
-  <div class="card"><p style="margin:0"><strong>Short on time?</strong> SparkPrep's free <a href="/interior-studio">Interior Studio</a> imports your Word file and lays out real printed pages for you, with margins set to your printer's own rules.</p></div>
+  <div class="card"><p style="margin:0"><strong>Short on time?</strong> Legenddary SparkPrep's free <a href="/interior-studio">Interior Studio</a> imports your Word file and lays out real printed pages for you, with margins set to your printer's own rules.</p></div>
 
 ${steps.map(([n, t], i) => `  <h2>Step ${i + 1}: ${esc(n)}</h2>\n  <p>${t}</p>`).join("\n\n")}
 
-  <div class="card"><p style="margin:0">You can do every step above by hand in Word. Or import your manuscript into SparkPrep, and let it lay out the pages and check them against your printer's rules in minutes. <a href="/interior-studio">Try it free</a>.</p></div>
+  <div class="card"><p style="margin:0">You can do every step above by hand in Word. Or import your manuscript into Legenddary SparkPrep, and let it lay out the pages and check them against your printer's rules in minutes. <a href="/interior-studio">Try it free</a>.</p></div>
 
   <h2>The formatting mistakes printers reject most</h2>
   <ul>
@@ -376,7 +376,7 @@ ${steps.map(([n, t], i) => `  <h2>Step ${i + 1}: ${esc(n)}</h2>\n  <p>${t}</p>`)
 
   <section class="cta">
     <h2>Formatted? Check it before the printer does.</h2>
-    <p>SparkPrep checks your interior and cover against Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu rules, explains every problem in plain English, and fixes what it can for you. That is what an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.) does. It was built by an author whose own book was rejected 18 times.</p>
+    <p>Legenddary SparkPrep checks your interior and cover against Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu rules, explains every problem in plain English, and fixes what it can for you. That is what an <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.) does. It was built by an author whose own book was rejected 18 times.</p>
     <a class="btn" href="/audit">Check my book files</a>
     <a class="btn ghost" href="/free-manuscript-checklist/">Get the free checklist</a>
   </section>
@@ -441,14 +441,14 @@ function checklist() {
   let id = 0;
   const faq = [
     ["What should I check before self-publishing my manuscript?", "Spelling and grammar, consistent names, front matter, page size and margins, embedded fonts, 300 DPI pictures, a cover sized from your final page count, and a matching ISBN. This free checklist covers all of it."],
-    ["Is there a free grammar checker for my book?", "SparkPrep's free Interior Studio has a built-in spell check with red underlines. Its AI grammar and wording help comes with a SparkPrep book."],
+    ["Is there a free grammar checker for my book?", "Legenddary SparkPrep's free Interior Studio has a built-in spell check with red underlines. Its AI grammar and wording help comes with a Legenddary SparkPrep book."],
     ["How do I get my manuscript ready for KDP?", "Proofread it, set the page size to your trim size, meet KDP's minimum margins for your page count, make every picture 300 DPI, embed all fonts in the PDF, and size your cover from the final page count. Then order a proof copy."],
     ["Can I print this checklist?", "Yes. Use the Print button on this page; your ticks are saved in your browser so you can come back."],
   ];
   const schema = [
     { "@type": "HowTo", name: "Manuscript checklist before self-publishing", description,
       step: groups.map(([n, items], i) => ({ "@type": "HowToStep", position: i + 1, name: n, text: items.join(" ") })) },
-    crumbs([["SparkPrep", `${SITE}/`], ["Free manuscript checklist", `${SITE}${path}`]]),
+    crumbs([["Legenddary SparkPrep", `${SITE}/`], ["Free manuscript checklist", `${SITE}${path}`]]),
     faqLd(faq),
   ];
   const body = `  <div class="eyebrow">Free checklist · Printable</div>
@@ -465,11 +465,11 @@ ${items.map((t) => { id += 1; return `      <li><input type="checkbox" id="c${id
     </ul>
   </section>`).join("\n")}
 
-  <div class="card no-print"><p style="margin:0">You can work through this list by hand. Or upload your files to SparkPrep and it checks the interior and cover items for you against your printer's own rules, in minutes. <a href="/audit">Check my files</a>.</p></div>
+  <div class="card no-print"><p style="margin:0">You can work through this list by hand. Or upload your files to Legenddary SparkPrep and it checks the interior and cover items for you against your printer's own rules, in minutes. <a href="/audit">Check my files</a>.</p></div>
 
   <section class="cta">
-    <h2>Let SparkPrep check the print side for you</h2>
-    <p>The interior and cover checks above are exactly what SparkPrep tests: page size, margins, bleed, spine, safe area, fonts, image resolution, color and ink. It explains every problem in plain English and fixes what it can.</p>
+    <h2>Let Legenddary SparkPrep check the print side for you</h2>
+    <p>The interior and cover checks above are exactly what Legenddary SparkPrep tests: page size, margins, bleed, spine, safe area, fonts, image resolution, color and ink. It explains every problem in plain English and fixes what it can.</p>
     <a class="btn" href="/audit">Check my book files</a>
     <a class="btn ghost" href="/interior-studio">Free spell check in Interior Studio</a>
   </section>
@@ -514,14 +514,14 @@ function authorTemplates() {
     ["Free calculators", "Spine width, cover size, margins and bleed, image DPI, and word count to page count.", "/tools/", "See all free tools"],
   ];
   const faq = [
-    ["Where can I get free book templates for KDP?", "SparkPrep has free cover templates sized for KDP, a printable KDP cover template generator, and a free interior layout tool. All are free to use."],
-    ["Are these templates really free?", "Yes. Designing with the templates, fonts and tools is free. A free preview download is included; the print-ready files come with a SparkPrep book."],
+    ["Where can I get free book templates for KDP?", "Legenddary SparkPrep has free cover templates sized for KDP, a printable KDP cover template generator, and a free interior layout tool. All are free to use."],
+    ["Are these templates really free?", "Yes. Designing with the templates, fonts and tools is free. A free preview download is included; the print-ready files come with a Legenddary SparkPrep book."],
     ["Do the templates work for IngramSpark too?", "Yes. Cover Studio and Interior Studio work for Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, using each printer's own numbers."],
   ];
   const schema = [
     { "@type": "CollectionPage", name: "Free indie author templates", url: `${SITE}${path}`, description },
     { "@type": "ItemList", itemListElement: items.map(([n, , h], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: `${SITE}${h}` })) },
-    crumbs([["SparkPrep", `${SITE}/`], ["Free indie author templates", `${SITE}${path}`]]),
+    crumbs([["Legenddary SparkPrep", `${SITE}/`], ["Free indie author templates", `${SITE}${path}`]]),
     faqLd(faq),
   ];
   const body = `  <div class="eyebrow">Free for indie authors</div>
@@ -536,7 +536,7 @@ ${items.map(([n, d, h, b]) => `  <div class="card"><h2 style="margin-top:0"><a h
 
   <section class="cta">
     <h2>Templates done? Make sure the printer says yes.</h2>
-    <p>SparkPrep checks your cover and interior against Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu rules, explains every problem in plain English and fixes what it can, all in one <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.). Built by an author whose own book was rejected 18 times.</p>
+    <p>Legenddary SparkPrep checks your cover and interior against Amazon KDP, IngramSpark, Barnes &amp; Noble Press and Lulu rules, explains every problem in plain English and fixes what it can, all in one <a href="/automated-publishing-production-system/">Automated Publishing Production System</a> (A.P.P.S.). Built by an author whose own book was rejected 18 times.</p>
     <a class="btn" href="/audit">Check my book files</a>
   </section>
 

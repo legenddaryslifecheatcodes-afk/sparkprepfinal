@@ -57,7 +57,7 @@ function MemberDesign({ tpl, geo, words, onClose }) {
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-emerald-700">Members' design</div>
             <DialogTitle className="font-display font-black text-2xl">{tpl?.name}</DialogTitle>
             <DialogDescription className="text-sm text-neutral-700">
-              This cover is for SparkPrep members. Members get all {MEMBER_DESIGNS.length} of these designs, a lower price on every book, and their own book vault.
+              This cover is for Legenddary SparkPrep members. Members get all {MEMBER_DESIGNS.length} of these designs, a lower price on every book, and their own book vault.
             </DialogDescription>
             <Link to="/pricing" className="block text-center py-3 btn-gold font-mono-spec text-xs tracking-widest uppercase btn-industrial" data-testid="studio-join" data-next-step="Join to use this cover">
               {price ? `Join for ${money(price)} a month` : "See membership"}

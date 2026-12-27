@@ -135,7 +135,7 @@ function TeamPanel({ tier }) {
         <div className="mt-6 pt-6 border-t border-white/10">
           <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-400">White-label branding</div>
           {tier !== "studio" ? (
-            <p className="text-sm mt-2 text-neutral-400">White-label branding (replaces "SparkPrep" in exported PDFs and audit reports) is a Studio plan feature.</p>
+            <p className="text-sm mt-2 text-neutral-400">White-label branding (replaces "Legenddary SparkPrep" in exported PDFs and audit reports) is a Studio plan feature.</p>
           ) : (
             <div className="flex gap-2 mt-2">
               <Input value={brandName} onChange={(e) => setBrandName(e.target.value)} placeholder="Your imprint or studio name" data-testid="team-brand-input" />

@@ -184,7 +184,7 @@ export default function FoundersWall() {
             {!me?.number && offer?.left > 0 && (
               <div className="mt-7">
                 <Link to="/pricing" className="btn-spark inline-block px-8 py-4 font-semibold rounded" data-testid="wall-join">Get your name on the wall</Link>
-                <p className="mt-3 text-sm text-neutral-200" style={{ textShadow: "0 1px 4px #000" }}>Founding members also get {offer.percent}% off everything on SparkPrep.<br />Stay {offer.stone_months} paid months and it's yours for life.</p>
+                <p className="mt-3 text-sm text-neutral-200" style={{ textShadow: "0 1px 4px #000" }}>Founding members also get {offer.percent}% off everything on Legenddary SparkPrep.<br />Stay {offer.stone_months} paid months and you're locked in to that discount on current and future Legenddary products for life.</p>
               </div>
             )}
             {failed && !wall && <p className="mt-6 text-sm">The names couldn't load. Please refresh the page.</p>}

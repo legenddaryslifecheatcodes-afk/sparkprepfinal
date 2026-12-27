@@ -59,7 +59,7 @@ function LockedResults({ summary, pricing, onUnlock, unlocking, hasInterior }) {
       </div>
       {n > 0 ? (
         <div className="border border-[#D8D8D8]/60 bg-[#D8D8D8]/10 p-4" data-testid="results-issues-found">
-          <div className="font-display font-bold text-white">SparkPrep found {n} issue{n === 1 ? "" : "s"} that may stop this file from being accepted.</div>
+          <div className="font-display font-bold text-white">Legenddary SparkPrep found {n} issue{n === 1 ? "" : "s"} that may stop this file from being accepted.</div>
           <p className="text-sm text-neutral-300 mt-1">See exactly what needs attention and where it occurs — in under a minute.</p>
           <button onClick={() => onUnlock("standard")} disabled={!!unlocking} className="mt-3 w-full btn-gold py-3 font-mono-spec text-xs tracking-widest uppercase btn-industrial disabled:opacity-50" data-testid="unlock-results-btn">
             {unlocking === "standard" ? "Opening secure checkout…" : `See My Results${auditPrice ? ` — ${auditPrice}` : ""}${hasInterior ? " · page 1" : ""}`}
@@ -79,12 +79,12 @@ function LockedResults({ summary, pricing, onUnlock, unlocking, hasInterior }) {
       ) : (
         <div className="border border-emerald-700/60 bg-emerald-950/30 p-4" data-testid="results-clean">
           <div className="font-display font-bold text-white flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> No compliance issues detected</div>
-          <p className="text-sm text-neutral-300 mt-1">Your file passed SparkPrep's checks. Thank you for trying SparkPrep!</p>
+          <p className="text-sm text-neutral-300 mt-1">Your file passed Legenddary SparkPrep's checks. Thank you for trying Legenddary SparkPrep!</p>
         </div>
       )}
       {hasInterior && (
         <p className="text-[11px] text-neutral-500 mt-2" data-testid="page-one-note">
-          For interiors, the scan and audit check page 1. Checking every page (up to 300) is included with a SparkPrep book.
+          For interiors, the scan and audit check page 1. Checking every page (up to 300) is included with a Legenddary SparkPrep book.
         </p>
       )}
     </div>
@@ -97,10 +97,10 @@ function FixItCta({ issues, pricing, onFix, auditId, onUpgrade }) {
   const auditPrice = pricing ? money(pricing.audit.price_cents) : "";
   return (
     <div className="border border-[#D8D8D8]/60 bg-[#D8D8D8]/10 p-4 mb-3" data-testid="fix-it-cta">
-      <div className="font-display font-bold text-white">SparkPrep can fix {issues === 1 ? "this issue" : "these issues"} for you right now.</div>
+      <div className="font-display font-bold text-white">Legenddary SparkPrep can fix {issues === 1 ? "this issue" : "these issues"} for you right now.</div>
       <p className="text-sm text-neutral-300 mt-1">No need to go anywhere else — Repair Bay fixes them and hands you print-ready files.{auditPrice ? ` Your ${auditPrice} audit is credited toward your book.` : ""}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button onClick={onFix} className="px-4 py-2 btn-gold font-mono-spec text-[10px] tracking-widest uppercase btn-industrial" data-testid="fix-it-cta-btn">Fix It With SparkPrep</button>
+        <button onClick={onFix} className="px-4 py-2 btn-gold font-mono-spec text-[10px] tracking-widest uppercase btn-industrial" data-testid="fix-it-cta-btn">Fix It With Legenddary SparkPrep</button>
         {auditId && (
           <a href={`/audit/${auditId}/report`} className="px-4 py-2 border border-neutral-600 text-neutral-200 hover:border-white font-mono-spec text-[10px] tracking-widest uppercase btn-industrial" data-testid="view-audit-report">
             View Your Full Audit Report
@@ -269,7 +269,7 @@ export default function Editor() {
   // Repairs are the product: without the book, point at the Start/Get-a-book bar instead.
   const needsBook = (what) => {
     if (project?.owns_product !== false) return false;
-    toast(`${what} is part of the SparkPrep book — that's where SparkPrep fixes everything for you.`);
+    toast(`${what} is part of the Legenddary SparkPrep book — that's where Legenddary SparkPrep fixes everything for you.`);
     setBookNudge((n) => n + 1);
     bookBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     return true;
@@ -428,7 +428,7 @@ export default function Editor() {
     guard();
     const onPop = () => {
       guard();
-      toast("SparkPrep is still working on your book — stay on this page until it finishes.", { duration: 6000 });
+      toast("Legenddary SparkPrep is still working on your book — stay on this page until it finishes.", { duration: 6000 });
     };
     const onBeforeUnload = (e) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("popstate", onPop);
@@ -576,7 +576,7 @@ export default function Editor() {
     const url = URL.createObjectURL(res.data);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${(project?.name || "SparkPrep book").replace(/[\\/:*?"<>|]/g, "")} - SparkPrep.${d.export_name.split(".").pop()}`;
+    a.download = `${(project?.name || "Legenddary SparkPrep book").replace(/[\\/:*?"<>|]/g, "")} - Legenddary SparkPrep.${d.export_name.split(".").pop()}`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -876,24 +876,24 @@ export default function Editor() {
       action: firstMissingSlot ? { label: "Choose my file", onClick: () => pickFile(firstMissingSlot) } : { label: "Go to upload", onClick: () => goTo("section-upload") } };
   } else if (currentStep === "fix") {
     if (project.results_locked) {
-      guideNow = { title: project.results_summary?.issues ? `SparkPrep found ${project.results_summary.issues} issue${project.results_summary.issues === 1 ? "" : "s"}` : "Your scan is ready",
-        detail: "Start your book (or get one) and SparkPrep fixes everything for you. Just want to see what was found? That's the $1.99 option just below.",
+      guideNow = { title: project.results_summary?.issues ? `Legenddary SparkPrep found ${project.results_summary.issues} issue${project.results_summary.issues === 1 ? "" : "s"}` : "Your scan is ready",
+        detail: "Start your book (or get one) and Legenddary SparkPrep fixes everything for you. Just want to see what was found? That's the $1.99 option just below.",
         action: { label: "Fix them with my book", onClick: () => { setBookNudge((n) => n + 1); bookBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); } } };
     } else if (project.owns_product === false) {
-      guideNow = { title: `${unlockedIssues} thing${unlockedIssues === 1 ? "" : "s"} to fix`, detail: "SparkPrep fixes these for you as part of your book — no other tools needed.",
+      guideNow = { title: `${unlockedIssues} thing${unlockedIssues === 1 ? "" : "s"} to fix`, detail: "Legenddary SparkPrep fixes these for you as part of your book — no other tools needed.",
         action: { label: "Get a book to fix them", onClick: () => needsBook("Fixing") } };
     } else if (coverFixable.length) {
-      guideNow = { title: "Fix your cover", detail: `SparkPrep will fix: ${names(coverFixable)} — and check its own work before showing you.`,
+      guideNow = { title: "Fix your cover", detail: `Legenddary SparkPrep will fix: ${names(coverFixable)} — and check its own work before showing you.`,
         action: { label: "Fix my cover", onClick: autofix, busy: fixing, busyLabel: "Fixing…" } };
     } else if (coverDpi.length) {
       guideNow = { title: "Sharpen your cover", detail: "Your cover is under 300 DPI, so it could print soft. AI Upscale brings it to a true 300 DPI.",
         action: { label: "AI Upscale my cover", onClick: () => aiEnhance(coverSlotName), busy: enhancingSlot === coverSlotName, busyLabel: "Upscaling…" },
         secondary: { label: "Or upload a sharper image instead", onClick: () => retakePhoto(coverSlotName) } };
     } else if (interiorFixable.length) {
-      guideNow = { title: "Fix your interior", detail: `SparkPrep will fix: ${names(interiorFixable)}.`,
+      guideNow = { title: "Fix your interior", detail: `Legenddary SparkPrep will fix: ${names(interiorFixable)}.`,
         action: { label: "Fix my interior", onClick: autofixInterior, busy: interiorFixing, busyLabel: "Fixing…" } };
     } else if (caseFixable.length) {
-      guideNow = { title: "Fix your case cover", detail: `SparkPrep will fix: ${names(caseFixable)} — and check its own work before showing you.`,
+      guideNow = { title: "Fix your case cover", detail: `Legenddary SparkPrep will fix: ${names(caseFixable)} — and check its own work before showing you.`,
         action: { label: "Fix my case cover", onClick: autofixCase, busy: caseFixing, busyLabel: "Fixing…" } };
     } else if (caseDpi.length) {
       guideNow = { title: "Sharpen your case cover", detail: "Your case cover is under 300 DPI, so it could print soft. AI Upscale brings it to 300 DPI. (For the very sharpest print, a higher-resolution original is even better.)",
@@ -904,22 +904,22 @@ export default function Editor() {
       const first = (coverManual[0] || interiorManual[0] || caseManual[0]);
       const firstSlot = coverManual.length ? coverSlotName : interiorManual.length ? "interior" : "case_wrap";
       guideNow = canSuggest(first) && firstSlot !== "interior"
-        ? { title: `Your ${which} needs one decision`, detail: `${plainCheckLabel(first)}: ${first.message} SparkPrep can try a fix and show you before and after. Keep it, or upload your own.`,
+        ? { title: `Your ${which} needs one decision`, detail: `${plainCheckLabel(first)}: ${first.message} Legenddary SparkPrep can try a fix and show you before and after. Keep it, or upload your own.`,
             action: suggestAction(first, firstSlot),
             secondary: { label: `Or upload a new ${which}`, onClick: () => pickFile(firstSlot) } }
-        : { title: `Your ${which} needs a new file`, detail: `${plainCheckLabel(first)}: ${first.message} SparkPrep can't change this one by itself — fix it in your design file and upload it again.`,
+        : { title: `Your ${which} needs a new file`, detail: `${plainCheckLabel(first)}: ${first.message} Legenddary SparkPrep can't change this one by itself — fix it in your design file and upload it again.`,
             action: { label: `Upload a new ${which}`, onClick: () => pickFile(firstSlot) } };
     }
   } else if (currentStep === "final") {
     guideNow = finalReview?.status === "red"
       ? { title: "The final check found something", detail: finalReview.message, action: { label: "Run the final check again", onClick: runFinalReview, busy: checkingFinal, busyLabel: "Checking…" } }
-      : { title: "Run the final check", detail: "SparkPrep re-checks your whole book together before export.", action: { label: "Run final check", onClick: runFinalReview, busy: checkingFinal, busyLabel: "Checking…" } };
+      : { title: "Run the final check", detail: "Legenddary SparkPrep re-checks your whole book together before export.", action: { label: "Run final check", onClick: runFinalReview, busy: checkingFinal, busyLabel: "Checking…" } };
   } else if (!exportResult) {
-    guideNow = { title: "Export your print-ready files", detail: "SparkPrep checks every page of your final files and, when everything is clear, stamps them SparkPrep Certified.",
+    guideNow = { title: "Export your print-ready files", detail: "Legenddary SparkPrep checks every page of your final files and, when everything is clear, stamps them Legenddary SparkPrep Certified.",
       action: { label: project.owns_product === false ? "Get a book to export" : "Export my book", onClick: project.owns_product === false ? () => needsBook("Export") : exportPdf, busy: exporting, busyLabel: "Checking every page…" } };
   } else {
-    guideNow = { title: exportResult.certified ? "Your book is SparkPrep Certified" : "Exported — a few things are still open",
-      detail: exportResult.certified ? "Your print files and your Certified report are in your download." : "Your Preflight Report in the download shows how to fix each one. Fix them and export again to earn SparkPrep Certified.",
+    guideNow = { title: exportResult.certified ? "Your book is Legenddary SparkPrep Certified" : "Exported — a few things are still open",
+      detail: exportResult.certified ? "Your print files and your Certified report are in your download." : "Your Preflight Report in the download shows how to fix each one. Fix them and export again to earn Legenddary SparkPrep Certified.",
       action: { label: "Export again", onClick: exportPdf, busy: exporting, busyLabel: "Checking every page…" } };
   }
 
@@ -1017,7 +1017,7 @@ export default function Editor() {
               <div className="text-sm text-amber-100 mr-auto max-w-3xl">
                 <span className="font-bold text-amber-300">Your cover needs the new spine.</span>{" "}
                 This book is now {project.cover_refit.to_page_count} pages, so the spine is {project.cover_refit.to_spine_width}" wide
-                (your cover was made for {project.cover_refit.from_spine_width}"). You made the cover in the Cover Studio, so SparkPrep
+                (your cover was made for {project.cover_refit.from_spine_width}"). You made the cover in the Cover Studio, so Legenddary SparkPrep
                 can move your design onto the new spine for you, without stretching anything.
                 {!project.cover_refit.has_design && " Open it on the computer you designed it on."}
               </div>
@@ -1029,7 +1029,7 @@ export default function Editor() {
           {project.files_erased_at ? (
             <div className="mb-3 border border-neutral-700 bg-neutral-900 px-4 py-3 text-sm text-neutral-200" data-testid="files-erased-banner">
               <span className="font-bold text-white">This book's files were erased.</span>{" "}
-              SparkPrep keeps book files for 7 days after upload, or until a paid book's 14 days are up, then erases them for good. Your book details are still here,
+              Legenddary SparkPrep keeps book files for 7 days after upload, or until a paid book's 14 days are up, then erases them for good. Your book details are still here,
               so upload your files again to keep going.
             </div>
           ) : project.files_kept_until ? (
@@ -1132,7 +1132,7 @@ export default function Editor() {
                 {(project.binding === "hardcover_case" || project.binding === "hardcover_jacket") && (
                   <DarkSpecField
                     label={spineRequired ? "Spine Width — required" : "Spine Width"}
-                    tooltip="For a hardcover, your distributor's cover template shows the exact spine width for your page count and paper. Copy it here and SparkPrep builds your cover around that exact figure."
+                    tooltip="For a hardcover, your distributor's cover template shows the exact spine width for your page count and paper. Copy it here and Legenddary SparkPrep builds your cover around that exact figure."
                   >
                     <Input
                       className="text-white"
@@ -1152,7 +1152,7 @@ export default function Editor() {
                     />
                     {spineRequired ? (
                       <p className="text-[11px] text-red-400 mt-1.5 leading-relaxed" data-testid="spine-required">
-                        Copy the spine width printed on your {plat.name || "distributor"} cover template (for example 0.313) into this box — {plat.name || "your distributor"} sets a hardcover's spine for your exact page count and paper on that template. Until then, SparkPrep can't size or check your cover.
+                        Copy the spine width printed on your {plat.name || "distributor"} cover template (for example 0.313) into this box — {plat.name || "your distributor"} sets a hardcover's spine for your exact page count and paper on that template. Until then, Legenddary SparkPrep can't size or check your cover.
                       </p>
                     ) : project.spine_width_override ? (
                       <p className="text-[11px] text-neutral-500 mt-1.5 leading-relaxed">
@@ -1160,7 +1160,7 @@ export default function Editor() {
                       </p>
                     ) : spine?.spine_source === "ingramspark_templates" ? (
                       <p className="text-[11px] text-neutral-500 mt-1.5 leading-relaxed" data-testid="spine-from-templates">
-                        Calculated: <span className="text-white">{spine.spine_display}"</span> for {spine.page_count_used} pages — SparkPrep's
+                        Calculated: <span className="text-white">{spine.spine_display}"</span> for {spine.page_count_used} pages — Legenddary SparkPrep's
                         hardcover spine formula matches IngramSpark's own cover templates. Double-check it against the spine printed on
                         your IngramSpark template; if they ever differ, type the template's number here.
                       </p>
@@ -1223,7 +1223,7 @@ export default function Editor() {
                 <div className={`border-t border-neutral-800 pt-4 ${glowIf("upload")}`} data-testid="section-upload">
                   <p className="text-[11px] text-neutral-500 mb-3 flex items-start gap-1.5" data-testid="original-safe-note">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-px" />
-                    Your original file stays untouched on your computer — SparkPrep works on its own copy.
+                    Your original file stays untouched on your computer — Legenddary SparkPrep works on its own copy.
                   </p>
                   {needsInterior && (
                     <div className={isCover ? "mb-4" : ""}>
@@ -1290,7 +1290,7 @@ export default function Editor() {
                           >
                             <Layers className="w-5 h-5 text-[#D8D8D8] mb-2" />
                             <div className="text-sm font-bold text-white">Front, spine &amp; back separately</div>
-                            <div className="text-xs text-neutral-500 mt-1">Upload each piece on its own — SparkPrep lines them up for you.</div>
+                            <div className="text-xs text-neutral-500 mt-1">Upload each piece on its own — Legenddary SparkPrep lines them up for you.</div>
                           </button>
                         </div>
                       ) : (
@@ -1316,7 +1316,7 @@ export default function Editor() {
                             <p className="mt-2 text-xs text-neutral-400 leading-relaxed" data-testid="cover-size-needed">
                               {coverMode === "full"
                                 ? <>Your cover file must be exactly <span className="text-white">{coverSizes.full}</span> — back, spine and front together, with bleed.</>
-                                : <>Front and back: <span className="text-white">{coverSizes.panel}</span> each, with bleed on every side. Spine: <span className="text-white">{coverSizes.spine}</span>. SparkPrep lines them up for you.</>}
+                                : <>Front and back: <span className="text-white">{coverSizes.panel}</span> each, with bleed on every side. Spine: <span className="text-white">{coverSizes.spine}</span>. Legenddary SparkPrep lines them up for you.</>}
                             </p>
                           )}
                           {piecesAllowed && (
@@ -1478,7 +1478,7 @@ export default function Editor() {
                   </div>
                   <p className="text-xs text-neutral-500 mb-2">
                     {bookModel
-                      ? <>Right now SparkPrep has checked the first page of your interior. When you export, it checks every page (up to 300) before your book can be SparkPrep Certified.</>
+                      ? <>Right now Legenddary SparkPrep has checked the first page of your interior. When you export, it checks every page (up to 300) before your book can be Legenddary SparkPrep Certified.</>
                       : <>This checks the first page of your interior. Every page (up to 300) is checked with a book.</>}
                   </p>
                   {!hasInteriorUpload && <p className="text-xs text-neutral-500">Upload your book above to see the results here.</p>}
@@ -1596,7 +1596,7 @@ export default function Editor() {
               <div className="mx-auto w-14 h-14 rounded-full border-4 border-[#D8D8D8]/30 border-t-[#D8D8D8] animate-spin" />
               <div className="font-display font-black text-2xl text-white mt-6">Building your print files…</div>
               <p className="text-neutral-400 text-sm mt-3 leading-relaxed">
-                SparkPrep is checking every page of your final files for SparkPrep Certified. Long books can take a few
+                Legenddary SparkPrep is checking every page of your final files for Legenddary SparkPrep Certified. Long books can take a few
                 minutes — keep this tab open. Your files will download by themselves when it's done.
               </p>
               <div className="font-mono-spec text-[11px] tracking-widest text-[#D8D8D8] mt-4">{exportSeconds}s</div>
@@ -1655,7 +1655,7 @@ function ComplianceCard({ c, action }) {
         </div>
         <div className="font-display font-bold text-sm mt-1.5 tracking-tight text-white">{plainCheckLabel(c)}</div>
         <div className="text-[11px] text-neutral-400 mt-0.5 leading-relaxed">
-          SparkPrep fixes this by itself when it builds your print files — nothing for you to do. The export then
+          Legenddary SparkPrep fixes this by itself when it builds your print files — nothing for you to do. The export then
           measures every page to prove it.
         </div>
       </div>
@@ -1779,7 +1779,7 @@ function FinalReviewResult({ review }) {
               <ComplianceCard c={c} />
               {!c.auto_fix && (
                 <div className="text-[10px] text-neutral-500 mt-1 pl-1">
-                  SparkPrep can't change this one by itself — fix it in your original design file and upload it again.
+                  Legenddary SparkPrep can't change this one by itself — fix it in your original design file and upload it again.
                 </div>
               )}
             </div>

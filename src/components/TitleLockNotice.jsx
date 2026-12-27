@@ -25,7 +25,7 @@ export default function TitleLockNotice({ title, author, lock, checked, onChange
     <div className={`p-3 border-2 text-xs ${box}`} data-testid={testid}>
       <div className="flex items-center gap-1.5 font-bold uppercase tracking-wide text-[11px]"><AlertTriangle className="w-3.5 h-3.5" /> Check your title and author name now</div>
       <p className="mt-1">
-        Once your book is started in SparkPrep, the title and author name are <span className="font-bold">locked and can't be changed</span>.
+        Once your book is started in Legenddary SparkPrep, the title and author name are <span className="font-bold">locked and can't be changed</span>.
       </p>
       <div className="mt-2">
         Title: <span className={`font-semibold ${strong}`}>{title?.trim() || "(no title yet)"}</span>

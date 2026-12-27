@@ -125,7 +125,7 @@ export default function WritingHelpPanel({ wh, spellcheck, setSpellcheck }) {
       <div className="pt-3 border-t border-neutral-200">
         <Lbl>AI writing help</Lbl>
         <p className="text-[11px] text-neutral-600 mb-2">
-          SparkPrep reads your writing like a proofreader and suggests changes. Nothing changes until you accept it, and Ctrl+Z undoes any change.
+          Legenddary SparkPrep reads your writing like a proofreader and suggests changes. Nothing changes until you accept it, and Ctrl+Z undoes any change.
         </p>
         <div className="space-y-1 mb-3">
           {SCOPES.map(([k, l]) => (

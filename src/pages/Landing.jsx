@@ -252,7 +252,7 @@ export default function Landing() {
               </h2>
               <p className="mt-6 font-display font-bold italic text-2xl text-[#D8D8D8]">Power without complexity.</p>
               <p className="mt-6 text-lg text-neutral-300 max-w-xl leading-relaxed">
-                Formatting, preflight and prepress used to be separate tools and separate people. In the SparkPrep A.P.P.S. they are parts of one system: design your cover, write and format your pages, check them against Amazon KDP and IngramSpark's print rules, fix what it safely can, and download print-ready files. <span className="text-white font-semibold">Everything you need to publish, in one place</span>, in plain English.
+                Formatting, preflight and prepress used to be separate tools and separate people. In the SparkPrep A.P.P.S. they are parts of one system: design your cover, write and format your pages, check them against Amazon KDP and IngramSpark's print rules, fix what it safely can, and download print-ready files. <span className="text-white font-semibold">Everything you need to publish, in one place</span>, in plain English. Legenddary SparkPrep is the only company that can automate your entire book project, from idea to print-ready.
               </p>
               {/* A.P.P.S. positioning (2026-11-18, Trey's wording). */}
               <div className="mt-8 max-w-xl border border-[#D8D8D8]/30 px-5 py-4" data-testid="apps-positioning">

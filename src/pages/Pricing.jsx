@@ -99,7 +99,7 @@ function AuditCard({ pricing, bookModel }) {
           )}
           <p className="text-neutral-400 mt-3 max-w-xl leading-relaxed">
             Pay once. See every problem: what failed, exactly where, and which printer rule it breaks.
-            {pricing.advanced_audit ? " We check your whole cover, or 1 inside page." : ""}
+            {pricing.advanced_audit ? " We check your whole cover and 1 inside page." : ""}
             {bookModel && <> <span className="text-white">Whatever you pay is credited toward your book</span> if you fix it with SparkPrep.</>}
           </p>
           {specialNote(pricing, "audit") && (
@@ -187,10 +187,10 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-500 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5" /> For more than one book</div>
             <h3 className="font-display font-black text-3xl mt-2 tracking-tight">SparkPrep Membership</h3>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(joinPrice)}</span>
-              {founding && <span className="text-neutral-500 line-through">{money(membership.price_cents)}</span>}
+              <span className="font-display font-black text-5xl text-[#D8D8D8]">{money(membership.price_cents)}</span>
               <span className="text-neutral-500 text-xs">/month</span>
             </div>
+            {founding && <div className="text-xs text-emerald-300 mt-1" data-testid="founding-price-note">First {founding.total} members pay {money(founding.price_cents)} a month ({founding.percent}% off)</div>}
             {founding && <FoundingOffer founding={founding} className="mt-5" />}
             <p className="text-sm text-neutral-300 mt-3">
               {founding ? "Regular members" : "Members"} pay <span className="text-white font-semibold">{money(membership.book_price_cents)}</span> per book instead of {money(book.price_cents)}.

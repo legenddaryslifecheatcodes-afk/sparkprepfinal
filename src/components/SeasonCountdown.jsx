@@ -4,7 +4,7 @@ import { usePricing, money } from "@/lib/pricing";
 import { Flame } from "lucide-react";
 
 /**
- * Bold hero countdown for the 99-Day Audit Season on /audit.
+ * Hero countdown on /audit before book checks open.
  * Only rendered during pre_launch phase.
  */
 export default function SeasonCountdown() {
@@ -38,10 +38,10 @@ export default function SeasonCountdown() {
     <div className="marketing-surface border-[#FFE033]/40 bg-gradient-to-br from-[#FFE033]/[0.08] via-transparent to-[#D8D8D8]/[0.06] p-6" data-testid="season-countdown">
       <div className="flex items-center gap-2">
         <Flame className="w-4 h-4 text-[#FFE033]" />
-        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#FFE033]">99-Day Audit Season · Pre-Launch</span>
+        <span className="font-mono-spec text-[10px] tracking-widest uppercase text-[#FFE033]">Book checks · Coming soon</span>
       </div>
       <h3 className="font-display font-black text-2xl md:text-3xl tracking-tighter mt-3 text-white">
-        Launches Sept 23. The last 99 days of 2026{pricing ? ` for ${money(pricing.audit.price_cents)} audits` : ""}.
+        Book checks open soon{pricing ? `, ${money(pricing.audit.price_cents)} each` : ""}.
       </h3>
       <div className="mt-6 grid grid-cols-4 gap-2 md:gap-3" data-testid="countdown-cells">
         {cells.map((c, i) => (
@@ -54,8 +54,7 @@ export default function SeasonCountdown() {
         ))}
       </div>
       <p className="mt-5 text-sm text-neutral-400 leading-relaxed">
-        Every year, the last 99 days spike with author panic, rejection notices and rushed submissions.
-        SparkPrep's annual audit season answers with clarity — pinpoint the failure, cite the rule, ship the fix.
+        See every problem in your book file, exactly where it is, and which printer rule it breaks.
       </p>
     </div>
   );

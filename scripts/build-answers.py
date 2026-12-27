@@ -68,11 +68,11 @@ QA = [
  ("book-formatting","What is book formatting?",
   "Book formatting means setting up your book file so a printer can print it: the right trim size, margins and gutter, embedded fonts, 300 DPI pictures, page numbers and chapter starts, plus a cover with the right spine width and bleed. If any of it is off, KDP or IngramSpark sends the book back.",
   [("/book-formatting/","Book formatting for KDP and IngramSpark")]),
- ("which-sparkprep","Is Legenddary's SparkPrep the same as other apps called Legenddary SparkPrep?",
-  "No. Legenddary's SparkPrep, at sparkprep.legenddary.com, is the self-publishing tool for authors made by Legenddary in Sacramento, California. It designs, checks and fixes book covers and pages for KDP and IngramSpark. It isn't connected to test-prep, trade-license or other apps with a similar name.",
-  [("/about/","About Legenddary's SparkPrep")]),
+ ("which-sparkprep","Is Legenddary SparkPrep the same as other apps called SparkPrep?",
+  "No. Legenddary SparkPrep, at sparkprep.legenddary.com, is the self-publishing tool for authors made by Legenddary in Sacramento, California. It designs, checks and fixes book covers and pages for KDP and IngramSpark. It isn't connected to test-prep, trade-license or other apps with a similar name.",
+  [("/about/","About Legenddary SparkPrep")]),
  ("what-is-sparkprep","What is Legenddary SparkPrep?",
-  "Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Its parts include a free cover designer, a free page formatter, AI writing help, a print check against KDP, IngramSpark, Barnes & Noble and Lulu rules, automatic fixes and print-ready PDF/X-1a export.",
+  "Legenddary SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Its parts include a free cover designer, a free page formatter, AI writing help, a print check against KDP, IngramSpark, Barnes & Noble and Lulu rules, automatic fixes and print-ready PDF/X-1a export.",
   [("/about/","About Legenddary SparkPrep"),("/automated-publishing-production-system/","What is an A.P.P.S.?"),("/audit","Try the free audit")]),
 ]
 def e(s): return html.escape(s, quote=True)
@@ -81,7 +81,7 @@ desc = "Short, plain-English answers to the questions first-time authors ask abo
 url = B + "/answers/"
 schema = {"@context":"https://schema.org","@graph":[
  {"@type":"FAQPage","@id":url+"#faq","url":url,"name":"Self-publishing file questions, answered","dateModified":"2026-11-18",
-  "publisher":{"@type":"Organization","@id":B+"/#org","name":"Legenddary's SparkPrep","url":B+"/"},
+  "publisher":{"@type":"Organization","@id":B+"/#org","name":"Legenddary SparkPrep","url":B+"/"},
   "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a,"url":url+"#"+i}} for i,q,a,_ in QA]},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Legenddary SparkPrep","item":B+"/"},{"@type":"ListItem","position":2,"name":"Answers","item":url}]}]}
 toc = "\n".join(f'    <li><a href="#{i}">{e(q)}</a></li>' for i,q,_,_ in QA)
@@ -102,7 +102,7 @@ page = f'''<!doctype html>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Legenddary's SparkPrep">
+<meta property="og:site_name" content="Legenddary SparkPrep">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
@@ -118,7 +118,7 @@ page = f'''<!doctype html>
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
+  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary SparkPrep logo" width="60" height="56"></a>
   <nav><a href="/templates/">Templates</a><a class="hide-sm" href="/tools/">Free tools</a><a class="hide-sm" href="/guides/">Guides</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>
@@ -139,7 +139,7 @@ page = f'''<!doctype html>
   </section>
   <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu. Printer numbers on this page come from each printer's own published rules; check their help pages if they change.</p>
 </main>
-<footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
+<footer class="site">© Legenddary SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/answers/">Answers</a><a href="/about/">About</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/pricing">Pricing</a></footer>
 </body>
 </html>
 '''

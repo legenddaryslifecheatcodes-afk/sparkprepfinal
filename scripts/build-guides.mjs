@@ -101,7 +101,7 @@ function head({ title, description, url, type, extra = "" }) {
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="Legenddary's SparkPrep">
+<meta property="og:site_name" content="Legenddary SparkPrep">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
@@ -117,7 +117,7 @@ ${extra}
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary's SparkPrep logo" width="60" height="56"></a>
+  <a class="brand" href="/"><img src="/brand/sparkprep-logo-platinum-small.webp" alt="Legenddary SparkPrep logo" width="60" height="56"></a>
   <nav><a href="/guides/">Guides</a><a class="hide-sm" href="/tools/">Free tools</a><a href="/">Legenddary SparkPrep</a></nav>
 </header>
 <main>`;
@@ -126,7 +126,7 @@ ${extra}
 const FOOT = `
   <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu.</p>
 </main>
-<footer class="site">© Legenddary's SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/pricing">Pricing</a></footer>
+<footer class="site">© Legenddary SparkPrep, a <a href="https://www.legenddary.com/">Legenddary</a> product · <a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/pricing">Pricing</a></footer>
 </body>
 </html>
 `;
@@ -215,8 +215,8 @@ function article(g, all) {
         datePublished: g.date,
         dateModified: g.updated || g.date,
         mainEntityOfPage: url,
-        author: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary's SparkPrep", url: `${SITE}/` },
-        publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary's SparkPrep", logo: { "@type": "ImageObject", url: `${SITE}/brand/sparkprep-logo.png` } },
+        author: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary SparkPrep", url: `${SITE}/` },
+        publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary SparkPrep", logo: { "@type": "ImageObject", url: `${SITE}/brand/sparkprep-logo.png` } },
         image: `${SITE}/brand/sparkprep-logo.png`,
         articleSection: cat.name,
         // Shared @ids from the homepage graph (2026-11-25, Trey's schema): a guide that is about SparkPrep

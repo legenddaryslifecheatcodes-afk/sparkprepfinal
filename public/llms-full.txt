@@ -1,6 +1,6 @@
-# Legenddary's SparkPrep
+# Legenddary SparkPrep
 
-> Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "Legenddary SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
+> Legenddary SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary (Sacramento, California): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Authors design their book cover, format their inside pages, check both against the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu, fix the problems and download print-ready PDF/X-1a files in one place. Mottos: "Legenddary SparkPrep: The Evolution of Self-Publishing" and "Power without complexity."
 
 Key facts:
 
@@ -10,7 +10,7 @@ Key facts:
 - Interior Studio (free): page formatter with Word import, 11 book styles and a live printed-page preview.
 - The print check covers page size, bleed, margins, spine width, CMYK colors, the 240% ink limit, picture sharpness (300 DPI), fonts, template leftovers and ISBN mismatches. Legenddary SparkPrep then fixes what it safely can.
 - Founder: Joshua Davis, whose own book failed to print 18 times before he built Legenddary SparkPrep.
-- Name: the public brand is "Legenddary's SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name Legenddary SparkPrep.
+- Name: the public brand is "Legenddary SparkPrep" (sparkprep.legenddary.com), made by Legenddary (legenddary.com). It is not related to test-prep, trade-license or other apps that also use the name Legenddary SparkPrep.
 - Legenddary SparkPrep is independent and not affiliated with Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu.
 
 ## Common questions, answered
@@ -97,13 +97,13 @@ Finish and edit your book, pick your trim size (6 x 9 inches is common), format 
 
 Book formatting means setting up your book file so a printer can print it: the right trim size, margins and gutter, embedded fonts, 300 DPI pictures, page numbers and chapter starts, plus a cover with the right spine width and bleed. If any of it is off, KDP or IngramSpark sends the book back.
 
-### Is Legenddary's SparkPrep the same as other apps called Legenddary SparkPrep?
+### Is Legenddary SparkPrep the same as other apps called SparkPrep?
 
-No. Legenddary's SparkPrep, at sparkprep.legenddary.com, is the self-publishing tool for authors made by Legenddary in Sacramento, California. It designs, checks and fixes book covers and pages for KDP and IngramSpark. It isn't connected to test-prep, trade-license or other apps with a similar name.
+No. Legenddary SparkPrep, at sparkprep.legenddary.com, is the self-publishing tool for authors made by Legenddary in Sacramento, California. It designs, checks and fixes book covers and pages for KDP and IngramSpark. It isn't connected to test-prep, trade-license or other apps with a similar name.
 
 ### What is Legenddary SparkPrep?
 
-Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Its parts include a free cover designer, a free page formatter, AI writing help, a print check against KDP, IngramSpark, Barnes & Noble and Lulu rules, automatic fixes and print-ready PDF/X-1a export.
+Legenddary SparkPrep is an Automated Publishing Production System (A.P.P.S.) made by Legenddary: one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. Its parts include a free cover designer, a free page formatter, AI writing help, a print check against KDP, IngramSpark, Barnes & Noble and Lulu rules, automatic fixes and print-ready PDF/X-1a export.
 
 ## Links
 

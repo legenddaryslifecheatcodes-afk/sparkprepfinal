@@ -21,7 +21,7 @@ export const HOME_FAQ = [
   },
   {
     q: "What is Legenddary SparkPrep?",
-    a: "Legenddary's SparkPrep is an Automated Publishing Production System (A.P.P.S.): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes & Noble Press and Lulu, and exports print-ready PDF/X-1a files.",
+    a: "Legenddary SparkPrep is an Automated Publishing Production System (A.P.P.S.): one system that does the jobs of book formatting, typesetting, cover design, preflight checking and prepress. It builds your book, checks it against Amazon KDP and IngramSpark print rules, fixes what it safely can, and re-checks each fix before you print. It also covers Barnes & Noble Press and Lulu, and exports print-ready PDF/X-1a files.",
   },
   {
     q: "Is an A.P.P.S. the same as book formatting or typesetting software?",

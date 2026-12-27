@@ -54,3 +54,15 @@ export function savePercent(pricing, product) {
   if (!p?.regular_cents || !pricing?.special?.active || p.regular_cents <= p.price_cents) return null;
   return Math.round((1 - p.price_cents / p.regular_cents) * 100);
 }
+
+// Display only (2026-12-27, Trey: the name is always "Legenddary SparkPrep"): some wording comes from the
+// server with the short name, so it's shown with the full name. Nothing that is sent back changes.
+export function brandName(text) {
+  return String(text ?? "").split("Legenddary SparkPrep").map((part) => part.replace(/SparkPrep/g, "Legenddary SparkPrep")).join("Legenddary SparkPrep");
+}
+
+// "your first audit is" / "your first 2 audits are", from how many free audits each person gets.
+export function freeAuditWords(pricing) {
+  const n = pricing?.free_audit?.per_account || 1;
+  return n > 1 ? `your first ${n} audits are` : "your first audit is";
+}

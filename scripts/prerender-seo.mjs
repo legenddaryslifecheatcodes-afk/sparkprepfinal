@@ -20,8 +20,8 @@ const studioApp = (name, category, description, features) => ({
   operatingSystem: "Web browser",
   description,
   featureList: features,
-  isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary's SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/` },
-  publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary's SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/`, parentOrganization: { "@type": "Organization", name: "Legenddary", url: "https://legenddary.com/" } },
+  isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Legenddary SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/` },
+  publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Legenddary SparkPrep", alternateName: "Legenddary SparkPrep", url: `${SITE}/`, parentOrganization: { "@type": "Organization", name: "Legenddary", url: "https://legenddary.com/" } },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Designing is free. The print-ready file comes with the book." },
 });
 

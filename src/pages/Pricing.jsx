@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import FoundingOffer from "@/components/FoundingOffer";
 import { api, fmtErr } from "@/lib/api";
-import { usePricing, money, isBookModel, specialNote, savePercent } from "@/lib/pricing";
+import { usePricing, money, isBookModel, specialNote, savePercent, brandName, freeAuditWords } from "@/lib/pricing";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
@@ -91,7 +91,7 @@ function AuditCard({ pricing, bookModel }) {
       <div className="bg-[#0D0D0D] p-8 grid md:grid-cols-3 gap-6 items-center">
         <div className="md:col-span-2">
           <div className="inline-flex items-center gap-2 bg-[#FFE033] text-black px-2 py-1 font-mono-spec text-[10px] tracking-widest uppercase">
-            <Flame className="w-3 h-3" /> {pricing.free_audit?.active ? "Holiday Gift · First Audit Free" : "No Signup Required"}
+            <Flame className="w-3 h-3" /> {pricing.free_audit?.active ? ((pricing.free_audit?.per_account || 1) > 1 ? `Holiday Gift · First ${pricing.free_audit.per_account} Audits Free` : "Holiday Gift · First Audit Free") : "No Signup Required"}
           </div>
           <h2 className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-4">{money(price)} Print Failure Audit.</h2>
           {pricing.free_audit?.active && (
@@ -168,7 +168,7 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
           {credit > 0 && <div className="text-xs text-emerald-300 mt-1">You pay {money(bookPrice - credit)} with your audit credit</div>}
           <ul className="mt-6 space-y-2 text-sm flex-1">
             {book.includes.map((f, i) => (
-              <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {f}</li>
+              <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {brandName(f)}</li>
             ))}
           </ul>
           <button
@@ -199,7 +199,7 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
             <ul className="mt-6 space-y-2 text-sm flex-1">
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> Every book {money(founding ? founding.book_price_cents : membership.book_price_cents)}: cover, inside pages, or both, same price</li>
               {book.includes.slice(1).map((f, i) => (
-                <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {f}</li>
+                <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {brandName(f)}</li>
               ))}
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> The membership doesn't include a book. You buy each book when you need it.</li>
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> Cancel any time. Books you already bought stay yours.</li>
@@ -233,7 +233,7 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
             <ul className="mt-6 space-y-2 text-sm flex-1">
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {main.books_per_period} new book every month — cover, interior, or both</li>
               {book.includes.slice(1).map((f, i) => (
-                <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {f}</li>
+                <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {brandName(f)}</li>
               ))}
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> Cancel any time — books already started stay usable</li>
             </ul>

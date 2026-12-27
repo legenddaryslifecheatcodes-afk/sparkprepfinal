@@ -200,3 +200,5 @@ Facts here were true when written. Before acting on a status line (deployed / br
 ## 9. Outside contacts
 
 - **Lonnie, Pubconnections (pubconnections.com, contacted 2026-10-14):** one-person directory + newsletter for *website* publishers monetising with ads (Mediavine, Ezoic…) — not book authors. Earns from a paid "Partner Visibility Program." Advice given: don't pay for placement; a free CEO-Spotlight interview (backlink + story) is the only worthwhile trade.
+
+- 2026-12-27 (live check follow-up): "Legenddary's SparkPrep" is also changed to "Legenddary SparkPrep" (Trey: always "Legenddary SparkPrep"). The only place "SparkPrep" stands alone on purpose is the "other apps called SparkPrep" answer, which is about the other companies. Server wording with the short name is shown through brandName() in src/lib/pricing.js. Free-audit wording uses freeAuditWords() so the count (per_account from /api/pricing) is the same everywhere. The hero glow line now sits in the flow under the heading, and floating words that would drift onto the heading are left out (all of them below 300px on phones).

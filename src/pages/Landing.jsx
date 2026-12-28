@@ -41,7 +41,7 @@ export default function Landing() {
               style={{ background: "#FFE033", boxShadow: "0 0 20px rgba(255,224,51,0.6), 0 2px 8px rgba(0,0,0,0.5)" }}
               data-testid="hero-tag"
             >
-              ✦ FREE AUDIT · ENDS DEC 31 ✦
+              Free Book Check
             </Link>
           </div>
 
@@ -57,9 +57,6 @@ export default function Landing() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-3xl mx-auto text-lg md:text-2xl text-neutral-200 leading-relaxed font-medium" data-testid="hero-intro">
-            <strong className="text-white">Legenddary SparkPrep A.P.P.S.</strong> checks, fixes and prepares print-ready books to meet KDP, IngramSpark, Lulu and Barnes &amp; Noble Press specifications.
-          </p>
 
           <ol className="mt-12 grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
             {[

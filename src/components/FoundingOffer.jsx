@@ -14,7 +14,7 @@ export default function FoundingOffer({ founding, className = "", big = false })
           Membership {money(founding.price_cents)} a month. Every book {money(founding.book_price_cents)}. Plus your own numbered platinum badge and your name carved into <Link to="/founders" className="underline hover:text-white">the Founders' Wall</Link>.
           <strong className="text-emerald-300"> {founding.left} {founding.left === 1 ? "spot" : "spots"} left.</strong>
         </p>
-        <p className="text-xs text-neutral-400 mt-1.5">Stay {founding.stone_months} paid months and you're locked in to that discount on current and future Legenddary products for life, even if you cancel later. Leave before that and it's gone for good.</p>
+        <p className="text-xs text-neutral-400 mt-1.5">Stay {founding.stone_months} paid months and you're locked in for life: {founding.percent}% off all Legenddary SparkPrep products and 10% off all Legenddary products, including ones not made yet, even if you cancel later. Leave before that and it's gone for good.</p>
       </div>
     </div>
   );

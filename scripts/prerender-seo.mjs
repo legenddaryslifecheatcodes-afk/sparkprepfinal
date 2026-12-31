@@ -116,7 +116,7 @@ const EXTRA = {
     h1: "The Founders' Wall",
     text: [
       "The first 100 members of Legenddary SparkPrep each get their own stone on this wall, in the order they joined, with their name carved into it.",
-      "Founding members get 20% off everything on Legenddary SparkPrep while they are members. After three paid months the discount is theirs for life.",
+      "Founding members get 20% off everything on Legenddary SparkPrep while they are members. After three paid months they're locked in for life: 20% off all Legenddary SparkPrep products and 10% off all Legenddary products, including ones not made yet.",
     ],
     schema: [breadcrumb("The Founders' Wall", "/founders")],
   },

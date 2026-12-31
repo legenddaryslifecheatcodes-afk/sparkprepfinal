@@ -47,7 +47,7 @@ export default function CancelMembership({ books, onChange }) {
           <li>After that, you can still open and download your Author Studio books and files for {days} days. Nothing else in the members' area will be open.</li>
           <li>Then those books and files are erased for good.</li>
           {f && (kept
-            ? <li data-testid="cancel-keeps-founding"><strong>You're locked in to your founding member discount on current and future Legenddary products for life.</strong> You keep it, and your stone on the wall.</li>
+            ? <li data-testid="cancel-keeps-founding"><strong>You're locked in for life: 20% off all Legenddary SparkPrep products and 10% off all Legenddary products, including ones not made yet.</strong> You keep it, and your stone on the wall.</li>
             : <li data-testid="cancel-loses-founding"><strong>You lose your founding member discount for good,</strong> even if you join again later. {left === 1 ? "One more paid month" : `${left} more paid months`} and it's yours for life.</li>)}
         </ul>
         <div className="flex flex-wrap gap-3 mt-4">

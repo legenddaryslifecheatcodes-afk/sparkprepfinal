@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import { Input } from "@/components/ui/input";
 import { Users, Copy, LogOut, Trash2 } from "lucide-react";
 import CancelMembership from "@/components/CancelMembership";
+import InviteAuthors from "@/components/referral/InviteAuthors";
 import { usePricing, money, isBookModel } from "@/lib/pricing";
 
 function TeamPanel({ tier }) {
@@ -211,6 +212,7 @@ export default function Account() {
               </Link>
             )}
           </div>
+          <InviteAuthors />
           <div className="bg-[#111111] border border-white/15 p-6 md:col-span-2">
             <div className="font-mono-spec text-[10px] tracking-widest uppercase text-neutral-400">Profile</div>
             <div className="grid grid-cols-2 mt-4 gap-4 text-sm">

@@ -11,12 +11,22 @@ export default function Register() {
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
   const nav = useNavigate();
+  // Referral credits (owner, 2026-12-31): an invite link is /register?invite=<code>. Kept in this browser so it
+  // still counts if the author looks around first and signs up later.
+  const [invite] = useState(() => {
+    let code = new URLSearchParams(window.location.search).get("invite") || "";
+    try {
+      if (code) localStorage.setItem("sp_invite", code); else code = localStorage.getItem("sp_invite") || "";
+    } catch (_) {}
+    return code.replace(/[^a-z0-9]/gi, "").slice(0, 16);
+  });
 
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
     try {
-      await register(email, pw, name);
+      await register(email, pw, name, invite);
+      try { localStorage.removeItem("sp_invite"); } catch (_) {}
       toast.success("Welcome to Legenddary SparkPrep");
       // Back to where they came from (e.g. the Cover Studio), only ever a page on this site.
       const next = new URLSearchParams(window.location.search).get("next");

@@ -51,6 +51,7 @@ export default function AiCreditsNote({ pool, blocked, message, next }) {
         <div className="mt-1">Members get {monthly} credits every month for the book editor and {monthly} for the cover editor, for {joinPrice(data)}/month.{" "}
           <Link to="/pricing" className="underline font-semibold" data-track="credits-low-join">Join for {joinPrice(data)}/month</Link>
         </div>
+        <div className="mt-1">Or <Link to="/account#invite" className="underline" data-track="credits-low-invite">invite an author</Link> and earn free credits when they start using the AI helpers.</div>
       </div>
     );
   }

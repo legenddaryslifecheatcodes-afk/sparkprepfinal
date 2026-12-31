@@ -33,34 +33,10 @@ export default function Landing() {
             />
           </Link>
 
-          {/* A.P.P.S. brand identifier — top of hero, glamorous, educates Google + AI crawlers */}
-          <div className="mt-8" data-testid="hero-apps-brand">
-            {/* Platinum divider line */}
-            <div className="flex items-center gap-4 justify-center mb-4">
-              <div className="h-px flex-1 max-w-[80px]" style={{ background: "linear-gradient(to right, transparent, #888)" }}></div>
-              <span className="font-mono-spec text-[10px] tracking-[0.35em] uppercase" style={{ color: "#888" }}>Legenddary SparkPrep's</span>
-              <div className="h-px flex-1 max-w-[80px]" style={{ background: "linear-gradient(to left, transparent, #888)" }}></div>
-            </div>
-            {/* A.P.P.S. in platinum gradient */}
-            <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1">
-              <span
-                className="font-display font-black italic tracking-tight leading-none text-[2.75rem] sm:text-[3.75rem] md:text-[4.75rem]"
-                style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 60%, #A0A0A0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 20px rgba(255,255,255,0.4))" }}
-              >
-                A.P.P.S.
-              </span>
-              <span
-                className="font-display font-bold italic text-lg sm:text-xl md:text-2xl tracking-tight"
-                style={{ color: "#C0C0C0", textShadow: "0 0 12px rgba(192,192,192,0.3)" }}
-              >
-                Automated Publishing Production System
-              </span>
-            </div>
-            {/* Bottom divider */}
-            <div className="flex items-center gap-4 justify-center mt-4">
-              <div className="h-px w-full max-w-[200px]" style={{ background: "linear-gradient(to right, transparent, #555, transparent)" }}></div>
-            </div>
-          </div>
+          {/* A.P.P.S. quiet identifier — small, matter-of-fact, sets the category */}
+          <p className="mt-6 font-mono-spec text-[11px] tracking-[0.25em] uppercase text-neutral-600" data-testid="hero-apps-label">
+            Legenddary SparkPrep · A.P.P.S. — Automated Publishing Production System
+          </p>
 
           {/* Free tools badges */}
           <div className="mt-6 flex justify-center flex-wrap gap-3" data-testid="hero-tools-badges">

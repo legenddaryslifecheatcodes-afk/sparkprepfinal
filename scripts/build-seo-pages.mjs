@@ -441,7 +441,7 @@ function checklist() {
   let id = 0;
   const faq = [
     ["What should I check before self-publishing my manuscript?", "Spelling and grammar, consistent names, front matter, page size and margins, embedded fonts, 300 DPI pictures, a cover sized from your final page count, and a matching ISBN. This free checklist covers all of it."],
-    ["Is there a free grammar checker for my book?", "Legenddary SparkPrep's free Interior Studio has a built-in spell check with red underlines. Its AI grammar and wording help comes with a Legenddary SparkPrep book."],
+    ["Is there a free grammar checker for my book?", "Legenddary SparkPrep's free Interior Studio has a built-in spell check with red underlines. Its AI grammar and wording help is free with AI credits on a free account: 50 to start, then 10 more every month."],
     ["How do I get my manuscript ready for KDP?", "Proofread it, set the page size to your trim size, meet KDP's minimum margins for your page count, make every picture 300 DPI, embed all fonts in the PDF, and size your cover from the final page count. Then order a proof copy."],
     ["Can I print this checklist?", "Yes. Use the Print button on this page; your ticks are saved in your browser so you can come back."],
   ];

@@ -201,6 +201,7 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
               {book.includes.slice(1).map((f, i) => (
                 <li key={i} className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> {brandName(f)}</li>
               ))}
+              <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> 500 AI credits every month for the book editor and 500 for the cover editor</li>
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> The membership doesn't include a book. You buy each book when you need it.</li>
               <li className="flex items-start gap-1.5 text-neutral-300"><Check className="w-4 h-4 mt-0.5 shrink-0 text-neutral-500" /> Cancel any time. Books you already bought stay yours.</li>
             </ul>
@@ -262,6 +263,10 @@ function BookModel({ pricing, busy, onBuy, auditId, auditCredit, user, nav }) {
           ))}
         </div>
       )}
+
+      <p className="mt-6 text-sm text-neutral-300" data-testid="ai-credits-line">
+        <span className="text-white font-semibold">AI help is free with AI credits.</span> The book editor and the cover editor each start you with 50 free AI credits, then 10 more free every month, and members get 500 a month in each.
+      </p>
 
       <div className="mt-10 marketing-surface p-6 flex items-center justify-between gap-4 flex-wrap">
         <div>

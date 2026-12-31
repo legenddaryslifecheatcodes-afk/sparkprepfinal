@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Book Cover Designer for Self-Publishing | SparkPrep</title>
+<meta name="description" content="Design your book cover free with SparkPrep's AI cover designer. Spine auto-calculated, 300 DPI, CMYK, PDF/X-1a for KDP and IngramSpark. No design skills needed.">
+<link rel="canonical" href="https://sparkprep.legenddary.com/cover-designer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legenddary's SparkPrep">
+<meta property="og:title" content="Free AI Book Cover Designer for Self-Publishing | SparkPrep">
+<meta property="og:description" content="Design a print-ready book cover free. Spine auto-calculated, 300 DPI, CMYK, PDF/X-1a. Direct upload to KDP or IngramSpark.">
+<meta property="og:url" content="https://sparkprep.legenddary.com/cover-designer/">
+<meta property="og:image" content="https://sparkprep.legenddary.com/brand/sparkprep-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI Book Cover Designer for Self-Publishing | SparkPrep">
+<meta name="twitter:description" content="Design a print-ready book cover free. Spine auto-calculated, 300 DPI, CMYK. No design software needed.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SparkPrep Cover Designer","applicationCategory":"DesignApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI book cover designer for self-publishing authors. Spine auto-calculated, 300 DPI, CMYK, PDF/X-1a export for KDP and IngramSpark.","url":"https://sparkprep.legenddary.com/cover-designer/","provider":{"@type":"Organization","name":"Legenddary's SparkPrep","url":"https://sparkprep.legenddary.com/"}}</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--yellow:#FFE033;--bg:#000;--card:#0A0A0C;--text:#E8E8E8;--muted:#999;--border:#1a1a1a}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;min-height:100vh}
+  a{color:var(--yellow);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .site{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--border);max-width:1100px;margin:0 auto}
+  .brand img{display:block}
+  nav{display:flex;gap:24px}
+  nav a{color:var(--muted);font-size:14px;font-weight:500}
+  nav a:hover{color:var(--yellow);text-decoration:none}
+  .hide-sm{display:none}
+  @media(min-width:600px){.hide-sm{display:inline}}
+
+  .hero{max-width:900px;margin:0 auto;padding:72px 24px 56px;text-align:center}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:20px}
+  .hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:24px;color:#fff}
+  .hero h1 span{color:var(--yellow)}
+  .hero p.lead{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:640px;margin:0 auto 40px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}
+  .btn-primary{display:inline-block;background:var(--yellow);color:#000;font-weight:800;font-size:1rem;padding:14px 32px;border-radius:6px;transition:opacity .15s}
+  .btn-primary:hover{opacity:.88;text-decoration:none}
+  .btn-secondary{display:inline-block;border:1.5px solid var(--border);color:var(--muted);font-weight:600;font-size:.9rem;padding:13px 24px;border-radius:6px;transition:border-color .15s,color .15s}
+  .btn-secondary:hover{border-color:var(--yellow);color:var(--yellow);text-decoration:none}
+  .cta-note{font-size:.8rem;color:var(--muted)}
+
+  .features{max-width:1100px;margin:0 auto;padding:0 24px 72px}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:32px;text-align:center}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .feat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:28px 24px}
+  .feat-icon{font-size:1.6rem;margin-bottom:14px}
+  .feat h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px}
+  .feat p{font-size:.9rem;color:var(--muted);line-height:1.6}
+
+  /* SPEC BADGES */
+  .specs{max-width:800px;margin:0 auto;padding:0 24px 56px;text-align:center}
+  .specs h2{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:28px}
+  .badge-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .badge{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 18px;font-size:.85rem;font-weight:600;color:var(--text)}
+  .badge span{color:var(--yellow);margin-right:6px}
+
+  .how{max-width:800px;margin:0 auto;padding:0 24px 72px}
+  .how h2{font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:40px;text-align:center}
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{display:flex;gap:20px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--border)}
+  .step:last-child{border-bottom:none}
+  .step-num{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#000;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+  .step-body h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:4px}
+  .step-body p{font-size:.9rem;color:var(--muted)}
+
+  .vs{max-width:900px;margin:0 auto;padding:0 24px 72px}
+  .vs h2{font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:32px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th{padding:12px 16px;text-align:left;font-weight:700;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+  td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text)}
+  td:first-child{font-weight:600;color:#fff}
+  .yes{color:#4ade80;font-weight:700}
+  .no{color:#f87171}
+  .row-hl td{background:#0d0d10}
+
+  .articles{max-width:1100px;margin:0 auto;padding:0 24px 72px}
+  .articles h2{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:24px}
+  .art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .art-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;transition:border-color .15s;display:block}
+  .art-card:hover{border-color:var(--yellow);text-decoration:none}
+  .art-card h3{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:6px}
+  .art-card p{font-size:.82rem;color:var(--muted)}
+
+  .cta-bottom{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 24px;text-align:center}
+  .cta-bottom h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff;margin-bottom:16px}
+  .cta-bottom p{font-size:1rem;color:var(--muted);margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+
+  .site-footer{text-align:center;padding:32px 24px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border)}
+  .site-footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site">
+    <a class="brand" href="/"><img src="/brand/sparkprep-logo-480.png" alt="Legenddary's SparkPrep logo" width="84" height="56"></a>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a class="hide-sm" href="/book-editor/">Book Editor</a>
+      <a href="/">SparkPrep</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Free AI Cover Designer</div>
+  <h1>Design your book cover <span>free</span>.<br>Print-ready in minutes.</h1>
+  <p class="lead">SparkPrep's AI cover designer creates a print-ready book cover for KDP or IngramSpark — spine auto-calculated, 300 DPI, CMYK, PDF/X-1a. No design software, no freelancer, no waiting.</p>
+  <div class="cta-row">
+    <a href="/" class="btn-primary">Design Your Cover Free →</a>
+    <a href="/guides/how-to-make-a-book-cover-free/" class="btn-secondary">See how it works</a>
+  </div>
+  <p class="cta-note">No download · No credit card · Works in your browser</p>
+</section>
+
+<section class="specs">
+  <h2>Everything a publisher requires — handled automatically</h2>
+  <div class="badge-row">
+    <div class="badge"><span>✓</span>300 DPI output</div>
+    <div class="badge"><span>✓</span>CMYK color mode</div>
+    <div class="badge"><span>✓</span>0.125" bleed on all sides</div>
+    <div class="badge"><span>✓</span>Spine width auto-calculated</div>
+    <div class="badge"><span>✓</span>PDF/X-1a format</div>
+    <div class="badge"><span>✓</span>Fonts embedded</div>
+    <div class="badge"><span>✓</span>KDP specs</div>
+    <div class="badge"><span>✓</span>IngramSpark specs</div>
+    <div class="badge"><span>✓</span>Ebook cover included</div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-label">What the cover designer does</div>
+  <div class="grid3">
+    <div class="feat">
+      <div class="feat-icon">🤖</div>
+      <h3>AI generates your cover concept</h3>
+      <p>Enter your title, genre, and description. SparkPrep's AI generates cover designs matched to your genre's visual conventions — thriller, romance, fantasy, nonfiction, children's.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📏</div>
+      <h3>Spine width auto-calculated</h3>
+      <p>Enter your page count and paper type (white or cream). SparkPrep calculates the exact spine width for KDP and IngramSpark separately and resizes your canvas automatically.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🖨️</div>
+      <h3>Print-ready file — not a mockup</h3>
+      <p>The file you download is not a preview. It is a print-ready PDF/X-1a file — CMYK, 300 DPI, bleed correct — ready for direct upload to your publisher's upload portal.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📚</div>
+      <h3>Full wrap: front, spine, and back</h3>
+      <p>The designer builds the complete cover wrap — front cover, spine, and back cover — in one file. Add your back cover description, author bio, and barcode area.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🎨</div>
+      <h3>Genre-matched typography</h3>
+      <p>Fonts, sizing, and color palette are selected for your genre. The title hierarchy is set correctly — readable at thumbnail size, genre-appropriate at full size.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">✅</div>
+      <h3>Preflight before export</h3>
+      <p>Before you download, SparkPrep runs preflight on your cover — checking resolution, bleed, color mode, text safety zones, and file format. Issues are flagged before upload.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>From no cover to print-ready PDF in three steps</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Enter your book details</h3>
+        <p>Title, author name, genre, page count, and paper type (white or cream). SparkPrep calculates the spine width and sets your canvas to the exact correct dimensions for your chosen trim size.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Browse AI-generated cover concepts</h3>
+        <p>SparkPrep generates cover designs in your genre's visual style. Choose a concept and customize — adjust colors, text placement, and layout. Add your back cover copy and author bio.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Run preflight, download PDF, upload</h3>
+        <p>Preflight checks the cover before export. When everything passes, download your print-ready PDF/X-1a and upload directly to KDP or IngramSpark. No design software needed at any point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vs">
+  <h2>SparkPrep vs. the other ways to get a book cover</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Option</th>
+        <th>Cost</th>
+        <th>Turnaround</th>
+        <th>Print-ready</th>
+        <th>Spine auto-calc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-hl">
+        <td>SparkPrep (free)</td>
+        <td>$0</td>
+        <td>Minutes</td>
+        <td class="yes">✓</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>Canva (free tier)</td>
+        <td>$0 (CMYK needs Pro at $120/yr)</td>
+        <td>Hours</td>
+        <td class="no">✗ (RGB default)</td>
+        <td class="no">✗</td>
+      </tr>
+      <tr>
+        <td>Fiverr designer</td>
+        <td>$30–$150</td>
+        <td>3–7 days</td>
+        <td>Usually</td>
+        <td>Varies</td>
+      </tr>
+      <tr>
+        <td>Professional designer</td>
+        <td>$200–$700</td>
+        <td>1–3 weeks</td>
+        <td class="yes">✓</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>Full-service publisher</td>
+        <td>$500–$20,000+</td>
+        <td>2–8 weeks</td>
+        <td>Usually</td>
+        <td>Usually</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="articles">
+  <h2>Free guides for cover design</h2>
+  <div class="art-grid">
+    <a href="/guides/how-to-make-a-book-cover-free/" class="art-card">
+      <h3>How to make a book cover free</h3>
+      <p>What tools exist, what each does, and what SparkPrep does that the others don't.</p>
+    </a>
+    <a href="/guides/book-cover-design-cost/" class="art-card">
+      <h3>How much does book cover design cost?</h3>
+      <p>Real pricing for every option from free to $20,000+.</p>
+    </a>
+    <a href="/guides/book-cover-color-psychology/" class="art-card">
+      <h3>Book cover color psychology</h3>
+      <p>How color choices signal genre and influence buying decisions.</p>
+    </a>
+    <a href="/guides/book-title-psychology-sell-more-books/" class="art-card">
+      <h3>Book title psychology — how naming sells books</h3>
+      <p>The curiosity gap, specificity, and branding formulas behind bestselling titles.</p>
+    </a>
+    <a href="/guides/book-cover-design-for-kdp-ingramspark/" class="art-card">
+      <h3>Book cover specs for KDP and IngramSpark</h3>
+      <p>Exact requirements, spine formulas, and what differs between platforms.</p>
+    </a>
+    <a href="/guides/what-makes-a-good-book-cover/" class="art-card">
+      <h3>What makes a good book cover?</h3>
+      <p>The five elements that separate professional covers from amateur ones.</p>
+    </a>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <h2>Design your book cover free — right now</h2>
+  <p>No design skills needed. AI generates concepts for your genre, spine auto-calculated, print-ready PDF/X-1a for KDP and IngramSpark.</p>
+  <div class="cta-row">
+    <a href="/" class="btn-primary">Open Cover Designer →</a>
+  </div>
+  <p class="cta-note" style="margin-top:12px">Free AI cover designer · 300 DPI · CMYK · Spine auto-calculated · PDF/X-1a</p>
+</section>
+
+<footer class="site-footer">
+  <p><a href="/">Legenddary's SparkPrep</a> · <a href="/book-editor/">Book Editor</a> · <a href="/guides/">Guides</a> · Free AI book cover designer for self-publishing authors.</p>
+</footer>
+
+</body>
+</html>

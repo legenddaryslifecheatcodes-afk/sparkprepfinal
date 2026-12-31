@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Cover Design for KDP and IngramSpark: Exact Specs | SparkPrep</title>
+<meta name="description" content="Exact book cover specs for KDP and IngramSpark — trim size, bleed, spine width calculator, DPI, color mode, and file format requirements.">
+<link rel="canonical" href="https://sparkprep.legenddary.com/guides/book-cover-design-for-kdp-ingramspark/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Legenddary's SparkPrep">
+<meta property="og:title" content="Book Cover Design for KDP and IngramSpark: Exact Specs | SparkPrep">
+<meta property="og:description" content="Exact book cover specs for KDP and IngramSpark — trim size, bleed, spine width calculator, DPI, color mode, and file format requirements.">
+<meta property="og:url" content="https://sparkprep.legenddary.com/guides/book-cover-design-for-kdp-ingramspark/">
+<meta property="og:image" content="https://sparkprep.legenddary.com/brand/sparkprep-og.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://sparkprep.legenddary.com/guides/book-cover-design-for-kdp-ingramspark/#article","headline":"Book cover design for KDP and IngramSpark — exact specs and what differs between them","description":"Exact book cover specs for KDP and IngramSpark — trim size, bleed, spine width calculator, DPI, color mode, and file format requirements.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Legenddary's SparkPrep","url":"https://sparkprep.legenddary.com/"},"publisher":{"@type":"Organization","name":"Legenddary's SparkPrep","logo":{"@type":"ImageObject","url":"https://sparkprep.legenddary.com/brand/sparkprep-logo.png"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between KDP and IngramSpark for cover design?","acceptedAnswer":{"@type":"Answer","text":"KDP and IngramSpark use the same core technical requirements (300 DPI, CMYK, bleed, PDF) but calculate spine width slightly differently and have different minimum and maximum page counts for certain trim sizes. KDP assigns a free ISBN; IngramSpark charges for one or allows you to bring your own. IngramSpark reaches more retailers (bookstores, libraries) while KDP has exclusive Amazon placement advantages if you use KDP Select."}},{"@type":"Question","name":"Does IngramSpark accept the same cover file as KDP?","acceptedAnswer":{"@type":"Answer","text":"Often yes, but not always. The spine width calculation differs between KDP (uses a specific paper weight formula) and IngramSpark (also uses paper weight but their formula can produce a slightly different result). If you use SparkPrep, it calculates the spine width for each platform separately. You should generate a separate cover file for each platform to avoid spine misalignment."}},{"@type":"Question","name":"How do I find the correct spine width for my book?","acceptedAnswer":{"@type":"Answer","text":"Spine width depends on your page count and paper type (white or cream/natural). KDP's spine width for white paper is page count × 0.002252 inches. For cream paper, it is page count × 0.0025 inches. IngramSpark uses different values. SparkPrep calculates spine width automatically for both platforms when you enter your page count and paper type."}}]}]}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/"><img src="/brand/sparkprep-logo-480.png" alt="Legenddary's SparkPrep logo" width="84" height="56"></a>
+  <nav><a href="/guides/">Guides</a><a class="hide-sm" href="/tools/">Free tools</a><a href="/">SparkPrep</a></nav>
+</header>
+<main>
+  <div class="eyebrow"><a href="/guides/" style="color:inherit">Guides</a> · Cover Design</div>
+  <h1>Book cover design for KDP and IngramSpark — exact specs and what differs between them</h1>
+  <p class="note">Updated December 31, 2026 · Legenddary's SparkPrep</p>
+  <p class="lead">KDP and IngramSpark are the two main platforms for self-publishing print books. Each has specific technical requirements for cover files. Here are the exact specs and what differs between them.</p>
+
+  <h2>Requirements that are the same on both platforms</h2>
+  <ul>
+    <li><strong>Minimum 300 DPI</strong> for all images in the cover file</li>
+    <li><strong>CMYK color mode</strong> (not RGB)</li>
+    <li><strong>Bleed:</strong> 0.125 inches on all four edges (left, right, top, bottom)</li>
+    <li><strong>File format:</strong> PDF (PDF/X-1a is recommended and preferred; both platforms accept it)</li>
+    <li><strong>Fonts embedded</strong> in the PDF</li>
+    <li><strong>No crop marks or registration marks</strong> inside the bleed (they handle these internally)</li>
+    <li><strong>No live text in the safety zone:</strong> important text should be at least 0.125 inches inside the trim line to avoid being cut off</li>
+    <li><strong>Cover must be a single file:</strong> the full wrap (front + spine + back) as one flat PDF, with the front cover on the right side, back cover on the left, and spine in the middle</li>
+  </ul>
+
+  <h2>KDP-specific requirements</h2>
+  <ul>
+    <li><strong>Spine width for white paper:</strong> page count × 0.002252 inches</li>
+    <li><strong>Spine width for cream paper:</strong> page count × 0.0025 inches</li>
+    <li><strong>Minimum page count for a spine to show text:</strong> approximately 100 pages on white paper</li>
+    <li><strong>Barcode:</strong> KDP places the barcode automatically on the back cover; leave a white space in the bottom right of the back cover, approximately 2 x 1.2 inches</li>
+    <li><strong>Cover file size limit:</strong> 400 MB</li>
+    <li><strong>Supported trim sizes:</strong> KDP offers a specific list; check their current guidelines for the full list</li>
+  </ul>
+
+  <h2>IngramSpark-specific requirements</h2>
+  <ul>
+    <li><strong>Spine width:</strong> IngramSpark uses a different formula than KDP, based on their specific paper weights. The SparkPrep calculator handles both.</li>
+    <li><strong>Cover template:</strong> IngramSpark provides a downloadable cover template generator at their website that creates the exact canvas size for your specifications</li>
+    <li><strong>File format preference:</strong> PDF/X-1a is specified as the required format for IngramSpark print books</li>
+    <li><strong>Barcode:</strong> IngramSpark places the barcode automatically; leave a white space in the bottom right of the back cover</li>
+    <li><strong>Minimum text height:</strong> IngramSpark requires a minimum 6pt font on the cover</li>
+    <li><strong>Print profiles:</strong> IngramSpark recommends specific ICC color profiles; SparkPrep exports using the correct profile</li>
+  </ul>
+
+  <h2>What happens when the specs are wrong</h2>
+  <p>If your cover file doesn't meet the specs, the platform will reject it with an error message. Common rejection reasons:</p>
+  <ul>
+    <li><strong>"Low resolution image detected"</strong> — one or more images in your cover file is below 300 DPI</li>
+    <li><strong>"Cover dimensions incorrect"</strong> — the spine width, trim size, or bleed is wrong</li>
+    <li><strong>"Text too close to trim edge"</strong> — important text is in the safety zone that may be cut off</li>
+    <li><strong>"Color profile not supported"</strong> — the file is RGB instead of CMYK, or uses an unsupported ICC profile</li>
+    <li><strong>"Fonts not embedded"</strong> — the PDF was exported without embedding fonts</li>
+  </ul>
+  <p>SparkPrep's preflight check runs before export and flags these issues before you upload. It auto-fixes what it can and flags what requires attention.</p>
+
+  <h2>Can you use the same cover for KDP and IngramSpark?</h2>
+  <p>You need a separate cover file for each platform because the spine width calculation differs. If you submit a cover designed for KDP to IngramSpark (or vice versa), the spine may be sized incorrectly, causing the cover to misalign when wrapped around the book. <a href="/">SparkPrep</a> generates separate cover files for each platform from the same design.</p>
+
+  <div class="card"><p style="margin:0"><strong>Generate platform-specific covers free.</strong> <a href="/">SparkPrep's cover designer</a> creates separate print-ready cover files for KDP and IngramSpark, with spine width auto-calculated for each. No design software needed.</p></div>
+
+  <h2>Frequently asked questions</h2>
+  <h3>What is the difference between KDP and IngramSpark for cover design?</h3>
+  <p>Same core requirements (300 DPI, CMYK, bleed, PDF) but different spine width calculations and slightly different platform policies. You need a separate cover file for each. SparkPrep handles this automatically.</p>
+  <h3>Does IngramSpark accept the same cover file as KDP?</h3>
+  <p>Often not — the spine width calculation differs. Submit a separately calculated cover file to each platform to avoid misalignment.</p>
+  <h3>How do I find the correct spine width for my book?</h3>
+  <p>SparkPrep calculates spine width automatically for KDP and IngramSpark when you enter your page count and paper type. Manual formula for KDP white paper: pages × 0.002252 inches.</p>
+</main>
+<footer class="site-footer">
+  <p><a href="/">Legenddary's SparkPrep</a> — Free book editor and cover designer for self-publishing authors.</p>
+</footer>
+</body>
+</html>

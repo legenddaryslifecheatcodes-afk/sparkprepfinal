@@ -33,9 +33,9 @@ export default function Landing() {
             />
           </Link>
 
-          {/* A.P.P.S. quiet identifier — small, matter-of-fact, sets the category */}
-          <p className="mt-6 font-mono-spec text-[11px] tracking-[0.25em] uppercase text-neutral-600" data-testid="hero-apps-label">
-            Legenddary SparkPrep · A.P.P.S. — Automated Publishing Production System
+          {/* A.P.P.S. — plain fact, no styling */}
+          <p className="mt-5 text-xs text-neutral-500" data-testid="hero-apps-label">
+            Legenddary SparkPrep is an A.P.P.S. — Automated Publishing Production System
           </p>
 
           {/* Free tools badges */}

@@ -51,7 +51,7 @@ export default function Landing() {
           {/* Main headline */}
           <h1 className="mt-8" data-testid="hero-title">
             <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.35))" }}>
-              Your Book Starts Here.
+              Start Writing Your Book Here.
             </span>
             <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFE033 0%, #F5D000 60%, #C8A800 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 28px rgba(255,224,51,0.5))" }}>
               Free.
@@ -93,9 +93,22 @@ export default function Landing() {
             <p className="mt-3 text-neutral-300 text-base md:text-lg leading-relaxed">
               Whether you're on page one, halfway through, or finishing your final chapter — pick up where you left off.
             </p>
+            {/* Word import advantages */}
+            <div className="mt-5 space-y-2">
+              {[
+                "SparkPrep automatically reformats your manuscript to match your printer's exact specifications — Amazon KDP, IngramSpark and more.",
+                "AI grammar checking, spell checking and paragraph rephrasing built right in. Fix and polish as you write.",
+                "Get writing ideas and editing suggestions from your AI assistant. No outside tools needed.",
+              ].map((point) => (
+                <div key={point} className="flex gap-3 items-start">
+                  <span className="mt-1 shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-black text-xs font-black" style={{ background: "#FFE033" }}>✓</span>
+                  <p className="text-neutral-300 text-sm md:text-base leading-relaxed">{point}</p>
+                </div>
+              ))}
+            </div>
             <Link
               to="/register"
-              className="mt-5 inline-flex items-center gap-2 font-display font-black italic text-base uppercase text-black rounded-xl px-6 py-3"
+              className="mt-6 inline-flex items-center gap-2 font-display font-black italic text-base uppercase text-black rounded-xl px-6 py-3"
               style={{ background: "#FFE033" }}
             >
               Upload My Manuscript <ArrowRight className="w-5 h-5" aria-hidden="true" />

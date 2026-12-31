@@ -51,7 +51,7 @@ const INTERIOR_FEATURES = [
   "Margins set to Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu's own tables",
   "Chapters, scene breaks, title page and table of contents",
   "Free spell check",
-  "AI spelling, grammar and wording suggestions you accept or skip one by one",
+  "AI spelling, grammar and wording suggestions you accept or skip one by one, free with AI credits: 50 to start, then 10 more every month (members get 500 a month)",
   "Send the pages straight into your Legenddary SparkPrep book for checking and export",
 ];
 
@@ -92,9 +92,10 @@ const EXTRA = {
   "/pricing": {
     h1: "Legenddary SparkPrep pricing",
     text: [
-      "One price covers one book: the cover, the inside pages, or both. You can start with a book check, and what you pay for an audit is credited toward your book.",
+      "One price covers one book: the cover, the inside pages, or both. You can write and design your book free in the book editor and Cover Studio, set up for the publisher you pick. The print-ready files come with buying the book.",
       "Members pay less per book. The membership fee does not include a book, and there is nothing to install.",
       "Every book includes a full check of every page, automatic fixes that are checked a second time, and 14 days of unlimited downloads of your print-ready files. Today's prices load on this page.",
+      "AI help is free with AI credits. The book editor and the cover editor each start you with 50 free AI credits, then 10 more free every month, and members get 500 a month in each.",
     ],
     schema: [breadcrumb("Pricing", "/pricing")],
   },

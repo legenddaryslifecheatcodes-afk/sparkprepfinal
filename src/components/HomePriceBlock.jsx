@@ -100,7 +100,11 @@ export default function HomePriceBlock({ pricing }) {
             <Link to="/audit" className="border border-white text-white hover:bg-white hover:text-black px-7 py-4 font-mono-spec text-xs tracking-widest uppercase flex items-center gap-2 btn-industrial">
               Not sure yet? Get the free audit first
             </Link>
-          ) : null}
+          ) : (
+            <Link to="/interior-studio" className="border border-white text-white hover:bg-white hover:text-black px-7 py-4 font-mono-spec text-xs tracking-widest uppercase flex items-center gap-2 btn-industrial" data-testid="home-free-book">
+              Write and design your book free
+            </Link>
+          )}
         </div>
       </div>
     </section>

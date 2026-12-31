@@ -92,7 +92,7 @@ const EXTRA = {
   "/pricing": {
     h1: "Legenddary SparkPrep pricing",
     text: [
-      "One price covers one book: the cover, the inside pages, or both. You can start with a book check, and what you pay for an audit is credited toward your book.",
+      "One price covers one book: the cover, the inside pages, or both. You can write and design your book free in the book editor and Cover Studio, set up for the publisher you pick. The print-ready files come with buying the book.",
       "Members pay less per book. The membership fee does not include a book, and there is nothing to install.",
       "Every book includes a full check of every page, automatic fixes that are checked a second time, and 14 days of unlimited downloads of your print-ready files. Today's prices load on this page.",
       "AI help is free with AI credits. The book editor and the cover editor each start you with 50 free AI credits, then 10 more free every month, and members get 500 a month in each.",

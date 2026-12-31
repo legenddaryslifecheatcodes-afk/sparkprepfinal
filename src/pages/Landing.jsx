@@ -48,36 +48,57 @@ export default function Landing() {
             </span>
           </div>
 
-          {/* Main headline — keyword-rich h1 for SEO */}
+          {/* Main headline */}
           <h1 className="mt-8" data-testid="hero-title">
             <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.35))" }}>
-              Free Book Editor.
+              Your Book Starts Here.
             </span>
-            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.25))" }}>
-              Free Cover Designer.
-            </span>
-            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.15))" }}>
-              Print-Ready Files.
+            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFE033 0%, #F5D000 60%, #C8A800 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 28px rgba(255,224,51,0.5))" }}>
+              Free.
             </span>
           </h1>
 
-          {/* Descriptor — book editor focused, no check/repair language */}
-          <p className="mt-8 max-w-2xl mx-auto text-lg md:text-xl text-neutral-200 leading-relaxed" data-testid="hero-descriptor">
-            Write your book right here. <strong className="text-white">Free.</strong> No download. No credit card. Open the editor, start your first chapter, and keep going. When you're ready, design your cover and download print-ready files.
+          {/* Subheadline */}
+          <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-neutral-200 leading-relaxed" data-testid="hero-descriptor">
+            Write your first chapter, continue an existing manuscript, or put the finishing touches on your book. Legenddary SparkPrep's free Book Editor lets you work at your own pace.
           </p>
 
-          {/* Primary CTAs */}
+          {/* Dual-path CTAs */}
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            <Link to="/register" className="btn-chrome rounded-xl px-8 py-5 md:py-6 font-display font-black italic text-xl md:text-2xl uppercase flex items-center gap-3 btn-industrial" data-testid="hero-cta-write">
-              <Zap className="w-6 h-6" aria-hidden="true" /> Start Your Book Free <ArrowRight className="w-6 h-6" aria-hidden="true" />
+            <Link
+              to="/register"
+              className="btn-chrome rounded-xl px-8 py-5 md:py-6 font-display font-black italic text-xl md:text-2xl uppercase flex items-center gap-3 btn-industrial"
+              data-testid="hero-cta-write"
+            >
+              <Zap className="w-6 h-6" aria-hidden="true" /> Start My Free Book <ArrowRight className="w-6 h-6" aria-hidden="true" />
             </Link>
             <Link
               to="/register"
-              className="rounded-xl px-8 py-5 font-display font-black italic text-xl uppercase flex items-center gap-2 text-black"
-              style={{ background: "#FFE033", boxShadow: "0 0 18px rgba(255,224,51,0.55), 0 2px 6px rgba(0,0,0,0.5)" }}
-              data-testid="hero-cta-cover"
+              className="rounded-xl px-8 py-5 font-display font-black italic text-xl uppercase flex items-center gap-2 border border-neutral-500 text-white hover:border-white transition-colors"
+              style={{ background: "rgba(255,255,255,0.05)" }}
+              data-testid="hero-cta-upload"
             >
-              Design Your Cover Free
+              Upload My Manuscript
+            </Link>
+          </div>
+
+          {/* Already working on a book? — second path panel */}
+          <div className="mt-10 max-w-2xl mx-auto rounded-2xl border border-neutral-700 p-6 md:p-8 text-left" style={{ background: "#0A0A0C" }} data-testid="hero-upload-panel">
+            <h2 className="font-display font-black italic text-xl md:text-2xl text-white leading-tight">
+              Already working on a book?
+            </h2>
+            <p className="mt-3 text-neutral-300 text-base md:text-lg leading-relaxed">
+              Don't start over. Upload your existing manuscript from <strong className="text-white">Microsoft Word (.docx)</strong> and continue working right here in Legenddary SparkPrep.
+            </p>
+            <p className="mt-3 text-neutral-300 text-base md:text-lg leading-relaxed">
+              Whether you're on page one, halfway through, or finishing your final chapter — pick up where you left off.
+            </p>
+            <Link
+              to="/register"
+              className="mt-5 inline-flex items-center gap-2 font-display font-black italic text-base uppercase text-black rounded-xl px-6 py-3"
+              style={{ background: "#FFE033" }}
+            >
+              Upload My Manuscript <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
           </div>
 
@@ -107,12 +128,12 @@ export default function Landing() {
 
           <ol className="grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What you get with the free book editor" data-testid="hero-points">
             {[
-              { n: 1, h: "Start in Seconds", p: "No download. No install. Open the editor and start writing your first chapter right now. Your draft saves automatically." },
-              { n: 2, h: "224 Cover Templates", p: "Pick a template, add your title and your photo. The editor sizes everything for print automatically. AI helps you design it." },
-              { n: 3, h: "AI Writing Help", p: "Stuck on a sentence? Ask for a suggestion. Fix grammar. Improve your flow. AI assistance is built right into the editor." },
-              { n: 4, h: "Format for Print Automatically", p: "Set your trim size and the editor handles margins, spine width and bleed for Amazon KDP and IngramSpark." },
-              { n: 5, h: "Far Cheaper Than Hiring It Out", p: "A freelance formatter charges $150 to $800. A cover designer charges $200 to $700. Legenddary SparkPrep does both for $74.99 per book. Members pay $49.99." },
-              { n: 6, h: "Download Print-Ready Files", p: "Finished writing? Download your formatted interior and your cover. Upload straight to Amazon KDP or IngramSpark. Done." },
+              { n: 1, h: "Start Your Book Here", p: "Open the editor and start writing right now. No download. No install. No credit card. Your work saves automatically." },
+              { n: 2, h: "Continue an Existing Book", p: "Already writing? Upload your Microsoft Word (.docx) manuscript and keep going right here. Don't start over." },
+              { n: 3, h: "Free Cover Designer", p: "224 templates plus AI design help. Add your title, your name and your image. Sized for print automatically." },
+              { n: 4, h: "AI Writing Assistant", p: "Stuck on a sentence? Get a suggestion. Improve grammar and flow. AI help is built right into the editor." },
+              { n: 5, h: "Format for KDP and IngramSpark", p: "Set your trim size. The editor handles margins, spine width and bleed automatically. Meets print specs." },
+              { n: 6, h: "Download and Publish", p: "Finished? Download your formatted interior and cover. Upload straight to Amazon KDP or IngramSpark. Done." },
             ].map(({ n, h, p }) => (
               <li key={n} className="flex gap-4 rounded-2xl border border-neutral-800 p-5 md:p-6" style={{ background: "#0A0A0C" }}>
                 <span className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-black text-xl md:text-2xl text-black" aria-hidden="true" style={{ background: "linear-gradient(#F0F0F0, #D8D8D8 60%, #9A9A9A)" }}>{n}</span>

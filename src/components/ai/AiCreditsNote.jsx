@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useAiCredits, joinPrice } from "@/lib/aiCredits";
 
 const NAMES = { cover: "cover editor", writing: "book editor" };
+const LOW_AT = { cover: 25, writing: 16 };   // show the "running low" offer below these
 
 // One small box that tells people where they stand with AI credits, right next to the AI buttons.
 // blocked: null | "login" (tried the AI signed out) | "credits" (ran out); message: the server's own words.
@@ -33,8 +34,23 @@ export default function AiCreditsNote({ pool, blocked, message, next }) {
           ? `You've used this month's AI credits for the ${where}. They refill on the 1st.`
           : `You're out of free AI credits for the ${where}. Join the ${joinPrice(data)}/month membership to get ${monthly} credits every month for the book editor and ${monthly} for the cover editor.`)}
         {!data.member && (
-          <> <Link to="/pricing" className="underline font-semibold">Join for {joinPrice(data)}/month</Link></>
+          <> <Link to="/pricing" className="underline font-semibold" data-track="credits-out-join">Join for {joinPrice(data)}/month</Link></>
         )}
+      </div>
+    );
+  }
+  // Running low (owner, 2026-12-31): a free account that can barely afford its next AI use gets one friendly
+  // membership offer right here, the moment it matters most. Cover: under 25 left means no more AI cover artwork.
+  // Book editor: 15 or fewer is about 15 pages of writing help. Members and book owners never see this.
+  if (!data.member && left < (LOW_AT[pool] || 0)) {
+    return (
+      <div className="text-xs p-2.5 border border-[#525252]/50 bg-[#525252]/10 text-neutral-700" data-testid={`ai-credits-low-${pool}`}>
+        <div><strong>Only {left} free AI credit{left === 1 ? "" : "s"} left</strong> for the {where}.{" "}
+          {pool === "cover" && left < 25 ? "That's not enough for another AI cover picture (25 credits). " : ""}
+          You get {offer.free_monthly || 10} more free on the 1st of each month.</div>
+        <div className="mt-1">Members get {monthly} credits every month for the book editor and {monthly} for the cover editor, for {joinPrice(data)}/month.{" "}
+          <Link to="/pricing" className="underline font-semibold" data-track="credits-low-join">Join for {joinPrice(data)}/month</Link>
+        </div>
       </div>
     );
   }

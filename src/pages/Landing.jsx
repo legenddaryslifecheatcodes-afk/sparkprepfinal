@@ -12,17 +12,17 @@ export default function Landing() {
       <SeasonBanner />
       <Nav dark />
 
-      {/* Hero — pure black background, platinum text, red floaters, yellow audit button */}
+      {/* Hero — writer-first: free book editor + free cover designer */}
       <section className="relative overflow-hidden" style={{ background: "#000000" }} data-testid="hero">
 
-        {/* Floating red urgency words */}
-        <span aria-hidden="true" className="float-audit-word" style={{ left: "7%",  bottom: "12%", "--rot": "-8deg",  "--dur": "9s",  "--delay": "0s"   }}>FREE AUDIT</span>
-        <span aria-hidden="true" className="float-audit-word" style={{ left: "80%", bottom: "5%",  "--rot": "5deg",   "--dur": "11s", "--delay": "2.5s" }}>ENDS DEC 31</span>
-        <span aria-hidden="true" className="float-audit-word" style={{ left: "18%", bottom: "3%",  "--rot": "-4deg",  "--dur": "8s",  "--delay": "5s"   }}>FREE AUDIT</span>
-        <span aria-hidden="true" className="float-audit-word" style={{ left: "60%", bottom: "18%", "--rot": "9deg",   "--dur": "13s", "--delay": "1s"   }}>ENDS DEC 31</span>
+        {/* Floating decorative words */}
+        <span aria-hidden="true" className="float-audit-word" style={{ left: "7%",  bottom: "12%", "--rot": "-8deg",  "--dur": "9s",  "--delay": "0s"   }}>WRITE FREE</span>
+        <span aria-hidden="true" className="float-audit-word" style={{ left: "80%", bottom: "5%",  "--rot": "5deg",   "--dur": "11s", "--delay": "2.5s" }}>DESIGN FREE</span>
+        <span aria-hidden="true" className="float-audit-word" style={{ left: "18%", bottom: "3%",  "--rot": "-4deg",  "--dur": "8s",  "--delay": "5s"   }}>PRINT READY</span>
+        <span aria-hidden="true" className="float-audit-word" style={{ left: "60%", bottom: "18%", "--rot": "9deg",   "--dur": "13s", "--delay": "1s"   }}>SELF PUBLISH</span>
 
         <div className="relative max-w-5xl mx-auto px-5 pt-12 md:pt-16 pb-16 text-center">
-          {/* Single logo — no SparkPrepLogo component, just the image */}
+          {/* Logo */}
           <Link to="/" className="block w-fit mx-auto" data-testid="hero-brand-logo">
             <img
               alt="Legenddary SparkPrep — The Evolution of Self Publishing"
@@ -33,39 +33,89 @@ export default function Landing() {
             />
           </Link>
 
-          {/* Yellow Free Audit badge — bright, urgent */}
-          <div className="mt-6 flex justify-center">
-            <Link
-              to="/audit"
-              className="inline-flex items-center gap-2 font-mono-spec font-bold text-sm tracking-[0.2em] uppercase text-black px-8 py-3"
-              style={{ background: "#FFE033", boxShadow: "0 0 20px rgba(255,224,51,0.6), 0 2px 8px rgba(0,0,0,0.5)" }}
-              data-testid="hero-tag"
-            >
-              Free Book Check
-            </Link>
+          {/* Free tools badges */}
+          <div className="mt-6 flex justify-center flex-wrap gap-3" data-testid="hero-tools-badges">
+            <span className="inline-flex items-center font-mono-spec font-bold text-sm tracking-[0.2em] uppercase text-black px-6 py-3" style={{ background: "#FFE033" }}>
+              Free Book Editor
+            </span>
+            <span className="inline-flex items-center font-mono-spec font-bold text-sm tracking-[0.2em] uppercase text-black px-6 py-3" style={{ background: "#FFE033" }}>
+              Free Cover Designer
+            </span>
           </div>
 
-          <h1 className="mt-6" data-testid="hero-title">
-            <span className="block mb-3 font-display font-black italic text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight" data-testid="hero-check-line">
-              Free KDP &amp; IngramSpark Book Check
-            </span>
+          {/* Main headline — keyword-rich h1 for SEO */}
+          <h1 className="mt-8" data-testid="hero-title">
             <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.35))" }}>
-              A.P.P.S.
+              Free Book Editor.
             </span>
-            <span className="block mt-1 font-display font-black italic text-2xl sm:text-3xl md:text-4xl tracking-tight leading-tight" style={{ color: "#E8E8E8" }}>
-              Automated Publishing Production System
+            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.25))" }}>
+              Free Cover Designer.
+            </span>
+            <span className="block font-display font-black italic tracking-tight leading-none text-[3.25rem] sm:text-[4.75rem] md:text-[6rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 30%, #C0C0C0 65%, #888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 24px rgba(255,255,255,0.15))" }}>
+              Print-Ready Files.
             </span>
           </h1>
 
+          {/* Descriptor — short sentences, keyword-rich for SEO */}
+          <p className="mt-8 max-w-2xl mx-auto text-lg md:text-xl text-neutral-200 leading-relaxed" data-testid="hero-descriptor">
+            <strong className="text-white">Legenddary SparkPrep</strong> is a free book editor and cover designer for self-publishing authors. Write your book here. Design your cover here. Then our <strong className="text-white">A.P.P.S.</strong> checks and fixes your files for Amazon KDP and IngramSpark. One place. From idea to print-ready.
+          </p>
 
-          <ol className="mt-12 grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
+          {/* Primary CTAs */}
+          <div className="mt-8 flex flex-wrap gap-4 justify-center">
+            <Link to="/register" className="btn-chrome rounded-xl px-8 py-5 md:py-6 font-display font-black italic text-xl md:text-2xl uppercase flex items-center gap-3 btn-industrial" data-testid="hero-cta-write">
+              <Zap className="w-6 h-6" aria-hidden="true" /> Start Writing Free <ArrowRight className="w-6 h-6" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/register"
+              className="rounded-xl px-8 py-5 font-display font-black italic text-xl uppercase flex items-center gap-2 text-black"
+              style={{ background: "#FFE033", boxShadow: "0 0 18px rgba(255,224,51,0.55), 0 2px 6px rgba(0,0,0,0.5)" }}
+              data-testid="hero-cta-cover"
+            >
+              Design a Cover Free
+            </Link>
+          </div>
+
+          {/* Anchor hint for people with a finished manuscript */}
+          <p className="mt-5 text-sm text-neutral-500">
+            Already have a finished manuscript?{" "}
+            <a href="#manuscript-check" className="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors">Check it free below ↓</a>
+          </p>
+
+          {/* Mock book editor — mid-writing visual */}
+          <div className="mt-14 max-w-2xl mx-auto text-left border border-neutral-800 rounded-2xl overflow-hidden" style={{ background: "#0A0A0C" }} aria-hidden="true" data-testid="hero-editor-mock">
+            <div className="border-b border-neutral-800 px-4 py-3 flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full" style={{ background: "#FF5F57" }}></div>
+              <div className="w-3 h-3 rounded-full" style={{ background: "#FFBD2E" }}></div>
+              <div className="w-3 h-3 rounded-full" style={{ background: "#28C840" }}></div>
+              <span className="ml-3 text-xs text-neutral-500 font-mono-spec tracking-widest uppercase">chapter-1-draft.txt — Legenddary SparkPrep Editor</span>
+            </div>
+            <div className="px-6 py-6 font-mono text-sm text-neutral-300 leading-7">
+              <p className="text-neutral-600 text-xs uppercase tracking-widest mb-4">Chapter One</p>
+              <p>The morning light broke through the window and cast long shadows across the floor. Sarah had been awake for hours, her notebook filled with everything she could not say out loud.</p>
+              <p className="mt-4">She reached for her pen and wrote: <span className="text-white font-semibold">"I am done waiting for someone else to tell my story."</span><span className="inline-block w-[2px] h-[1.1em] bg-[#FFE033] ml-[2px] align-middle animate-pulse"></span></p>
+            </div>
+          </div>
+
+          {/* APPS identifier — secondary, for people who want to know more */}
+          <p className="mt-8 font-mono-spec text-xs tracking-widest uppercase text-neutral-600" data-testid="hero-apps-id">
+            Legenddary SparkPrep · A.P.P.S. — Automated Publishing Production System ·{" "}
+            <a href="/automated-publishing-production-system/" className="hover:text-neutral-400 transition-colors">What is that?</a>
+          </p>
+
+          {/* Anchor for "already have a manuscript" section */}
+          <div id="manuscript-check" className="mt-16 scroll-mt-8">
+            <p className="font-mono-spec text-xs tracking-widest uppercase text-neutral-500 mb-6">[ Already have a manuscript? Here is what happens next. ]</p>
+          </div>
+
+          <ol className="grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
             {[
-              { n: 1, h: "Free Book Check", p: "Use our free book check before December 31. It looks at your whole cover and the first page of your inside pages for problems that get files rejected by Amazon KDP and IngramSpark. No account and no credit card, just your email." },
-              { n: 2, h: "Finds the Problems", p: "The Legenddary SparkPrep A.P.P.S. looks through your book files for print problems, from missing bleed to the wrong spine width, so you know what needs attention before you submit." },
-              { n: 3, h: "Fixes Them and Checks Again", p: "Finding problems is only the start. The A.P.P.S. fixes what it safely can, then checks each fix a second time, so your files line up with the printer's rules." },
-              { n: 4, h: "Write, Design and Export in One Place", p: "Write and edit your book with the built-in editor. Make a cover with AI help or start from one of 224 templates. Format your pages and download print-ready files, all in one place." },
-              { n: 5, h: "Costs Far Less Than Hiring It Out", p: "Why pay hundreds or thousands for separate publishing services? Legenddary SparkPrep gives you the tools, the checks and the fixes for $74.99 per book. Members pay $49.99 (membership is $9.99/month)." },
-              { n: 6, h: "Built for Every Major Printer", p: "The A.P.P.S. knows the print rules of Amazon KDP, IngramSpark, Barnes & Noble Press and Lulu. It checks your files against each one's rules before you submit." },
+              { n: 1, h: "Free Book Check", p: "Check your book before you submit. It scans your cover and interior for errors that get files rejected by Amazon KDP and IngramSpark. No account required. Just your email." },
+              { n: 2, h: "Finds Every Problem", p: "The Legenddary SparkPrep A.P.P.S. scans your files for print errors. Missing bleed. Wrong spine width. Low-resolution images. You see every issue before you upload." },
+              { n: 3, h: "Fixes Them. Checks Again.", p: "Finding problems is only half the job. The A.P.P.S. fixes what it safely can. Then it checks again. Your files either pass or you know exactly why." },
+              { n: 4, h: "Write, Design and Export Here", p: "Write your book with the built-in book editor. Design a cover with 224 templates or AI. Format your pages. Download print-ready files. No outside tools needed." },
+              { n: 5, h: "Far Cheaper Than Freelancers", p: "A freelance formatter charges $150 to $800. A cover designer charges $200 to $700. Legenddary SparkPrep does both for $74.99 per book. Members pay $49.99." },
+              { n: 6, h: "Every Major Printer, Covered", p: "The A.P.P.S. knows the specs for Amazon KDP, IngramSpark, Barnes & Noble Press, and Lulu. It checks your files against each printer. One pass covers every platform." },
             ].map(({ n, h, p }) => (
               <li key={n} className="flex gap-4 rounded-2xl border border-neutral-800 p-5 md:p-6" style={{ background: "#0A0A0C" }}>
                 <span className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-black text-xl md:text-2xl text-black" aria-hidden="true" style={{ background: "linear-gradient(#F0F0F0, #D8D8D8 60%, #9A9A9A)" }}>{n}</span>

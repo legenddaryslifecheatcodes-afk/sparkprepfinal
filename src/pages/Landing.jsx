@@ -61,15 +61,15 @@ export default function Landing() {
             </span>
           </h1>
 
-          {/* Descriptor — short sentences, keyword-rich for SEO */}
+          {/* Descriptor — book editor focused, no check/repair language */}
           <p className="mt-8 max-w-2xl mx-auto text-lg md:text-xl text-neutral-200 leading-relaxed" data-testid="hero-descriptor">
-            <strong className="text-white">Legenddary SparkPrep</strong> is a free book editor and cover designer for self-publishing authors. Write your book here. Design your cover here. Then our <strong className="text-white">A.P.P.S.</strong> checks and fixes your files for Amazon KDP and IngramSpark. One place. From idea to print-ready.
+            Write your book right here. <strong className="text-white">Free.</strong> No download. No credit card. Open the editor, start your first chapter, and keep going. When you're ready, design your cover and download print-ready files.
           </p>
 
           {/* Primary CTAs */}
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
             <Link to="/register" className="btn-chrome rounded-xl px-8 py-5 md:py-6 font-display font-black italic text-xl md:text-2xl uppercase flex items-center gap-3 btn-industrial" data-testid="hero-cta-write">
-              <Zap className="w-6 h-6" aria-hidden="true" /> Start Writing Free <ArrowRight className="w-6 h-6" aria-hidden="true" />
+              <Zap className="w-6 h-6" aria-hidden="true" /> Start Your Book Free <ArrowRight className="w-6 h-6" aria-hidden="true" />
             </Link>
             <Link
               to="/register"
@@ -77,15 +77,9 @@ export default function Landing() {
               style={{ background: "#FFE033", boxShadow: "0 0 18px rgba(255,224,51,0.55), 0 2px 6px rgba(0,0,0,0.5)" }}
               data-testid="hero-cta-cover"
             >
-              Design a Cover Free
+              Design Your Cover Free
             </Link>
           </div>
-
-          {/* Anchor hint for people with a finished manuscript */}
-          <p className="mt-5 text-sm text-neutral-500">
-            Already have a finished manuscript?{" "}
-            <a href="#manuscript-check" className="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors">Check it free below ↓</a>
-          </p>
 
           {/* Mock book editor — mid-writing visual */}
           <div className="mt-14 max-w-2xl mx-auto text-left border border-neutral-800 rounded-2xl overflow-hidden" style={{ background: "#0A0A0C" }} aria-hidden="true" data-testid="hero-editor-mock">
@@ -108,19 +102,17 @@ export default function Landing() {
             <a href="/automated-publishing-production-system/" className="hover:text-neutral-400 transition-colors">What is that?</a>
           </p>
 
-          {/* Anchor for "already have a manuscript" section */}
-          <div id="manuscript-check" className="mt-16 scroll-mt-8">
-            <p className="font-mono-spec text-xs tracking-widest uppercase text-neutral-500 mb-6">[ Already have a manuscript? Here is what happens next. ]</p>
-          </div>
+          {/* Book editor features — no check/repair language */}
+          <div id="manuscript-check" className="mt-16 scroll-mt-8"></div>
 
-          <ol className="grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What Legenddary SparkPrep does" data-testid="hero-points">
+          <ol className="grid md:grid-cols-2 gap-4 md:gap-5 text-left" aria-label="What you get with the free book editor" data-testid="hero-points">
             {[
-              { n: 1, h: "Free Book Check", p: "Check your book before you submit. It scans your cover and interior for errors that get files rejected by Amazon KDP and IngramSpark. No account required. Just your email." },
-              { n: 2, h: "Finds Every Problem", p: "The Legenddary SparkPrep A.P.P.S. scans your files for print errors. Missing bleed. Wrong spine width. Low-resolution images. You see every issue before you upload." },
-              { n: 3, h: "Fixes Them. Checks Again.", p: "Finding problems is only half the job. The A.P.P.S. fixes what it safely can. Then it checks again. Your files either pass or you know exactly why." },
-              { n: 4, h: "Write, Design and Export Here", p: "Write your book with the built-in book editor. Design a cover with 224 templates or AI. Format your pages. Download print-ready files. No outside tools needed." },
-              { n: 5, h: "Far Cheaper Than Freelancers", p: "A freelance formatter charges $150 to $800. A cover designer charges $200 to $700. Legenddary SparkPrep does both for $74.99 per book. Members pay $49.99." },
-              { n: 6, h: "Every Major Printer, Covered", p: "The A.P.P.S. knows the specs for Amazon KDP, IngramSpark, Barnes & Noble Press, and Lulu. It checks your files against each printer. One pass covers every platform." },
+              { n: 1, h: "Start in Seconds", p: "No download. No install. Open the editor and start writing your first chapter right now. Your draft saves automatically." },
+              { n: 2, h: "224 Cover Templates", p: "Pick a template, add your title and your photo. The editor sizes everything for print automatically. AI helps you design it." },
+              { n: 3, h: "AI Writing Help", p: "Stuck on a sentence? Ask for a suggestion. Fix grammar. Improve your flow. AI assistance is built right into the editor." },
+              { n: 4, h: "Format for Print Automatically", p: "Set your trim size and the editor handles margins, spine width and bleed for Amazon KDP and IngramSpark." },
+              { n: 5, h: "Far Cheaper Than Hiring It Out", p: "A freelance formatter charges $150 to $800. A cover designer charges $200 to $700. Legenddary SparkPrep does both for $74.99 per book. Members pay $49.99." },
+              { n: 6, h: "Download Print-Ready Files", p: "Finished writing? Download your formatted interior and your cover. Upload straight to Amazon KDP or IngramSpark. Done." },
             ].map(({ n, h, p }) => (
               <li key={n} className="flex gap-4 rounded-2xl border border-neutral-800 p-5 md:p-6" style={{ background: "#0A0A0C" }}>
                 <span className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-black text-xl md:text-2xl text-black" aria-hidden="true" style={{ background: "linear-gradient(#F0F0F0, #D8D8D8 60%, #9A9A9A)" }}>{n}</span>

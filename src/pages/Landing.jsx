@@ -22,8 +22,13 @@ export default function Landing() {
         <span aria-hidden="true" className="float-audit-word" style={{ left: "60%", bottom: "18%", "--rot": "9deg",   "--dur": "13s", "--delay": "1s"   }}>SELF PUBLISH</span>
 
         <div className="relative max-w-5xl mx-auto px-5 pt-12 md:pt-16 pb-16 text-center">
+          {/* A.P.P.S. — top of hero, above logo, states the category */}
+          <p className="text-sm text-neutral-400" data-testid="hero-apps-label">
+            Legenddary SparkPrep is an A.P.P.S. — Automated Publishing Production System
+          </p>
+
           {/* Logo */}
-          <Link to="/" className="block w-fit mx-auto" data-testid="hero-brand-logo">
+          <Link to="/" className="block w-fit mx-auto mt-6" data-testid="hero-brand-logo">
             <img
               alt="Legenddary SparkPrep — The Evolution of Self Publishing"
               className="mx-auto h-[220px] sm:h-[280px] md:h-[340px] w-auto object-contain"
@@ -32,11 +37,6 @@ export default function Landing() {
               src="/brand/sparkprep-logo-platinum.webp"
             />
           </Link>
-
-          {/* A.P.P.S. — present and defining, not the lead */}
-          <p className="mt-5 text-sm text-neutral-400" data-testid="hero-apps-label">
-            Legenddary SparkPrep is an A.P.P.S. — Automated Publishing Production System
-          </p>
 
           {/* Free tools badges */}
           <div className="mt-6 flex justify-center flex-wrap gap-3" data-testid="hero-tools-badges">

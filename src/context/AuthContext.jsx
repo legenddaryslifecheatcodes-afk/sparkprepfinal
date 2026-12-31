@@ -33,8 +33,8 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
-  const register = async (email, password, name) => {
-    const { data } = await api.post("/auth/register", { email, password, name });
+  const register = async (email, password, name, invite) => {
+    const { data } = await api.post("/auth/register", invite ? { email, password, name, invite } : { email, password, name });
     if (data.token) localStorage.setItem("sp_token", data.token);
     setUser(data.user);
     return data.user;

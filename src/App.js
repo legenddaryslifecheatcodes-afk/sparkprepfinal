@@ -19,6 +19,8 @@ import PaymentCancel from "@/pages/PaymentCancel";
 import BetaRedeem from "@/pages/BetaRedeem";
 import BetaFeedback from "@/pages/BetaFeedback";
 import AdminBeta from "@/pages/AdminBeta";
+import BookEditorEntry from "@/pages/BookEditorEntry";
+import CoverDesignerEntry from "@/pages/CoverDesignerEntry";
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -78,6 +80,8 @@ export default function App() {
           <Route path="/account" element={<Protected><Account /></Protected>} />
           <Route path="/payment/success" element={<PaymentSuccess />} />
           <Route path="/payment/cancel" element={<PaymentCancel />} />
+          <Route path="/book-editor" element={<BookEditorEntry />} />
+          <Route path="/cover-designer" element={<CoverDesignerEntry />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </BrowserRouter>

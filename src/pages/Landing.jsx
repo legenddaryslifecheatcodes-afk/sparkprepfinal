@@ -27,15 +27,35 @@ export default function Landing() {
             Legenddary SparkPrep is an A.P.P.S. — Automated Publishing Production System
           </p>
 
-          {/* Logo */}
-          <Link to="/" className="block w-fit mx-auto mt-6" data-testid="hero-brand-logo">
-            <img
-              alt="Legenddary SparkPrep — The Evolution of Self Publishing"
-              className="mx-auto h-[220px] sm:h-[280px] md:h-[340px] w-auto object-contain"
-              draggable="false"
-              fetchPriority="high"
-              src="/brand/sparkprep-logo-platinum.webp"
-            />
+          {/* Logo — text lockup: Legenddary larger, SparkPrep smaller */}
+          <Link to="/" className="block w-fit mx-auto mt-6 text-center leading-none select-none" data-testid="hero-brand-logo" aria-label="Legenddary SparkPrep — The Evolution of Self Publishing">
+            {/* LEGENDDARY — dominant brand name, large */}
+            <div
+              className="font-display font-black italic tracking-tight text-[4.25rem] sm:text-[5.75rem] md:text-[7.5rem]"
+              style={{
+                background: "linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 20%, #D8D8D8 50%, #A8A8A8 80%, #707070 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: "drop-shadow(0 0 32px rgba(255,255,255,0.45))",
+              }}
+            >
+              LEGENDDARY
+            </div>
+            {/* SPARKPREP — product name, noticeably smaller */}
+            <div
+              className="font-display font-black italic tracking-[0.12em] text-[2.5rem] sm:text-[3.25rem] md:text-[4.25rem]"
+              style={{
+                background: "linear-gradient(180deg, #E0E0E0 0%, #C0C0C0 40%, #909090 75%, #686868 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              SPARKPREP
+            </div>
+            {/* Tagline */}
+            <div className="font-mono-spec text-[0.58rem] sm:text-[0.65rem] tracking-[0.45em] uppercase text-neutral-500 mt-2">
+              The Evolution of Self Publishing
+            </div>
           </Link>
 
           {/* Free tools badges */}

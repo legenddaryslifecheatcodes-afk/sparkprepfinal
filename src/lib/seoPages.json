@@ -34,5 +34,13 @@
   "/ebook-check": {
     "title": "Free EPUB Checker and Fixer for Your Ebook | Legenddary SparkPrep",
     "description": "Upload your EPUB and see what's wrong in plain English. Legenddary SparkPrep fixes what it safely can and gives you the repaired ebook. Free, with no sign-up."
+  },
+  "/coverdesigner": {
+    "title": "Free Book Cover Designer Online | Legenddary SparkPrep",
+    "description": "Design your book cover free in your browser: front, spine and back sized for KDP, IngramSpark, Barnes & Noble and Lulu. 30 free designs, 333 fonts and AI help."
+  },
+  "/bookeditor": {
+    "title": "Free Book Editor for Self-Publishers | Legenddary SparkPrep",
+    "description": "Write your book or bring in your Word file and watch real printed pages build as you type. Free spell check, 11 book styles and sizes for KDP, IngramSpark, B&N and Lulu."
   }
 }

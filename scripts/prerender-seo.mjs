@@ -73,6 +73,31 @@ const EXTRA = {
       breadcrumb("Interior Studio", "/interior-studio"),
     ],
   },
+  // Direct addresses (Trey, 2026-12-31): /coverdesigner opens Cover Studio and /bookeditor opens Interior Studio.
+  "/coverdesigner": {
+    h1: "Free book cover designer: design your cover right here",
+    text: [
+      "This page is the cover designer itself. Pick your printer and book size, choose one of the free designs or start blank, and type your title. Front, spine and back are on one canvas, with the bleed, trim and safe lines drawn for you.",
+      "It is part of Legenddary SparkPrep, the A.P.P.S. (Automated Publishing Production System). Designing is free and needs no sign-up. The print-ready cover file comes with the book.",
+    ],
+    features: COVER_FEATURES,
+    schema: [
+      studioApp("Legenddary SparkPrep Book Cover Designer", "DesignApplication", PAGES["/coverdesigner"].description, COVER_FEATURES),
+      breadcrumb("Book Cover Designer", "/coverdesigner"),
+    ],
+  },
+  "/bookeditor": {
+    h1: "Free book editor: write and format your book right here",
+    text: [
+      "This page is the book editor itself. Type your book or bring in a Word file, pick a book style, and see the real printed pages beside you as you write. Page size and margins follow KDP, IngramSpark, Barnes & Noble or Lulu.",
+      "It is part of Legenddary SparkPrep, the A.P.P.S. (Automated Publishing Production System). Writing and formatting are free and need no sign-up. The print-ready book file comes with the book.",
+    ],
+    features: INTERIOR_FEATURES,
+    schema: [
+      studioApp("Legenddary SparkPrep Book Editor", "DesignApplication", PAGES["/bookeditor"].description, INTERIOR_FEATURES),
+      breadcrumb("Book Editor", "/bookeditor"),
+    ],
+  },
   "/specs": {
     h1: "Print specs library: KDP, IngramSpark, Barnes & Noble and Lulu",
     text: [
@@ -129,6 +154,8 @@ const EXTRA = {
 };
 
 const NAV = [
+  link("/coverdesigner", "Free book cover designer"),
+  link("/bookeditor", "Free book editor"),
   link("/cover-studio", "Cover Studio: free book cover maker"),
   link("/interior-studio", "Interior Studio: free book formatting tool"),
   link("/audit", "Print Failure Audit"),

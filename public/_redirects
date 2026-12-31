@@ -29,3 +29,7 @@
 /admin/* /app 200
 /beta/* /app 200
 /payment/* /app 200
+/cover-designer /coverdesigner 301
+/cover-designer/ /coverdesigner 301
+/book-editor /bookeditor 301
+/book-editor/ /bookeditor 301

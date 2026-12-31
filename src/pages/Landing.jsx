@@ -33,8 +33,8 @@ export default function Landing() {
             />
           </Link>
 
-          {/* A.P.P.S. — plain fact, no styling */}
-          <p className="mt-5 text-xs text-neutral-500" data-testid="hero-apps-label">
+          {/* A.P.P.S. — present and defining, not the lead */}
+          <p className="mt-5 text-sm text-neutral-400" data-testid="hero-apps-label">
             Legenddary SparkPrep is an A.P.P.S. — Automated Publishing Production System
           </p>
 

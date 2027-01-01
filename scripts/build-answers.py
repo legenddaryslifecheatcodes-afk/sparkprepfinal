@@ -9,8 +9,8 @@ QA = [
   "Check five things before you upload: the page size matches your trim size, the cover art runs 0.125 inch past every edge (bleed), text stays inside the margins, every picture is 300 DPI, and every font is built into the PDF. Legenddary SparkPrep's free audit checks all of this for you in minutes.",
   [("/audit","Free book file audit"),("/free-manuscript-checklist/","Free manuscript checklist")]),
  ("free-kdp-checker","Is there a free KDP file checker?",
-  "Yes. Through December 31, 2026, Legenddary SparkPrep's book file audit is free with no sign-up. It checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.",
-  [("/audit","Start the free audit")]),
+  "Yes. Legenddary SparkPrep's spine width, margin and DPI checkers are free every day, and its low-cost book file audit checks your whole cover and 1 inside page and shows every problem that could get your book rejected by Amazon KDP or IngramSpark, where it is, and the rule it breaks.",
+  [("/audit","Check my book")]),
  ("kdp-rejected","Why did KDP reject my book?",
   "Most KDP rejections come from a few file problems: art that doesn't reach into the bleed, text too close to the edge, a cover that's the wrong size for your page count, blurry pictures under 300 DPI, or fonts that aren't embedded. The rejection email names the problem; each one has a short fix.",
   [("/guides/fix-cover-bleed-error/","Fix a bleed error"),("/guides/fix-kdp-margin-error/","Fix a KDP margin error"),("/guides/fix-cover-wrong-size/","Fix a wrong cover size")]),
@@ -51,7 +51,7 @@ QA = [
   "Set Word's paper size to your trim size, use mirror margins with the right inside margin for your page count, turn off picture compression, and save as a PDF with fonts embedded. Then check the PDF against your printer's rules before you upload it.",
   [("/guides/export-print-ready-pdf-from-word/","Export a print-ready PDF from Word"),("/free-book-formatting-guide/","Free book formatting guide")]),
  ("cost","How much does it cost to get a book print-ready?",
-  "Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. Legenddary SparkPrep's audit is free through December 31, 2026, and a full book with fixes and print-ready files costs far less than freelancers.",
+  "Hiring freelancers usually costs the most: Reedsy's figures put a professional cover at a median of about $930 and interior formatting at about $800, roughly $1,730 for both. Doing it yourself is free but risky. Legenddary SparkPrep's book editor and cover designer are free, and a full book with fixes and print-ready files costs far less than freelancers.",
   [("/pricing","Legenddary SparkPrep prices"),("/guides/sparkprep-vs-hiring-a-freelancer/","Legenddary SparkPrep vs hiring a freelancer")]),
  ("free-cover","Can I make a book cover for free?",
   "Yes. Legenddary SparkPrep's Cover Studio is a free cover maker with 30 free cover designs (members get over 70 more) and 333 fonts, sized to your printer's real cover rules, including the spine. Designing is free. The print-ready cover file comes with a Legenddary SparkPrep book.",
@@ -133,8 +133,8 @@ page = f'''<!doctype html>
 {chr(10).join(body)}
   <section class="cta">
     <h2>Not sure if your book is ready?</h2>
-    <p>Upload your cover or pages and Legenddary SparkPrep checks them against your printer's own rules, explains every problem in plain English and shows you where it is. Free through December 31, 2026. No sign-up.</p>
-    <a class="btn" href="/audit">Check my book for free</a>
+    <p>Upload your cover or pages and Legenddary SparkPrep checks them against your printer's own rules, explains every problem in plain English and shows you where it is. Still writing? <a href='/bookeditor'>Start writing free</a> in the book editor.</p>
+    <a class="btn" href="/audit">Check my book</a>
     <a class="btn ghost" href="/guides/">Read the fix guides</a>
   </section>
   <p class="note">Legenddary SparkPrep is an independent tool and is not affiliated with Amazon KDP, IngramSpark, Barnes &amp; Noble Press or Lulu. Printer numbers on this page come from each printer's own published rules; check their help pages if they change.</p>

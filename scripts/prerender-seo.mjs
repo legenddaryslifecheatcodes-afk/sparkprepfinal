@@ -78,7 +78,7 @@ const EXTRA = {
     h1: "Free book cover designer: design your cover right here",
     text: [
       "This page is the cover designer itself. Pick your printer and book size, choose one of the free designs or start blank, and type your title. Front, spine and back are on one canvas, with the bleed, trim and safe lines drawn for you.",
-      "It is part of Legenddary SparkPrep, the A.P.P.S. (Automated Publishing Production System). Designing is free and needs no sign-up. The print-ready cover file comes with the book.",
+      "It is part of Legenddary SparkPrep, the A.P.P.S. (Automated Publishing Production System). Designing is free with a free account. The print-ready cover file comes with buying the book.",
     ],
     features: COVER_FEATURES,
     schema: [
@@ -90,7 +90,7 @@ const EXTRA = {
     h1: "Free book editor: write and format your book right here",
     text: [
       "This page is the book editor itself. Type your book or bring in a Word file, pick a book style, and see the real printed pages beside you as you write. Page size and margins follow KDP, IngramSpark, Barnes & Noble or Lulu.",
-      "It is part of Legenddary SparkPrep, the A.P.P.S. (Automated Publishing Production System). Writing and formatting are free and need no sign-up. The print-ready book file comes with the book.",
+      "It is part of Legenddary SparkPrep, the A.P.P.S. (Automated Publishing Production System). Writing and formatting are free with a free account, and AI help fixes spelling and grammar and helps with your wording. The print-ready book file comes with buying the book.",
     ],
     features: INTERIOR_FEATURES,
     schema: [

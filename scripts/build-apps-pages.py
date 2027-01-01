@@ -247,9 +247,9 @@ d_body = f'''  <div class="eyebrow">Official definition · First published Novem
   </ul>
 
   <section class="cta">
-    <h2>See an A.P.P.S. check your book, free</h2>
-    <p>Upload your cover or inside pages. Legenddary SparkPrep shows every problem, where it is and the printer rule it breaks. Free through December 31, 2026. No sign-up.</p>
-    <a class="btn" href="/audit" data-next-step="Start here">Check my book for free</a>
+    <h2>See an A.P.P.S. check your book</h2>
+    <p>Upload your cover or inside pages. Legenddary SparkPrep shows every problem, where it is and the printer rule it breaks. Still writing? <a href='/bookeditor'>Start writing free</a> in the book editor.</p>
+    <a class="btn" href="/audit" data-next-step="Start here">Check my book</a>
     <a class="btn ghost" href="/apps-vs-traditional-publishing-software/">Why it's different</a>
   </section>
 '''
@@ -345,9 +345,9 @@ a_body = f'''  <div class="eyebrow">Article · The A.P.P.S. category</div>
   </ul>
 
   <section class="cta">
-    <h2>Try it on your own book, free</h2>
-    <p>Upload your cover or inside pages and see every problem, where it is and the printer rule it breaks. Free through December 31, 2026. No sign-up.</p>
-    <a class="btn" href="/audit" data-next-step="Start here">Check my book for free</a>
+    <h2>Try it on your own book</h2>
+    <p>Upload your cover or inside pages and see every problem, where it is and the printer rule it breaks. Still writing? <a href='/bookeditor'>Start writing free</a> in the book editor.</p>
+    <a class="btn" href="/audit" data-next-step="Start here">Check my book</a>
     <a class="btn ghost" href="/automated-publishing-production-system/">Read the definition</a>
   </section>
 '''
@@ -404,8 +404,8 @@ g_body = f'''  <div class="eyebrow">Glossary · Updated <time datetime="{DEF_MOD
 {chr(10).join(rows)}
   <section class="cta">
     <h2>Not sure if your book is ready?</h2>
-    <p>Upload your cover or pages. Legenddary SparkPrep checks them against your printer's rules and explains every problem in plain English. Free through December 31, 2026. No sign-up.</p>
-    <a class="btn" href="/audit">Check my book for free</a>
+    <p>Upload your cover or pages. Legenddary SparkPrep checks them against your printer's rules and explains every problem in plain English. Still writing? <a href='/bookeditor'>Start writing free</a> in the book editor.</p>
+    <a class="btn" href="/audit">Check my book</a>
     <a class="btn ghost" href="/answers/">Read quick answers</a>
   </section>
 '''
@@ -521,9 +521,9 @@ e_body = f'''  <div class="eyebrow">The Evolution of Self-Publishing</div>
   </ul>
 
   <section class="cta">
-    <h2>See the first A.P.P.S. check your book, free</h2>
-    <p>Upload your cover or inside pages. Legenddary SparkPrep shows every problem, where it is and the printer rule it breaks. Free through December 31, 2026. No sign-up.</p>
-    <a class="btn" href="/audit" data-next-step="Start here">Check my book for free</a>
+    <h2>See the first A.P.P.S. check your book</h2>
+    <p>Upload your cover or inside pages. Legenddary SparkPrep shows every problem, where it is and the printer rule it breaks. Still writing? <a href='/bookeditor'>Start writing free</a> in the book editor.</p>
+    <a class="btn" href="/audit" data-next-step="Start here">Check my book</a>
     <a class="btn ghost" href="/automated-publishing-production-system/">Read the definition</a>
   </section>
 '''

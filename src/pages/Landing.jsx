@@ -1,56 +1,58 @@
 import { Link } from "react-router-dom";
+import { useAiCredits } from "@/lib/aiCredits";
 import Nav from "@/components/Nav";
 import { SparkPrepLogo } from "@/components/Logo";
 import BrandWatermark from "@/components/BrandWatermark";
 import GuaranteeSeal from "@/components/GuaranteeSeal";
 import { CheckCircle2, Zap, FileCheck2, Ruler, Layers, Flame, ArrowRight, Gift, Search, Palette } from "lucide-react";
-import { usePricing, money, isBookModel, specialNote, freeAuditWords } from "@/lib/pricing";
+import { usePricing, money, specialNote, freeAuditWords } from "@/lib/pricing";
 import { HOME_FAQ, FirstBookArticle } from "@/components/FirstBookArticle";
 import HomePriceBlock, { HeroPriceStrip } from "@/components/HomePriceBlock";
 import HowSparkPrepWorks from "@/components/HowSparkPrepWorks";
 
 // Red words drifting behind the hero: text, left %, top px, drift x/y px, tilt, seconds per drift, start offset, font px.
 const FLOATING_WORDS = [
-  ["Free Audit", 0, 40, -147, 58, 7, 9, -4, 15],
-  ["Ends Dec. 31", 75, 75, -144, -124, -13, 11, -7, 22],
-  ["Free Audit", 31, 158, 76, -55, -14, 15, -10, 17],
-  ["Ends Dec. 31", 53, 203, 96, -66, 9, 12, -13, 23],
-  ["Free Audit", 84, 243, -95, -66, -10, 15, 0, 15],
-  ["Ends Dec. 31", 17, 310, -105, 64, -4, 12, -15, 14],
-  ["Free Audit", 64, 376, 92, 101, 6, 14, -6, 15],
-  ["Ends Dec. 31", 40, 423, 61, -64, -14, 18, -11, 15],
-  ["Ends Dec. 31", 6, 488, 133, -54, 0, 12, -10, 21],
-  ["Free Audit", 78, 530, -84, -121, -11, 12, -6, 19],
-  ["Ends Dec. 31", 26, 594, 57, 118, 11, 17, -8, 19],
-  ["Free Audit", 57, 682, -64, 57, 11, 18, -15, 14],
-  ["Ends Dec. 31", 88, 731, 94, -41, -11, 15, -9, 21],
-  ["Free Audit", 12, 759, -65, -118, 14, 12, -6, 18],
-  ["Ends Dec. 31", 62, 850, 121, 69, 2, 12, -14, 18],
-  ["Free Audit", 43, 892, -97, -106, 11, 14, -6, 18],
-  ["Free Audit", 6, 967, -55, -94, -8, 11, -7, 20],
-  ["Ends Dec. 31", 76, 1000, 141, 109, 4, 12, -8, 14],
-  ["Free Audit", 24, 1075, 83, -95, 12, 14, -6, 20],
-  ["Ends Dec. 31", 50, 1130, 140, -70, -8, 14, -11, 18],
-  ["Free Audit", 89, 1187, -58, -119, 8, 16, -15, 21],
-  ["Ends Dec. 31", 14, 1341, 54, -101, -10, 13, -15, 14],
-  ["Free Audit", 60, 1497, 84, 78, 14, 12, -9, 20],
-  ["Ends Dec. 31", 39, 1645, -130, 52, 7, 18, -6, 14],
-  ["Ends Dec. 31", 5, 1814, 89, 106, 13, 13, -9, 20],
-  ["Free Audit", 78, 1943, -148, 46, 12, 18, -7, 17],
-  ["Ends Dec. 31", 24, 2106, 84, -110, -13, 14, -7, 21],
-  ["Free Audit", 56, 2239, -89, 45, -1, 12, -17, 21],
-  ["Ends Dec. 31", 86, 2384, -113, 96, -6, 16, -15, 24],
-  ["Free Audit", 10, 2551, -71, -99, 13, 14, -1, 23],
-  ["Ends Dec. 31", 66, 2700, 75, 68, -13, 16, -1, 20],
-  ["Free Audit", 43, 2855, -144, 94, -7, 17, -8, 15],
-  ["Free Audit", 7, 2983, -124, 130, 13, 12, -4, 24],
-  ["Ends Dec. 31", 78, 3159, -85, 83, -1, 14, -8, 23],
-  ["Free Audit", 31, 3306, 58, -123, -7, 13, -5, 15],
-  ["Ends Dec. 31", 51, 3449, 135, 95, -8, 10, -16, 15],
+  ["Write Free", 0, 40, -147, 58, 7, 9, -4, 15],
+  ["Design Free", 75, 75, -144, -124, -13, 11, -7, 22],
+  ["Write Free", 31, 158, 76, -55, -14, 15, -10, 17],
+  ["Design Free", 53, 203, 96, -66, 9, 12, -13, 23],
+  ["Write Free", 84, 243, -95, -66, -10, 15, 0, 15],
+  ["Design Free", 17, 310, -105, 64, -4, 12, -15, 14],
+  ["Write Free", 64, 376, 92, 101, 6, 14, -6, 15],
+  ["Design Free", 40, 423, 61, -64, -14, 18, -11, 15],
+  ["Design Free", 6, 488, 133, -54, 0, 12, -10, 21],
+  ["Write Free", 78, 530, -84, -121, -11, 12, -6, 19],
+  ["Design Free", 26, 594, 57, 118, 11, 17, -8, 19],
+  ["Write Free", 57, 682, -64, 57, 11, 18, -15, 14],
+  ["Design Free", 88, 731, 94, -41, -11, 15, -9, 21],
+  ["Write Free", 12, 759, -65, -118, 14, 12, -6, 18],
+  ["Design Free", 62, 850, 121, 69, 2, 12, -14, 18],
+  ["Write Free", 43, 892, -97, -106, 11, 14, -6, 18],
+  ["Write Free", 6, 967, -55, -94, -8, 11, -7, 20],
+  ["Design Free", 76, 1000, 141, 109, 4, 12, -8, 14],
+  ["Write Free", 24, 1075, 83, -95, 12, 14, -6, 20],
+  ["Design Free", 50, 1130, 140, -70, -8, 14, -11, 18],
+  ["Write Free", 89, 1187, -58, -119, 8, 16, -15, 21],
+  ["Design Free", 14, 1341, 54, -101, -10, 13, -15, 14],
+  ["Write Free", 60, 1497, 84, 78, 14, 12, -9, 20],
+  ["Design Free", 39, 1645, -130, 52, 7, 18, -6, 14],
+  ["Design Free", 5, 1814, 89, 106, 13, 13, -9, 20],
+  ["Write Free", 78, 1943, -148, 46, 12, 18, -7, 17],
+  ["Design Free", 24, 2106, 84, -110, -13, 14, -7, 21],
+  ["Write Free", 56, 2239, -89, 45, -1, 12, -17, 21],
+  ["Design Free", 86, 2384, -113, 96, -6, 16, -15, 24],
+  ["Write Free", 10, 2551, -71, -99, 13, 14, -1, 23],
+  ["Design Free", 66, 2700, 75, 68, -13, 16, -1, 20],
+  ["Write Free", 43, 2855, -144, 94, -7, 17, -8, 15],
+  ["Write Free", 7, 2983, -124, 130, 13, 12, -4, 24],
+  ["Design Free", 78, 3159, -85, 83, -1, 14, -8, 23],
+  ["Write Free", 31, 3306, 58, -123, -7, 13, -5, 15],
+  ["Design Free", 51, 3449, 135, 95, -8, 10, -16, 15],
 ];
 
 export default function Landing() {
   const pricing = usePricing();
+  const creditOffer = useAiCredits()?.offer || {};
   const auditPrice = pricing ? `${money(pricing.audit.price_cents)} ` : "";
   // Holiday Free Audit (Nov 2026, Trey): the free audit leads the page while it runs. Until prices load we show
   // it too, so the page doesn't jump; once the server says the offer is over, the normal hero comes back.
@@ -64,7 +66,7 @@ export default function Landing() {
           contrast on purpose. The commercial moved to the section below. Test ids, links and the
           data-next-step marker are unchanged, so tracking and the "Click to fix" pointer still work. */}
       <section className="relative overflow-hidden" data-testid="hero">
-        {freeAudit && FLOATING_WORDS.filter(([, , top, , dy]) => top + Math.max(dy, 0) < 560).map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
+        {FLOATING_WORDS.filter(([, , top, , dy]) => top + Math.max(dy, 0) < 560).map(([word, left, top, dx, dy, rot, dur, delay, size]) => (
           <span key={`${left}-${top}`} aria-hidden="true" className={`float-audit-word${top + Math.max(dy, 0) >= 300 ? " hidden md:block" : ""}`} style={{ left: `${left}%`, top: `${top}px`, fontSize: `${size}px`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg`, "--dur": `${dur}s`, "--delay": `${delay}s` }}>{word}</span>
         ))}
 
@@ -78,13 +80,18 @@ export default function Landing() {
           <p className="relative z-10 mt-4 font-display font-bold uppercase text-white whitespace-nowrap text-[clamp(11px,3.6vw,14px)] sm:text-2xl md:text-[32px] leading-tight" style={{ letterSpacing: "0.1em", textShadow: "0 0 3px #000, 0 2px 6px #000, 0 0 14px #000" }} data-testid="hero-tagline">
             The Evolution of Self Publishing
           </p>
-          <Link to="/audit" className="mt-9 md:mt-12 inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 audit-glow cursor-pointer hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
-            {freeAudit ? "Check my book free" : "Check my book"}
-          </Link>
+          <div className="mt-9 md:mt-12 flex flex-col items-center gap-4">
+            <Link to="/bookeditor" className="inline-block font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-wide uppercase text-black bg-[#FFE033] rounded-full px-8 py-4 md:px-14 md:py-6 audit-glow cursor-pointer hover:brightness-110 btn-industrial !rounded-full" data-testid="hero-tag">
+              Start writing free
+            </Link>
+            <Link to="/coverdesigner" className="inline-block font-display font-black text-lg sm:text-2xl tracking-wide uppercase text-white border-2 border-[#F0F0F0] rounded-full px-8 py-3 md:px-10 md:py-4 hover:bg-white hover:text-black btn-industrial !rounded-full" data-testid="hero-cover-cta">
+              Design my cover free
+            </Link>
+          </div>
 
           <h1 className="relative z-10 mt-4" data-testid="hero-title">
             <span className="block mb-4 font-display font-black italic text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.05]" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
-              Check and fix your book for KDP &amp; IngramSpark
+              Write your book and design your cover free, set up for KDP &amp; IngramSpark
             </span>
             {/* The glow line sits in the flow between the heading and A.P.P.S., so it never crosses a line of text. */}
             <span aria-hidden="true" className="hidden md:block pointer-events-none mx-auto mb-4 w-[900px] max-w-full h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
@@ -98,7 +105,23 @@ export default function Landing() {
           {/* Hero copy (2026-11-25, Trey): his one-line intro (same words as the page's meta description), then his six numbered
               points, then the book box (CTAs unchanged), then his story. Prices come from /api/pricing. */}
           <p className="mt-6 max-w-3xl mx-auto text-lg md:text-2xl text-white leading-relaxed font-medium" style={{ textShadow: "0 2px 10px rgba(0,0,0,0.9)" }} data-testid="hero-intro">
-            <strong className="text-[#F0F0F0]">Legenddary SparkPrep A.P.P.S.</strong> checks, fixes and prepares print-ready books to meet KDP, IngramSpark, Lulu and Barnes &amp; Noble Press specifications.
+            Just starting, halfway done or already finished? <strong className="text-[#F0F0F0]">Bring your book.</strong> Start a new one or bring in your Word file, and keep going right where you left off.
+          </p>
+          {/* Free editor offer (owner, 2026-12-31): his three selling points, in plain words. Prices come from /api/pricing. */}
+          <ul className="mt-8 max-w-3xl mx-auto text-left space-y-4" data-testid="hero-selling-points">
+            {[
+              ["Set up for your publisher, automatically.", "Pick Amazon KDP, IngramSpark, Barnes & Noble Press or Lulu, and your page size and margins switch to that publisher's rules right away."],
+              ["AI help as you write.", `It fixes spelling and grammar and helps with your wording. You get ${creditOffer.free_welcome || 50} free AI credits to start and ${creditOffer.free_monthly || 10} more every month.`],
+              ["A cover that fits the first time.", "The cover designer sizes your front, spine and back to your publisher's rules and warns you before anything falls outside them."],
+            ].map(([title, text]) => (
+              <li key={title} className="flex gap-3 text-base md:text-xl text-white" style={{ textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
+                <span aria-hidden="true" className="mt-1 text-[#FFE033] font-black">✓</span>
+                <span><strong className="text-[#F0F0F0]">{title}</strong> {text}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-3xl mx-auto text-base md:text-lg text-neutral-200" data-testid="hero-offer-line">
+            Writing and designing are free with a free account. When your book is ready, the print-ready files come with buying the book{pricing?.book?.price_cents ? `: ${money(pricing.book.price_cents)}${pricing?.membership?.book_price_cents ? `, or ${money(pricing.membership.book_price_cents)} for members` : ""}` : ""}.
           </p>
 
           {/* The 41-second commercial right under the intro (Trey, 2026-12-26: "incorporate all the fixes"). Click to play, nothing loads until pressed. */}
@@ -448,15 +471,11 @@ export default function Landing() {
               This holiday season {freeAuditWords(pricing)} free. Upload your book, see every problem, then let Legenddary SparkPrep fix it all and hand you
               print-ready files for {money(pricing.book.price_cents)} a book. No subscription needed. No card to start.
             </p>
-          ) : isBookModel(pricing) ? (
-            <p className="text-neutral-400 mt-6 max-w-xl mx-auto">
-              Try Legenddary SparkPrep free: create an account, upload your book, and watch Legenddary SparkPrep run a real scan of your file.
-              Want to see exactly what it found? Unlock your complete audit for {auditPrice.trim()}. When Legenddary SparkPrep fixes your book and hands you
-              print-ready files, that {auditPrice.trim()} is credited toward your {money(pricing.book.price_cents)} book.
-              No subscription. No credit card required to try Legenddary SparkPrep.
-            </p>
           ) : (
-            <p className="text-neutral-400 mt-6 max-w-xl mx-auto">Create a free account for unlimited previews & compliance checks in the Editor — upgrade anytime to export. No credit card to start.</p>
+            <p className="text-neutral-400 mt-6 max-w-xl mx-auto" data-testid="footer-offer">
+              Write your book and design your cover free with a free account, set up for your publisher from the first page.
+              When it's ready, Legenddary SparkPrep checks it, fixes it and hands you print-ready files{pricing?.book?.price_cents ? ` for ${money(pricing.book.price_cents)} a book${pricing?.membership?.book_price_cents ? `, or ${money(pricing.membership.book_price_cents)} for members` : ""}` : ""}. No card to start.
+            </p>
           )}
           {/* One button, not two -- the $X audit path is already offered once, in the
               hero above. Repeating both choices again here just re-opens a decision
@@ -545,7 +564,7 @@ function heroPoints(pricing, freeAudit) {
     : "One low price per book, instead of hundreds or thousands of dollars.";
   return [
     freeAudit
-      ? ["Free Book Check", "Check your whole cover and 1 inside page free through December 31. No account, no card, just your email."]
+      ? ["Free Book Editor and Cover Designer", "Write your book and design your cover free, set up for your publisher from the first page."]
       : ["Book Check First", "Check your cover and inside pages for the problems that get books sent back."],
     ["Finds the Problems", "It finds print problems like missing bleed or the wrong spine width before you submit."],
     ["Fixes Them and Checks Again", "It fixes what it safely can, then checks each fix a second time."],

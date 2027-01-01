@@ -34,7 +34,7 @@ export default function HowSparkPrepWorks() {
   return (
     <section className="border-t border-neutral-900" aria-labelledby="how-it-works" data-testid="how-sparkprep-works">
       <div className="max-w-5xl mx-auto px-6 py-20">
-        <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">[ From finished manuscript to print-ready book ]</span>
+        <span className="font-mono-spec text-xs tracking-widest uppercase text-[#D8D8D8]">[ From your first page to a print-ready book ]</span>
         <h2 id="how-it-works" className="font-display font-black text-4xl md:text-5xl tracking-tighter mt-3">How Legenddary SparkPrep works</h2>
         <p className="mt-5 text-lg text-neutral-300 max-w-3xl leading-relaxed">
           Legenddary SparkPrep is the self-publishing industry's first{" "}
@@ -63,8 +63,8 @@ export default function HowSparkPrepWorks() {
             Our founder's book was rejected by the printer 18 times, and he almost quit. That's why Legenddary SparkPrep exists: so no other author has to go through that. (The story in our video is acted out with AI, but it really happened.)
           </p>
           <p className="mt-3 text-neutral-200 leading-relaxed">
-            Don't worry about the confusing printing terms. Legenddary SparkPrep learned them so you can focus on what matters: publishing your book. Congratulations on finishing it. We promise to make getting it print-ready painless.
-          </p>
+            Don't worry about the confusing printing terms. Legenddary SparkPrep learned them so you can focus on what matters: publishing your book. Just starting, halfway done or finished, we promise to make getting your book print-ready painless.
+</p>
           <p className="mt-3 font-display font-bold italic text-[#D8D8D8]">The evolution of self-publishing. Power without complexity.</p>
         </div>
       </div>

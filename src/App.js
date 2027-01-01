@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import SignUpFirst from "@/components/SignUpFirst";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { Toaster } from "sonner";
@@ -112,8 +113,8 @@ export default function App() {
           <Route path="/cover-studio" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening Cover Studio…</div>}><CoverStudio /></Suspense>} />
           <Route path="/interior-studio" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening Interior Studio…</div>}><InteriorStudio /></Suspense>} />
           {/* Direct addresses for Google (Trey, 2026-12-31): the address itself is the tool, no landing page. */}
-          <Route path="/coverdesigner" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening the cover designer…</div>}><CoverStudio /></Suspense>} />
-          <Route path="/bookeditor" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening the book editor…</div>}><InteriorStudio /></Suspense>} />
+          <Route path="/coverdesigner" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening the cover designer…</div>}><SignUpFirst path="/coverdesigner" tool="cover designer"><CoverStudio /></SignUpFirst></Suspense>} />
+          <Route path="/bookeditor" element={<Suspense fallback={<div className="p-10 text-sm font-mono-spec text-neutral-500">Opening the book editor…</div>}><SignUpFirst path="/bookeditor" tool="book editor"><InteriorStudio /></SignUpFirst></Suspense>} />
           <Route path="/audit" element={<AuditLanding />} />
           <Route path="/audit/:id/preview" element={<AuditPreview />} />
           <Route path="/audit/:id/report" element={<AuditReport />} />

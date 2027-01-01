@@ -71,8 +71,18 @@ export default function Landing() {
         ))}
 
         <div className="relative max-w-5xl mx-auto px-5 pt-6 md:pt-4 pb-16 text-center">
+          {/* A.P.P.S. and its definition sit right above the logo, a little smaller (owner, 2027-01-01). */}
+          <div className="relative z-10 mt-6 md:mt-8" data-testid="hero-apps-line">
+            <span className="block font-display font-black italic tracking-tight leading-none text-[2rem] sm:text-[2.5rem] md:text-[3rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 25%, #D8D8D8 60%, #888888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 22px rgba(216,216,216,0.55)) drop-shadow(0 4px 2px rgba(0,0,0,0.8))" }}>
+              A.P.P.S.
+            </span>
+            <span className="block mt-1 font-display font-black italic text-lg sm:text-xl md:text-2xl tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
+              <span className="text-[#F0F0F0]">Automated Publishing</span> <span className="text-white">Production System</span>
+            </span>
+          </div>
+
           {/* The brand leads (Trey: nothing should outshine the brand it represents). */}
-          <a href="/" className="block w-fit mx-auto" data-testid="hero-brand-logo">
+          <a href="/" className="block w-fit mx-auto mt-4" data-testid="hero-brand-logo">
             <img src="/brand/sparkprep-logo-platinum-hero.webp" alt="Legenddary SparkPrep: The Evolution of Self-Publishing" className="mx-auto h-[250px] sm:h-[310px] md:h-[360px] w-auto object-contain" style={{ filter: "drop-shadow(0 0 28px rgba(216,216,216,0.45))" }} draggable={false} fetchpriority="high" />
           </a>
 
@@ -90,16 +100,8 @@ export default function Landing() {
           </div>
 
           <h1 className="relative z-10 mt-4" data-testid="hero-title">
-            <span className="block mb-4 font-display font-black italic text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.05]" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
+            <span className="block font-display font-black italic text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.05]" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }} data-testid="hero-check-line">
               Write your book and design your cover free, set up for KDP &amp; IngramSpark
-            </span>
-            {/* The glow line sits in the flow between the heading and A.P.P.S., so it never crosses a line of text. */}
-            <span aria-hidden="true" className="hidden md:block pointer-events-none mx-auto mb-4 w-[900px] max-w-full h-[2px]" style={{ background: "linear-gradient(90deg, transparent, #F0F0F0, transparent)", boxShadow: "0 0 24px 4px rgba(216,216,216,0.45)" }} />
-            <span className="block font-display font-black italic tracking-tight leading-none text-[2.5rem] sm:text-[3.25rem] md:text-[4rem]" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 25%, #D8D8D8 60%, #888888 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 0 22px rgba(216,216,216,0.55)) drop-shadow(0 4px 2px rgba(0,0,0,0.8))" }}>
-              A.P.P.S.
-            </span>
-            <span className="block mt-1 font-display font-black italic text-xl sm:text-2xl md:text-3xl tracking-tight leading-tight" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
-              <span className="text-[#F0F0F0]">Automated Publishing</span> <span className="text-white">Production System</span>
             </span>
           </h1>
           {/* Hero copy (2026-11-25, Trey): his one-line intro (same words as the page's meta description), then his six numbered

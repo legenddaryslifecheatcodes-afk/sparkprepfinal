@@ -153,7 +153,7 @@ export default function CoverDesignerEntry() {
                 width: "100%",
               }}
             >
-              {busy ? "Opening designer…" : "Open My Free Cover Designer →"}
+              {busy ? "Setting up your designer…" : "Start Designing Free →"}
             </button>
           </form>
 

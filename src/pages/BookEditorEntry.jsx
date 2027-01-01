@@ -144,7 +144,7 @@ export default function BookEditorEntry() {
                 width: "100%",
               }}
             >
-              {busy ? "Opening editor…" : "Open My Free Book Editor →"}
+              {busy ? "Setting up your editor…" : "Start Writing Free →"}
             </button>
           </form>
 

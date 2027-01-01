@@ -15,11 +15,13 @@ export default function SignUpFirst({ path, tool, children }) {
     <div className="relative">
       {children}
       {gated && !open && (
-        <div
-          className="fixed inset-0 z-[60] cursor-pointer"
-          aria-hidden="true"
+        <button
+          type="button"
+          className="fixed inset-0 z-[60] cursor-pointer bg-transparent"
+          aria-label={`Make your free account to use the ${tool}`}
           data-testid="signup-first-catch"
           onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(true); }}
+          onClick={() => setOpen(true)}
         />
       )}
       {gated && open && (

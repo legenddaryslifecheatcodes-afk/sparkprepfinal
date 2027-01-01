@@ -28,7 +28,7 @@
   ],
   "cta": {
     "text": "Legenddary SparkPrep checks your cover's ISBN barcode against your book details, plus every page's margins and fonts, before you upload.",
-    "button": "Check my book for free",
+    "button": "Check my book",
     "href": "/audit"
   },
   "updated": "2026-11-26"

@@ -31,8 +31,8 @@
     }
   ],
   "cta": {
-    "text": "Legenddary SparkPrep checks your print cover's size, bleed and spine against your printer's rules, so your paperback matches your ebook. The basic check is free through Dec 31.",
-    "button": "Check my cover for free",
+    "text": "Legenddary SparkPrep checks your print cover's size, bleed and spine against your printer's rules, so your paperback matches your ebook. Still writing? Start writing free in the book editor.",
+    "button": "Check my cover",
     "href": "/audit"
   },
   "updated": "2026-11-18"

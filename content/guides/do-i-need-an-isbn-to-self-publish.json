@@ -27,8 +27,8 @@
     }
   ],
   "cta": {
-    "text": "Legenddary SparkPrep checks that your ISBN, barcode and book details all match, and that your cover and pages meet the printer's rules. The basic check is free through Dec 31.",
-    "button": "Check my book for free",
+    "text": "Legenddary SparkPrep checks that your ISBN, barcode and book details all match, and that your cover and pages meet the printer's rules. Still writing? Start writing free in the book editor.",
+    "button": "Check my book",
     "href": "/audit"
   },
   "updated": "2026-11-18"

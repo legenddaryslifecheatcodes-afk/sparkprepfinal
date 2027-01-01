@@ -35,6 +35,6 @@
   "aboutSparkPrep": true,
   "promo": {
     "description": "First book? Why KDP and IngramSpark reject files, what freelancers really cost, how long it takes, and a faster way. Free audit through Dec 31, no signup or card.",
-    "html": "\n  <div class=\"card\"><p style=\"margin:0\"><strong>Try it free:</strong> through December 31, 2026 you can <a href=\"/audit\">run a free cover and page-1 interior audit</a> right now. No sign-up and no credit card, just your email. You'll see every problem it finds, where it is, and the printer rule it breaks.</p></div>\n"
+    "html": "\n  <div class=\"card\"><p style=\"margin:0\"><strong>Try it:</strong> <a href=\"/audit\">run a cover and page-1 interior audit</a> right now, or <a href=\"/bookeditor\">start writing free</a> in the book editor. You'll see every problem it finds, where it is, and the printer rule it breaks.</p></div>\n"
   }
 }

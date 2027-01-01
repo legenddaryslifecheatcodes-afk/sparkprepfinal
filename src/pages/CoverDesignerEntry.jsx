@@ -166,6 +166,22 @@ export default function CoverDesignerEntry() {
         <p style={{ color: "#333", fontSize: "11px", textAlign: "center", marginTop: "16px", letterSpacing: "0.08em" }}>
           FREE FOREVER · 300 DPI · CMYK · PDF/X-1A · AUTO SPINE CALC
         </p>
+
+        {/* Internal links — SEO cross-linking, no dead ends */}
+        <div style={{ marginTop: "28px", borderTop: "1px solid #1a1a1a", paddingTop: "24px", display: "flex", flexDirection: "column", gap: "10px" }}>
+          <a href="/" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#0A0A0C", border: "1px solid #1a1a1a", borderRadius: "10px", padding: "14px 16px", textDecoration: "none" }}>
+            <span style={{ color: "#c0c0c0", fontSize: "13px", fontWeight: "600" }}>Check Your Book for Print Readiness</span>
+            <span style={{ color: "#555", fontSize: "13px" }}>→</span>
+          </a>
+          <a href="/book-editor" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#0A0A0C", border: "1px solid #1a1a1a", borderRadius: "10px", padding: "14px 16px", textDecoration: "none" }}>
+            <span style={{ color: "#c0c0c0", fontSize: "13px", fontWeight: "600" }}>Write Your Book — Free Book Editor</span>
+            <span style={{ color: "#555", fontSize: "13px" }}>→</span>
+          </a>
+          <a href="/guides/" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#0A0A0C", border: "1px solid #1a1a1a", borderRadius: "10px", padding: "14px 16px", textDecoration: "none" }}>
+            <span style={{ color: "#c0c0c0", fontSize: "13px", fontWeight: "600" }}>Self-Publishing Guides</span>
+            <span style={{ color: "#555", fontSize: "13px" }}>→</span>
+          </a>
+        </div>
       </div>
     </div>
   );
